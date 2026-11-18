@@ -251,6 +251,6 @@ Head over to the _Action_ section of your repo to monitor your worflow run in re
 ![Workflow Run](/images/libraries/publishing_workflow_run_report.png)
 
 ### Categorize the pack
-In order for your public pack on nuget.org to show up in the [package browser](http://vvvv.org/packs) make sure:
-- Your pack has a tag "VL"
-- You add your pack to the [list of curated libraries](https://github.com/vvvv/PublicContent/blob/master/Libraries.xml), which defines the categories used in the browser. Note: A NuGet can appear in multiple categories!
+In order for packs that are on nuget.org to show up in the [package browser](http://vvvv.org/packs) make sure:
+- The pack has a tag "VL" -> This will make it show up but only in the "Unsorted" category
+- The pack is added to the [list of curated libraries](https://github.com/vvvv/PublicContent/blob/master/Libraries.xml), which defines the categories used in the browser. Note: A pack can appear in multiple categories!
