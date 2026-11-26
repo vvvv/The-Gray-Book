@@ -12,4 +12,4 @@ Supported as alternative VR backend via VL.Stride shipping with vvvv.
 
 ## Vive Trackers
 Use [Vive Trackers](https://www.vive.com/au/support/tracker3/category_howto/tracker.html) without HMD.  
-NuGet: [VL.IO.OpenVR](https://www.nuget.org/packages/VL.IO.OpenVR)
+Pack: [VL.IO.OpenVR](https://www.nuget.org/packages/VL.IO.OpenVR)
