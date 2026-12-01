@@ -27,7 +27,7 @@ See [commandline arguments](commandline-arguments.md#vvvvexe-and-vvvvcexe) and t
 
 ## The Application Exporter UI
 
-![](../../images/hde/exportdialog.png)
+![](../../images/reference/hde/exportdialog.png)
 
 <center>The Application Exporter UI</center>
 
