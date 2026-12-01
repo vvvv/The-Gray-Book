@@ -1,29 +1,32 @@
 # Packman
 
-
 The package manager covers two aspects:
 - **Managing references** to packs, files (.vl, .dll, .csproj) and .NET Framework Assemblies
-- **Browsing** for VL and NuGet **Packs**, which are bundles of .vl and .dll files that you can install and reference with a single click, giving you access to all nodes the pack exposes.
+- **Browsing Packs** for VL and NuGet **Packs**, which are bundles of .vl and .dll files. Those can be installed and referenced with a single click, giving you access to all nodes the pack exposes.
 
 ## Managing References
 
 In this section you get an overview of all referenced packs, files and .NET Framework assemblies. 
 
-Click the "Browse" button in the Packs section to switch to the [package browser](#browsing-packs):
+### Packs
 
-![](../../images/hde/addpacks.png)
+![](../../images/reference/hde/addpacks.png)
 
-Click the "Add..." button in the Files section to add a reference to either:
-- .vl documents
-- .csproj files
-- .dll files
-  
-![](../../images/hde/addfiles.png)
+Click the `Add...` button in the Packs section to switch to the [package browser](#browsing-packs) from where you can add packs.
 
-For advanced use: Next to every entry, using the ... menu you can also set two flags per reference:
-- Forward: 
-- Allow access: 
-### .NET Framework Assemblies
+### Files
+
+![](../../images/reference/hde/addfiles.png)
+
+Click the `Add...` button in the Files section to add a reference to either:
+- Existing Files: (.vl documents, .csproj files, .dll files)
+- New VL Document
+- New C# File
+- .NET Framework Assembly
+
+For advanced usage: Using the `...` menu next to every file reference, you can also set two flags:
+- Forward: If activated, the files nodes will also be seen by any other document that references the current document
+- Allow access: If activated, the files nodes will be visible even though they have not been forwarded
 
 #### .NET Framework Assemblies
 If you need to reference an assembly of a .NET Framework, then always prefer that over referencing the same as a .NET NuGet reference.
@@ -36,8 +39,6 @@ If any of the pack or file references has a Node Factory, it will also show up i
 ## Browsing packs
 
 ![](../../images/reference/hde/packman.png)
-
-## Basic Usage
 
 For basic usage there is not much you need to know:
 - Open Packman using Ctrl + F3
@@ -79,11 +80,9 @@ This can happen under different circumstances:
 - In case multiple of your documents explicitly reference a different version of a pack you'll have to sort things and decide on one version for your whole project (see "Reference no specific version" below)
 - If the warning shows up on a pack that has the "Built-In" tag, you need to understand the role of those packs, read on:
   
-## Built-in packs
+## Locked packs
 
-vvvv ships with a range of packs that it needs itself to run. You can see those listed in the Built-in section:
-
-![](../../images/reference/hde/packman-builtins.png)
+vvvv ships with a range of packs that it needs itself to run. You can see those listed in the About dialog <span class="keyseq"><kbd>Shift</kbd><kbd>F1</kbd></span> where they are listed, ordered by open source license.
 
 The exact version of those packs is defined per version of vvvv and cannot be changed! 
 
@@ -97,38 +96,8 @@ In order to reduce "Version mismatch" warnings with built-in packs and help mana
 
 Generally this option is the default for packs that have the "Built-In" tag, as for those, the decision regarding the exact version has already been made for you.
 
-## Custom NuGet sources
-[nuget.org](https://nuget.org) is only the default source for NuGets. For in-house development you may want to have your own NuGet feed that serves private packs in addition to the public ones. 
-
-This is possible using a [nuget.config](https://learn.microsoft.com/en-us/nuget/reference/nuget-config-file) file, placed next to your main .vl document. 
-
-When opening a .vl document, vvvv will look for a nuget.config file in the same folder or one of its ancestors. 
-
-For example, to access a private feed hosted on github, a config like this is can be used:
-
-```xml
-<configuration>
-  <packageSources>
-    <add key="MyPrivateNuGetFeed" value="https://nuget.pkg.github.com/GITHUB_USERNAME/index.json" />
-  </packageSources>
-  <packageSourceCredentials>
-    <MyPrivateNuGetFeed>
-      <add key="Username" value="<GITHUB_USERNAME>" />
-      <add key="ClearTextPassword" value="<TOKEN>" />
-    </MyPrivateNuGetFeed>
-  </packageSourceCredentials>
-</configuration>
-```
-
-For alternatives to using "ClearTextPassword", see the [docs for packageSourceCredentials](https://learn.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesourcecredentials)!
-
-## Vulnerable packs
-
-nuget.org (the default package repository vvvv gets packs from) maintains a list of packs with [known vulnerabilities](https://learn.microsoft.com/en-us/nuget/api/vulnerability-info) present in individual packs.
-
-When installing a pack, vvvv checks against that list and informs you in case you've chosen a vulnerable version. Keep an eye on the [Log](https://thegraybook.vvvv.org/reference/hde/debugging-log.html) when adding a pack and look out for warnings like the following, to be aware of issues:
-
-![](../../images/reference/hde/packman-vulnerables.png)
+## Central Version Management
+See [Project Setup](../best-practice/project-setup.md).
 
 ## Preferred version of a pack
 
@@ -143,6 +112,17 @@ Note how this information is also visualized in the version dropdown of each pac
 ![](../../images/reference/hde/packman-preferred.png)
 
 Keep in mind that the package-constraints file is edited by humans like you. So the information it provides is only as accurate as it is communaly maintained. 
+
+## Custom NuGet sources
+See [Project Setup](../best-practice/project-setup.md).
+
+## Vulnerable packs
+
+nuget.org (the default package repository vvvv gets packs from) maintains a list of packs with [known vulnerabilities](https://learn.microsoft.com/en-us/nuget/api/vulnerability-info) present in individual packs.
+
+When installing a pack, vvvv checks against that list and informs you in case you've chosen a vulnerable version. Keep an eye on the [Log](https://thegraybook.vvvv.org/reference/hde/debugging-log.html) when adding a pack and look out for warnings like the following, to be aware of issues:
+
+![](../../images/reference/hde/packman-vulnerables.png)
 
 ## Favorites
 
