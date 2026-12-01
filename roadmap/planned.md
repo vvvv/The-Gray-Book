@@ -13,8 +13,6 @@ Here we are sharing our plans of where vvvv is heading, outlining our coming mil
 * 
 
 ## Upcoming (tbd)
-* Support for [Rive](https://rive.app/)
 * Support for Lasers
-* Dependency Manager: replacing the Dependency menu
 * The editor running on other platforms
 * ...
