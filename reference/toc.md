@@ -106,5 +106,6 @@
 ## [Recording output as video](best-practice/video-recording.md)
 ## [Video synchronization](best-practice/video-synchronization.md)
 ## [Text Rendering](best-practice/text-rendering.md)
-## [Deploying to a Raspberry Pi](best-practice/raspberry-pi.md)
+## [Project Setup](best-practice/project-setup.md)
 ## [Version Control using Git](best-practice/version-control.md)
+## [Deploying to a Raspberry Pi](best-practice/raspberry-pi.md)

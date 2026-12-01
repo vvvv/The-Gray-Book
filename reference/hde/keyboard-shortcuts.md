@@ -171,8 +171,8 @@ Edit the value|Double leftclick
 *IOBox (Color)*: Change the alpha channel|<span class="keyseq"><kbd>Shift</kbd></span> + Rightdrag up/down
 
 ## Links
-Description|Action
--|-
+Description|Action|Help
+-|-|-
 Create an IOBox while linking|Finish with middleclick (or <span class="keyseq"><kbd>Alt</kbd></span> + leftclick) in the patch
 Create an input or output pin while linking|Finish with <span class="keyseq"><kbd>Ctrl</kbd></span> + leftclick in the patch
 Create a pad while linking|Finish with <span class="keyseq"><kbd>Shift</kbd></span> + leftclick in the patch
@@ -192,6 +192,7 @@ Insert a node into an existing link|Double leftclick the link
 Show a links tooltip to see its current value and the operation it is assigned to|Press <span class="keyseq"><kbd>Ctrl</kbd></span> while hovering the link
 Force a connection to a datahub that would otherwise not accept it|<span class="keyseq"><kbd>Space</kbd></span>
 Force to include links in a marquee selection despite nodes or pads are already part of it|<span class="keyseq"><kbd>Space</kbd></span>
+Rearranging Links|Grab link(s) near a hub (Pin, Pad,...) and drop them onto another hub|[Help](../language/links.md)
 
 ## Finders
 

@@ -33,8 +33,11 @@ In order for nugets to work with vvvv you have to provide the following structur
 \src              //for c# sources
 <packName>.nuspec
 <packName>.vl
+vl.subs.json      //for listing sub-packs **
 ```
 \* See [Architecture Specific Folders](https://learn.microsoft.com/en-us/nuget/create-packages/supporting-multiple-target-frameworks#architecture-specific-folders)
+
+\** A pack can list its sub-packs in a `vl.subs.json` file. If such a file is present in a pack, vvvv makes suree that the sub-packs are used in the same version as the main pack (e.g. VL.CEF and VL.CEF.Skia/VL.CEF.Stride)
 
 ## Creating and Publishing a Pack
 Once you're ready to create a NuGet .nupkg from your library, there are different options:
