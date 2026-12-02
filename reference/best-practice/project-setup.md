@@ -45,11 +45,4 @@ Example:
 </Project>
 ```
 
-## Project file
-A `project.vl.json` file next to the main .vl document or in one of its parent folders allows you to:
-- Specify package repositories using the `PackageRepositories` tag. This is an alternative to using the `--package-repositories` [Commandline Argument](../hde//commandline-arguments.md).
-- Opt out of central pack versioning using the `ManagePackageVersionsCentrally` tag (which is otherwise true by default if a `Directory.Packages.props` file is found)
-
-Example:
-
 
