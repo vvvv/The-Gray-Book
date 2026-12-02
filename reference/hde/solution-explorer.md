@@ -1,6 +1,6 @@
 # Solution Explorer
 
-The Solution Explorer offers 3 views:
+The Solution Explorer offers 3 views that help you navigate your code base and its dependencies:
 - **All Documents**: Includes implicitly opened documents
 - **Open Documents**: Only explicitly opened documents
 - **.NET Dependencies**: Listing of .NET DLLs referenced by the active document
