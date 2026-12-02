@@ -4,7 +4,7 @@ When opening the NodeBrowser via a left double-click anywhere on a patch what yo
 
 * Language primitives (Node, Input, IOBox,...)
 * A list of top-level node categories (2D, 3D, Animation,...)
-* A list of available Packs
+* A list of your favorite and currently referenced Packs
 
 <img src="../../images/hde/vl-Nodebrowser-Nodebrowser.png" height="460">
 
@@ -102,9 +102,9 @@ As an alternative to using [Packman](packman.md) you can simply add a reference 
 
 <img src="../../images/hde/vl-Nodebrowser-Nugets.png" height="460">
 
-Type the name of any pack, select it and you're done. When a pack is referenced all its nodes show up in the NodeBrowser. 
+Type the name of any pack, select it and you're done. When a pack is referenced, all its nodes show up in the NodeBrowser. 
 
-If you want to get rid of a pack again simply click the little "X" next to its entry in the NodeBrowser.#
+If you want to get rid of a pack again simply click the little "X" next to its entry in the NodeBrowser.
 
 ## Nodes that only differ by Signature
 We typically distinguish nodes by Name, Version or Category.
