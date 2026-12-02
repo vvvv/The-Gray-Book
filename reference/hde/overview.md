@@ -6,13 +6,14 @@ The Quad menu collects all global commands.
 ![](../../images/hde/quadmenu.png)
 
 It gives you quick access to:
-- Recent Sketches: For quickly accessing most recent .vl documents you've been working on
+- Recent Sketches: For quickly accessing .vl documents you've been working on most recently
 - Documents: A listing of all currently open .vl documents
 - Applications: A listing of all currently open main entry points
 - [Exporting Applications](exporting.md)
 - Windows, like [Extensions](extensions.md), the [Documentation Window](documentation.md) and the [Solution Explorer](solution-explorer.md)
 - [The Help Browser](findinghelp.md#help-browser)
 - [The Settings](settings.md)
+- The About dialog including info about [Licensing](https://store.vvvv.org/) 
 
 ## The document menu
 The document menu collects all commands relevant for the active document.
