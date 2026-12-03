@@ -10,9 +10,6 @@ Here we are sharing our plans of where vvvv is heading, outlining our coming mil
 ## 8.x
 * New file format (human/LLM readable, git friendly, compact)
 * Update to [Stride 4.4](https://www.stride3d.net/blog/announcing-stride-4-4/)
-* 
-
-## Upcoming (tbd)
-* Support for Lasers
-* The editor running on other platforms
-* ...
+- Export VL.Skia to macOS, Linux
+- vvvv on macOS, Linux
+- More support for lasers and lights
