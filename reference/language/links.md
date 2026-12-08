@@ -14,7 +14,7 @@ A "yellow sock" on a link is a warning that the source of the link is mutable an
 
 For many different actions you can do while creating a link, or on existing links, see [Link Shortcuts](../hde/keyboard-shortcuts.md#links).
 
-## Moving Links
+## Rearranging Links
 
 Grabbing links near a hub (Pin, Pad, ...) lets you re-connect them to another hub by dropping them there. 
 - On output hubs multiple links can be grabbed at the same time. 
