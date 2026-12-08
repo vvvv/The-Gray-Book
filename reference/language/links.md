@@ -16,9 +16,10 @@ For many different actions you can do while creating a link, or on existing link
 
 ## Rearranging Links
 
+Grabbing links near a hub (Pin, Pad, ...) lets you re-connect them to another hub by dropping them there. 
+
 ![](../../images/reference/language/links.mp4)
 
-Grabbing links near a hub (Pin, Pad, ...) lets you re-connect them to another hub by dropping them there. 
 - On output hubs multiple links can be grabbed at the same time. 
 - If links are selected, only those move. 
 - Dropping a link onto an input that already has a connection, swaps the two links. 
