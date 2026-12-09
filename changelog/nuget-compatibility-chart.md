@@ -1,4 +1,8 @@
 # NuGet Compatibility Chart
+> [!NOTE]
+> Information below applies to **vvvv gamma < 7.x only**!  
+> For versions >= 8.0 this info is maintained via [Package Constraints](https://github.com/vvvv/PublicContent/blob/master/package-constraints.txt)!
+
 Different versions of vvvv are compatible with different versions of NuGets. Often the latest version of a NuGet will be the best choice. But particularly for older versions of vvvv you might need to also fall back to specific older versions of some NuGets. 
 
 Unfortunately the listings here are done manually and are therefore by no means complete. Please help us improve the listing by adding your findings, either by clicking "Improve this Doc" (top right corner of this page) or by informing us via an email to [devvvvs@vvvv.org](mailto:devvvvs@vvvv.org).
