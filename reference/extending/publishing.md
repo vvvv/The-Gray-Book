@@ -31,13 +31,13 @@ An action takes input parameters, listed as key-value pairs. In a workflow scrip
 
 ```
 - name: Publish VL Nuget
-    uses: vvvv/PublishVLNuget@1.0.47
+    uses: vvvv/PublishVLNuget@1.1.0
     with:
     csproj: src\VL.MyLib.csproj
     nuspec: deployment\VL.MyLib.nuspec
     icon-src: https://foo.bar/icon.png
     icon-dst: ./deployment/nugeticon.png
-    nuget-key: ${{ secrets.NUGET_KEY }}
+    nuget-user: ${{ secrets.NUGET_USER }}
 ```
 
 For a list of all the input parameters the action can handle, head over to its [Github repo](https://github.com/vvvv/PublishVLNuget#inputs).
@@ -87,7 +87,7 @@ Please note that you have to set the `icon-dst` input parameter to an already ex
 ```
 (...)
 - name: Publish VL Nuget
-    uses: vvvv/PublishVLNuget@1.0.47
+    uses: vvvv/PublishVLNuget@1.1.0
     with:
     (...)
     icon-src: https://wwww.url.to/nugeticon.png
@@ -101,7 +101,7 @@ In your action, set the icon destination to the root of the repo :
 ```
 (...)
 - name: Publish VL Nuget
-    uses: vvvv/PublishVLNuget@1.0.47
+    uses: vvvv/PublishVLNuget@1.1.0
     with:
     (...)
     icon-src: https://wwww.url.to/nugeticon.png
@@ -136,12 +136,12 @@ For instance, your worflow file would look like this:
 ```
 (...)
 - name: Publish VL Nuget
-    uses: vvvv/PublishVLNuget@1.0.47
+    uses: vvvv/PublishVLNuget@1.1.0
     with:
     csproj: src\Whatever\Whatever.csproj
     icon-src: https://wwww.url.to/nugeticon.png
     icon-dst: ./deployment/nugeticon.png
-    nuget-key: ${{ secrets.NUGET_KEY }}
+    nuget-user: ${{ secrets.NUGET_USER }}
 ```
 
 And your Visual Studio configuration like this : 
@@ -150,7 +150,44 @@ And your Visual Studio configuration like this :
 
 ## Using the Action
 
+Before it can publish your plugin, the workflow has to prove to nuget.org that it is allowed to do so. There are two ways to do that :
+
+- [Trusted Publishing](#setting-up-trusted-publishing) : you tell nuget.org which repository and which workflow may publish your packages. No secret key is stored anywhere.
+- An [API key](#getting-a-nugetorg-api-key) : you create a long-lived key and store it in your repository's secrets. Use this if you publish to a NuGet feed other than nuget.org, like GitHub Packages or a private feed (see the `nuget-feed` [input](https://github.com/vvvv/PublishVLNuget#inputs) of the action).
+
+You only need one of the two.
+
+### Setting up Trusted Publishing
+
+nuget.org describes [Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) as a better way to publish packages, since you don't need to manage long-lived API keys anymore. Instead, each time your workflow runs, our action asks nuget.org for a temporary key that is only valid for one hour. There is nothing to copy, nothing that can leak and nothing to renew.
+
+The following steps will guide you through the nuget.org configuration, before proceeding please make sure you have a working account and are logged-in in nuget.org.
+
+1. Click on your user name at the top right
+2. Click on `Trusted Publishing` in the menu that pops up
+3. Click on `+ Create`
+4. Under `Policy Name` type any name that helps you identify the policy, like the name of your repository
+5. Under `Package Owner` make sure you select the appropriate option depending on your case, if the package should belong to an organization you are part of rather than to you, choose said organization now
+6. Under `CI/CD Provider` select `GitHub Actions`
+7. Under `Repository Owner` type the GitHub user or organization your repository belongs to
+8. Under `Repository` type the name of your repository
+9. Under `Workflow File` type the name of your workflow file, which is `main.yml` if you follow this guide. Type the file name only, without the `.github/workflows/` path
+10. Leave `Environment` empty, unless your workflow uses a GitHub Actions environment
+11. Under `Select Scopes` make sure `Push` and `Push new packages and package versions` are selected
+12. Under `Glob Patterns and Packages` type `*` to allow all packages of the package owner, or the ID of your package to allow only this one
+13. Click `Create`
+
+Now add your nuget.org user name to your repository's secrets. To do so, please refer to [this page](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository) of the Github documentation. Remember your secret's name, we will use it in the next step when we'll create our workflow file. We suggest you simply call it `NUGET_USER`.
+
+NOTE: The user name is the name of your nuget.org profile, ***not your email address***. It has to be the name of the user who created the policy, even if the package belongs to an organization.
+
+> Note : a new policy can be only temporarily active for 7 days, which usually happens with private repositories. Run your workflow once within that time and the policy becomes permanently active. If you missed it, you can restart the 7 days on the `Trusted Publishing` page.
+
+> Note : our action supports Trusted Publishing for nuget.org only. For any other NuGet feed, use an API key as described below.
+
 ### Getting a nuget.org API key
+
+If you publish to a NuGet feed other than nuget.org, or if you can't use Trusted Publishing, you can use an API key instead. In that case you can skip the previous section.
 
 The following steps will guide you through the nuget.org configuration, before proceeding please make sure you have a working account and are logged-in in nuget.org.
 
@@ -205,6 +242,9 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      id-token: write
+      contents: read
     steps:
     - name: Git Checkout
       uses: actions/checkout@master
@@ -218,6 +258,8 @@ jobs:
 
 The `on` section describes under which condition the workflow is triggered. Here, we specify that when there's a new commit on `main` *except* if it's on `README.md`, we trigger the workflow.
 
+The `permissions` section is only needed for Trusted Publishing. `id-token: write` allows the workflow to identify itself to nuget.org. Since setting permissions removes the default ones, we also have to add `contents: read` for the git checkout to keep working. If you use an API key, you can omit the whole section.
+
 Then, in our job, we add three actions :
 
 - `actions/checkout` make sure to use the latest version of the git checkout action
@@ -229,18 +271,20 @@ Now that everything is setup, we can add our action and fill its parameters acco
 
 ```
 - name: Publish VL Nuget
-    uses: vvvv/PublishVLNuget@1.0.47
+    uses: vvvv/PublishVLNuget@1.1.0
     with:
     csproj: src\VL.MyLib.csproj
     nuspec: deployment\VL.MyLib.nuspec
     icon-src: https://foo.bar/nugeticon.png
     icon-dst: ./nugeticon.png
-    nuget-key: ${{ secrets.NUGET_KEY }}
+    nuget-user: ${{ secrets.NUGET_USER }}
 ```
 
 > NOTE : paths in the workflow file are relative to the root of your repo!
 
-Wonder what is that `{{ secrets.NUGET_KEY }}`? Check [Getting a Nuget API Key](#getting-a-nugetorg-api-key).
+Wonder what is that `{{ secrets.NUGET_USER }}`? Check [Setting up Trusted Publishing](#setting-up-trusted-publishing).
+
+If you use an API key instead, replace the last line with `nuget-key: ${{ secrets.NUGET_KEY }}`. Check [Getting a Nuget API Key](#getting-a-nugetorg-api-key).
 
 ### Push!
 
