@@ -1,10 +1,9 @@
+# Managing NuGets
+
 > [!NOTE]
 > For latest docs regarding **vvvv gamma 8.0 and later**, see [Packman](packman.md).
 >
 > Information below applies to **vvvv gamma < 7.x only**!
-
-
-# Managing NuGets
 
 ![](../../images/libraries/vl-Dependencies-ManageNugets-Commandline.png)
 <center>Installing a nuget via the commandline</center>
