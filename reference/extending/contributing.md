@@ -38,12 +38,14 @@ You can of course also set multiple paths if you want to maintain different pack
 
 Packages found in a package-repository path will show up among `Dependencies > VL Nugets` like any other nuget you installed. So you can simply reference them in any .vl document and work on them. Note though that some packages may have a C# solution that would need to be built before the package works!
 
-By default [source-packages are read-only](../language/compilation.md#read-only-packages), meaning you cannot edit them in vvvv. In order to be able to edit individual packages you have to specify them as editable packages via [commandline argument](../hde/commandline-arguments.md), like:
+By default [packs are read-only](../language/compilation.md#read-only-packages), meaning you cannot edit them in vvvv. In order to be able to edit individual packages there are two ways:
 
+* Manually open (Ctrl+O or dropping it on the editor) a document (not a help patch) that belongs to a pack to treat that whole pack as editable
+* Specify a range of packs as editable via the `--editable-packages` [commandline argument](../hde/commandline-arguments.md), like e.g.:
 <pre>
 --editable-packages VL.Audio;VL.Devices*"
 </pre>
 
 ## Switching between source and binary packages
 
-Say you first installed the VL.Audio package as nuget and later decided to fork it and clone its sources to work on them as a source-package. By putting the sources in your package-repository path and telling vvvv about that path, vvvv will prefer source-packages to  binary nugets of the same name! Like this you can conveniently switch between working directly with your versioned sources or binaries of the same name by simply setting (or not) the package-repository path.
+Say you first installed the VL.Audio pack and later decided to fork it and clone its sources to work on them as a source-package. By putting the sources in your package-repository path and telling vvvv about that path, vvvv will prefer source-packages over binary packs of the same name! Like this you can conveniently switch between working directly with your versioned sources or binaries of the same name by simply including (or not) the a pack in the package-repository path.

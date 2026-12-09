@@ -53,10 +53,21 @@ Class operation nodes are part of a class, on which they operate. They are visua
 
 They always have a "State Output" pin that is visually connected to the corresponding "State Input" pin, indicating that the object coming in is the same as the object going out, only modified. 
 
-
 ## Optional Pins on Nodes
 
 Nodes can have Pins that are not visible by default. Rightclick a Node and press Configure to show a little inspector that allows you to show/hide optional Pins.
+
+## Pin editors
+
+Input pins of primitive types (string, int, float,...) that are unconnected, can be directly manipulated using the right mouse button. Interaction is the same as on [IOBoxes](ioboxes.md).
+
+By default values are not visible in the patch. Pins that are drawn bigger indicate that they have a value other than their types default. 
+
+Optionally, values can be configured to be visible in the patch for individual pins using the "Show in patch" toggle: 
+
+![](../../images/reference/language/pin-editor.png)
+
+This option defaults to true for pins of type string that have a [Choice Provider](../extending/writing-nodes.md#choice-providers).
 
 ## Pin groups
 

@@ -24,22 +24,22 @@ Restart editor extensions|<span class="keyseq"><kbd>Shift</kbd><kbd>F9</kbd></sp
 ## Windows
 Description|Action
 -|-
+Help Browser|<span class="keyseq"><kbd>F1</kbd></span>
 About|<span class="keyseq"><kbd>Shift</kbd><kbd>F1</kbd></span>
-Application Exporter|<span class="keyseq"><kbd>F10</kbd></span>
+Settings|<span class="keyseq"><kbd>Ctrl</kbd><kbd>F1</kbd></span>
 Debug Views|<span class="keyseq"><kbd>Ctrl</kbd><kbd>F2</kbd></span>
-Packman|<span class="keyseq"><kbd>Ctrl</kbd><kbd>F3</kbd></span>
+Log|<span class="keyseq"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F2</kbd></span>
+Key & Mouse Display|<span class="keyseq"><kbd>Shift</kbd><kbd>F2</kbd></span>
+Package Manager|<span class="keyseq"><kbd>Ctrl</kbd><kbd>F3</kbd></span>
+Reference Manager|<span class="keyseq"><kbd>Shift</kbd><kbd>F3</kbd></span>
 Channel Browser|<span class="keyseq"><kbd>Ctrl</kbd><kbd>F4</kbd></span>
 Console|<span class="keyseq"><kbd>Ctrl</kbd><kbd>F5</kbd></span>
-Help Browser|<span class="keyseq"><kbd>F1</kbd></span>
+Application Exporter|<span class="keyseq"><kbd>F10</kbd></span>
 Inspector|<span class="keyseq"><kbd>Ctrl</kbd><kbd>I</kbd></span>
-Key & Mouse Display|<span class="keyseq"><kbd>Shift</kbd><kbd>F2</kbd></span>
-Log|<span class="keyseq"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F2</kbd></span>
-NuGet Commandline|<span class="keyseq"><kbd>Ctrl</kbd><kbd>F3</kbd></span>
 Patch Documentation|<span class="keyseq"><kbd>Ctrl</kbd><kbd>M</kbd></span>
-Settings|<span class="keyseq"><kbd>Ctrl</kbd><kbd>F1</kbd></span>
-Show & Tell|<span class="keyseq"><kbd>Ctrl</kbd><kbd>3</kbd></span>
 Solution Explorer|<span class="keyseq"><kbd>Ctrl</kbd><kbd>J</kbd></span>
 Solution Explorer .NET Dependencies|<span class="keyseq"><kbd>Ctrl</kbd><kbd>U</kbd></span>
+Show & Tell|<span class="keyseq"><kbd>Ctrl</kbd><kbd>3</kbd></span>
 Make window topmost|<span class="keyseq"><kbd>Ctrl</kbd><kbd>T</kbd></span>
 
 ## Document Menu
@@ -172,8 +172,8 @@ Edit the value|Double leftclick
 *IOBox (Color)*: Change the alpha channel|<span class="keyseq"><kbd>Shift</kbd></span> + Rightdrag up/down
 
 ## Links
-Description|Action
--|-
+Description|Action|Help
+-|-|-
 Create an IOBox while linking|Finish with middleclick (or <span class="keyseq"><kbd>Alt</kbd></span> + leftclick) in the patch
 Create an input or output pin while linking|Finish with <span class="keyseq"><kbd>Ctrl</kbd></span> + leftclick in the patch
 Create a pad while linking|Finish with <span class="keyseq"><kbd>Shift</kbd></span> + leftclick in the patch
@@ -193,6 +193,7 @@ Insert a node into an existing link|Double leftclick the link
 Show a links tooltip to see its current value and the operation it is assigned to|Press <span class="keyseq"><kbd>Ctrl</kbd></span> while hovering the link
 Force a connection to a datahub that would otherwise not accept it|<span class="keyseq"><kbd>Space</kbd></span>
 Force to include links in a marquee selection despite nodes or pads are already part of it|<span class="keyseq"><kbd>Space</kbd></span>
+Rearranging Links|Grab link(s) near a hub (Pin, Pad,...) and drop them onto another hub|[Help](../language/links.md)
 
 ## Finders
 

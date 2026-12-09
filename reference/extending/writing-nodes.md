@@ -32,7 +32,7 @@ The first time a new .csproj file is created, you will see it is automatically r
 <center>A .csproj file referenced in a .vl document</center>
 
 > NOTE
-> Don't use referenced .csproj files when you're working on a library you're going to ship as a NuGet! It would force the whole package and all packages that depend on it editable, meaning you'd lose the benefit of a [read-only package](../language/compilation.md#read-only-packages). 
+> Don't use referenced .csproj files when you're working on a library you're going to ship as a Pack! It would force the whole package and all packages that depend on it editable, meaning you'd lose the benefit of a [read-only package](../language/compilation.md#read-only-packages). 
 
 ## Create the node
 Open the [NodeBrowser](../../hde/the_nodebrowser.md) and find the methods and classes of your c# file by their names.
@@ -370,7 +370,7 @@ Now in order to create a dynamic enum for VL we also need those two elements, th
 * The type needs to implement `IDynamicEnum`
 * The definition needs to implement `IDynamicEnumDefinition`
 
-both of which come with the VL.Core nuget.
+both of which come with the VL.Core NuGet.
 
 To make their use easier there are also baseclass implementations available:
 
@@ -458,3 +458,36 @@ public class ComPortDefinition : DynamicEnumDefinitionBase<ComPortDefinition>
 ```
 
 For using dynamic enums in VL, see: [Enumerations](https://thegraybook.vvvv.org/reference/language/enumerations.html#dynamic-enums).
+
+### Choice Providers
+
+A [dynamic enum](#dynamic-enums) limits an input to its entries, which works as long as the list doesn't depend on anything else. Some choices do: the resolutions a camera offers depend on which device is connected to the node, and the paths into an object depend on the object. Such a list can't be written as an enum, because what is valid is only known in the context of the node. For these cases there are choice providers. The editor asks the provider for suggestions while the user types, and the pin still accepts any text, so your node has to validate its input. Mark the input with the `ChoiceProvider` attribute and implement `IChoiceProvider`. The editor creates the provider (it needs a public parameterless constructor) and asks it for the choices:
+
+```csharp
+using VL.Core.Import;
+
+public static class Greeter
+{
+    public static string Greet([ChoiceProvider(typeof(GreetingChoiceProvider))] string greeting, string name)
+        => $"{greeting}, {name}!";
+}
+
+public sealed class GreetingChoiceProvider : IChoiceProvider
+{
+    public Task<IReadOnlyList<ChoiceEntry>?> GetChoicesAsync(IChoiceContext context, CancellationToken cancellationToken)
+    {
+        IReadOnlyList<ChoiceEntry>? choices = [new("Hello"), new("Hi"), new("Good morning")];
+        return Task.FromResult(choices);
+    }
+}
+```
+
+The choices show up in the order the provider returns them. A `ChoiceEntry` has a `Value`, which is what gets inserted, and an optional `Label`. If a label contains a tab, the part after it is shown as secondary text, for example the type behind a name. Return `null` if there is nothing to offer, for example because the node isn't running, and the editor falls back to a plain input.
+
+A choice can also set the type arguments of a generic node. Give the `ChoiceEntry` its `TypeArguments`, and picking the choice fills in the node's type parameters. The `PublicChannel` node works this way: its `Path` pin offers the names of the existing channels, and picking one also sets the node's type to the type of that channel's values, so the user doesn't have to choose it separately. The type arguments go to the type parameters that the inputs named in `ChoiceProviderRequires` don't determine, in the order the node declares them. If more than one is free, name the pins that show the types with `TypePins` on the `ChoiceProvider` attribute.
+
+To base the choices on the node itself, use the `IChoiceContext`: `ReadInputAsync` reads the value of another input pin and `ReadInstanceAsync` the process instance of the node. Both run your delegate on the thread of the runtime, so return an immutable result. Name the inputs your provider reads with `[ChoiceProviderRequires("Input")]` on the provider class. If the choices change over time, also implement `IChoiceNotifier`.
+
+A patch that wraps such a node passes the choices on: a pin that was created by the autoconnect of the node's pin inherits the provider, as long as the patch has the inputs named by `ChoiceProviderRequires`.
+
+The standard libraries come with a few providers you can use directly, for example [`ValuePathChoiceProvider`](https://github.com/vvvv/VL.StandardLibs/blob/main/VL.Core/src/ValuePathChoiceProvider.cs) for paths into an object (such as `Settings.Position.X`) and [`ChannelChoiceProvider`](https://github.com/vvvv/VL.StandardLibs/blob/main/VL.Core/src/Reactive/ChannelChoiceProvider.cs) for the names of global channels.

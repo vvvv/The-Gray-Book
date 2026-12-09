@@ -4,7 +4,7 @@ When opening the NodeBrowser via a left double-click anywhere on a patch what yo
 
 * Language primitives (Node, Input, IOBox,...)
 * A list of top-level node categories (2D, 3D, Animation,...)
-* A list of available nugets (VL)
+* A list of your favorite and currently referenced Packs
 
 <img src="../../images/hde/vl-Nodebrowser-Nodebrowser.png" height="460">
 
@@ -26,7 +26,7 @@ The circles on the left side are filters that let you quickly include or exclude
 
 The bottom two circles are two more filters:
 - Include internal nodes (those that are only visible inside this document)
-- Include external nodes (from referenced .dlls and NuGets)
+- Include external nodes (from referenced Packs and .dlls)
 
 ![](../../images/hde/vl-Nodebrowser-Filter2.png)
 
@@ -44,7 +44,7 @@ In both cases it helps to be familiar with the icons:
 
 <img src="../../images/hde/vl-Nodebrowser-Icon-Category.png" height="20"> Category
 
-<img src="../../images/hde/vl-Nodebrowser-Icon-Nuget.png" height="20"> NuGet Package
+<img src="../../images/hde/vl-Nodebrowser-Icon-Nuget.png" height="20"> Pack
 
 Nodes:
 
@@ -96,33 +96,15 @@ The language primitives are written in _italic_:
 
 Many of the primitives can be given a name directly after choosing to create them via the NodeBrowser. For Pins and Pads it also works the other way round: type a name into the NodeBrowser and then click Pin/Pad to create the respective element with already the desired name set.
 
-## Referencing packs
+## Referencing Packs
 
-All [available packs](https://vvvv.org/packs/) can directly be referenced via the Node Browser, without having to go via [Packman](packman.md).
+As an alternative to using [Packman](packman.md) you can simply add a reference to a pack via the Nodebrowser. 
 
-Type the name of any pack in the nodebrowser, select it and you're done:
+<img src="../../images/hde/vl-Nodebrowser-Nugets.png" height="460">
 
-<video width=100% controls autoplay>
-    <source src="../../images/reference/hde/packman-nfc.mp4" type="video/mp4">
-    Your browser does not support the video tag.  
-</video>
+Type the name of any pack, select it and you're done. When a pack is referenced, all its nodes show up in the NodeBrowser. 
 
-What does this do exactly? Two things: 
-- Downloads the preferred version (see below) of the pack
-- References this version of the pack with your active VL document
-
-Want to remove the pack again? Same trick:
-
-<video width=100% controls autoplay>
-    <source src="../../images/reference/hde/packman-nfc2.mp4" type="video/mp4">
-    Your browser does not support the video tag.  
-</video>
-
-So when do you now still need [Packman](packman.md)? 
-- To search for packs
-- To get more information about a VL pack
-- To adjust versions for referenced packs
-- To search for and reference .NET NuGets (ie. packs that are not specifically made for VL) 
+If you want to get rid of a pack again simply click the little "X" next to its entry in the NodeBrowser.
 
 ## Nodes that only differ by Signature
 We typically distinguish nodes by Name, Version or Category.
