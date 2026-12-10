@@ -54,8 +54,8 @@ Any assets referenced in a patch need to be available in that path! For mirrorin
 
 Examples:
 
-``  --server 192.168.0.11``  
-``  --server 192.168.0.11:34556``
+``  --server 192.168.0.11 --working-directory C:\MyProject``  
+``  --server 192.168.0.11:34556 --working-directory C:\MyProject``
 
 >NOTE
 >- The working directory does not have to be the same on Server and Clients!
