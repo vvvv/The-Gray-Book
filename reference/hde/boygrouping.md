@@ -14,7 +14,7 @@ Primarily, boygrouping synchronizes your projects patches (ie. the source code),
 
 This also includes any [pack](https://vvvv.org/packs) referenced in patches. Assuming the clients have internet access just like the server, they will automatically download all packs as needed.
 
-In addition to source code changes, Pausing [F6], Stepping [F7], Stopping [F8], Starting [F5] or Restarting [F9] the app on the server will also execute those commands on the clients. And when you close the server vvvv instance, also all connected client instances are closing.
+In addition to source code changes, Pausing <span class="keyseq"><kbd>F6</kbd>, Stepping <kbd>F7</kbd>, Stopping <kbd>F8</kbd>, Starting <kbd>F5</kbd> or Restarting <kbd>F9</kbd></span> the app on the server will also execute those commands on the clients. And when you close the server vvvv instance, also all connected client instances are closing.
 
 ## Usage
 In order to run a boygroup, you need to start vvvv with the following commandline arguments:
