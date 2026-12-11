@@ -1,80 +1,106 @@
 :root {
---docsearch-primary-color: #505050;
---docsearch-logo-color: #505050;
---docsearch-container-background: rgba(33, 33, 33, 0.8);
+  --docsearch-primary-color: var(--docs-fg-accent, #0969da);
+  --docsearch-logo-color: var(--docs-fg-muted, #656d76);
+  --docsearch-container-background: rgba(27, 31, 36, 0.5);
+  --docsearch-modal-background: var(--docs-bg-canvas, #ffffff);
+  --docsearch-modal-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --docsearch-searchbox-background: var(--docs-bg-subtle, #f6f8fa);
+  --docsearch-searchbox-focus-background: var(--docs-bg-canvas, #ffffff);
+  --docsearch-hit-background: var(--docs-bg-canvas, #ffffff);
+  --docsearch-hit-color: var(--docs-fg-default, #1f2328);
+  --docsearch-hit-active-color: #ffffff;
+  --docsearch-muted-color: var(--docs-fg-muted, #656d76);
+  --docsearch-footer-background: var(--docs-bg-subtle, #f6f8fa);
 }
 
-.ds-search
-{
-    width: 250px;
-    background-color: var(--bs-body-bg);
+[data-bs-theme="dark"] {
+  --docsearch-text-color: #e6edf3;
+  --docsearch-searchbox-shadow: inset 0 0 0 2px #2f81f7;
+  --docsearch-hit-shadow: none;
+  --docsearch-key-gradient: linear-gradient(-225deg, #21262d, #161b22);
+  --docsearch-key-shadow: inset 0 -2px 0 0 #30363d, inset 0 0 1px 1px #30363d, 0 1px 2px 1px rgba(0, 0, 0, 0.4);
+  --docsearch-footer-shadow: 0 -1px 0 0 #30363d;
 }
 
-.DocSearch-SearchBar
-{
-    /* position: relative; */
+.ds-search {
+  width: auto;
+  background-color: transparent;
 }
 
-.DocSearch-Modal
-{
-    margin: 0 auto auto;
-    border-radius: 0px;
+.DocSearch-Button {
+  height: 32px;
+  min-width: 220px;
+  padding: 0 0.6rem;
+  margin: 0;
+  border: 1px solid var(--docs-border-default, #d0d7de);
+  border-radius: 6px;
+  background-color: var(--docs-bg-subtle, #f6f8fa);
+  color: var(--docs-fg-muted, #656d76);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-@media (min-width: 768px) {
-    .DocSearch-Modal
-        {
-            margin: 110px auto auto;
-            border-radius: 3px;
-        }
-    }
-
-
-.DocSearch-Button
-{
-    border-radius: 2px;
-    height: 30px;
-    border-width: 1px;
-    border-style: solid;
-    border-radius: 2px;
-    border-color: var(--bs-border-color);
-    text-decoration: none;
-    background-color: var(--bs-body-bg);
-    padding: 0.5em 0.5em;
-    min-width: 200px;
-    color: var(--bs-secondary-color);
-    margin-right: auto;
-    margin-left: auto;
-}
-
-.DocSearch-Button:hover
-{
-    background-color: var(--bs-body-bg);
-    color: var(--bs-body-color);
+.DocSearch-Button:hover {
+  background-color: var(--docs-bg-canvas, #ffffff);
+  border-color: var(--docs-fg-accent, #0969da);
+  color: var(--docs-fg-default, #1f2328);
+  box-shadow: none;
 }
 
 .DocSearch-Button .DocSearch-Search-Icon {
-    color: var(--bs-border-color);
-}
-
-.DocSearch-Button-Keys
-{
-    padding-top: 3px;
-}
-
-.DocSearch-Button:hover
-{
-    box-shadow: inherit;
+  color: var(--docs-fg-muted, #656d76);
+  width: 15px;
+  height: 15px;
 }
 
 .DocSearch-Button-Placeholder {
-    padding: 0 60px 0 6px;
+  font-size: 0.8rem;
+  padding: 0 2rem 0 0.5rem;
 }
 
-.DocSearch-Logo svg {
-    color: var(--bs-border-color);
+.DocSearch-Button-Keys {
+  min-width: auto;
+  padding-top: 0;
 }
 
-.DocSearch-Logo .cls-1, .DocSearch-Logo .cls-2 {
-    color: var(--bs-border-color);
+.DocSearch-Button-Key {
+  background: var(--docs-bg-canvas, #ffffff);
+  border: 1px solid var(--docs-border-default, #d0d7de);
+  box-shadow: none;
+  color: var(--docs-fg-muted, #656d76);
+  width: 18px;
+  height: 18px;
+  font-size: 0.7rem;
+  padding: 0;
+  margin: 0 1px;
+}
+
+.DocSearch-Container {
+  z-index: 1060 !important;
+}
+
+body.DocSearch--active {
+  overflow: clip !important;
+}
+
+.DocSearch-Modal {
+  margin: 0 auto auto;
+  border-radius: 8px;
+  border: 1px solid var(--docs-border-default, #d0d7de);
+}
+
+@media (min-width: 768px) {
+  .DocSearch-Container {
+  z-index: 1060 !important;
+}
+
+body.DocSearch--active {
+  overflow: clip !important;
+}
+
+.DocSearch-Modal {
+    margin: 120px auto auto;
+  }
 }

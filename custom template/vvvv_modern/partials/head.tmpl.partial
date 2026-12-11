@@ -10,11 +10,14 @@
       {{#_description}}<meta name="description" content="{{_description}}">{{/_description}}
       
       <link rel="icon" href="{{_rel}}{{{_appFaviconPath}}}{{^_appFaviconPath}}favicon.ico{{/_appFaviconPath}}">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
       <link rel="stylesheet" href="{{_rel}}public/docfx.min.css">
-      <link rel="stylesheet" href="{{_rel}}public/main.css">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3"/>
-      <link rel="stylesheet" href="{{_rel}}public/customDocSearch.css">
       <link rel="stylesheet" href="https://vvvv.org/scss/_header.css">
+      <link rel="stylesheet" href="{{_rel}}public/main.css">
+      <link rel="stylesheet" href="{{_rel}}public/customDocSearch.css">
 
       <meta name="docfx:navrel" content="{{_navRel}}">
       <meta name="docfx:tocrel" content="{{_tocRel}}">
@@ -41,8 +44,9 @@
   </head>
 
   <script type="module">
+    import options from './{{_rel}}public/main.js'
     import { init } from './{{_rel}}public/docfx.min.js'
-    init()
+    init(options)
   </script>
 
   <script>

@@ -2,15 +2,14 @@
 <!-- HEADER -->
 <div id="vvvv-navbar"><a href="https://vvvv.org/" class="logo" title="vvvv - A visual live-programming environment for .NET"><img src="https://vvvv.org/img/vvvvquad.svg" alt="vvvv"></a><div class="vvvv-hamburger"><button id="vvvv-hamburgerButton" aria-label="Toggle navigation"><div class="vvvv-hamburger-stripes"><div></div><div></div><div></div></div></button></div><div id="vvvv-menu"><ul><li style="line-height:1em"><a href="https://vvvv.org/features" title="features">features</a></li><li style="line-height:1em"><a href="https://vvvv.org/blog" title="blog">blog</a></li><li style="line-height:1em"><a href="https://vvvv.org/showcase" title="showcase">showcase</a></li><li class="selected" style="line-height:1em"><a href="https://thegraybook.vvvv.org/" title="learn">learn</a></li><li style="line-height:1em"><a href="https://forum.vvvv.org/" title="forum">forum</a></li><li style="line-height:1em"><a href="https://vvvv.org/community" title="community">community</a></li><li style="line-height:1em"><a href="https://store.vvvv.org/" title="licensing">licensing</a></li><li style="line-height:1em"><a href="https://vvvv.org/support" title="support">support</a></li><li class="download" style="line-height:1em"><a href="https://vvvv.org/download" title="Download vvvv"><div class="icon download-icon"></div><span class="title">Download</span></a></li><li class="packs" style="line-height:1em"><a href="https://vvvv.org/packs" title="Packs for vvvv"><div class="icon pack-icon"></div><span class="title hidden">Packs for vvvv</span></a></li></ul></div></div>
 <!-- /HEADER -->
-<nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+<nav id="autocollapse" class="navbar navbar-expand-md docs-header border-bottom" role="navigation" aria-label="Documentation navigation">
   <div class="container-xxl flex-nowrap">
-    <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="btn btn-sm d-md-none border-0 docs-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
       <i class="bi bi-three-dots"></i>
     </button>
     <div class="collapse navbar-collapse" id="navpanel">
-      <div id="navbar">
-      </div>
-      <div id="docsearch" class="ds-search ds-search mx-auto mb-3 mb-md-0"></div> 
+      <div id="navbar"></div>
+      <div id="docsearch" class="ds-search ms-md-auto mb-2 mb-md-0"></div>
     </div>
   </div>
 </nav>

@@ -1,10 +1,13 @@
-<footer class="border-top">
+<footer class="border-top docs-footer">
   <div class="container-xxl">
-    <div class="flex-fill">
-      <div class="d-flex flex-column flex-sm-row justify-content-between pt-1 text-center small mx-3">
-        <p>Brought to you by <a href="https://vvvv.org" target="_blank">vvvv.org</a></p>
-        <p>Made with <a href="https://dotnet.github.io/docfx" target="_blank">docfx</a></p>
-        <p><a href="#top">Back to top</a></p>
+    <div class="docs-footer-inner">
+      <div class="docs-footer-links">
+        <span>Brought to you by <a href="https://vvvv.org" target="_blank" rel="noopener">vvvv.org</a></span>
+        <span class="docs-footer-sep">·</span>
+        <span>Built with <a href="https://dotnet.github.io/docfx" target="_blank" rel="noopener">DocFX</a></span>
+      </div>
+      <div class="docs-footer-top">
+        <a href="#top">Back to top</a>
       </div>
     </div>
   </div>
