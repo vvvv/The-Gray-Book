@@ -24,7 +24,7 @@ If you're familiar with visual creative coding environments, like:
 
 ### The Node Library
 
-vvvv is built in a very modular way. The initial download is only about 100mb (as of vvvv 8.0). Any additional functionality you want to use can be installed at the click of a button via the built-in [package manager](/reference/hde/packman.md). There is also this [online package browser](https://vvvv.org/packs) to give you an idea of what's available before even installing vvvv. 
+vvvv is built in a very modular way. The initial download is only about 100mb (as of vvvv 8.0). Any additional functionality you want to use can be installed at the click of a button via the built-in [Package Manager](../../hde/packman.md). There is also this [online package browser](https://vvvv.org/packs) to give you an idea of what's available before even installing vvvv. 
 
 Almost all libraries are open-source, including all of the core libraries, like:
 - VL.Stride: for 3d rendering, shader programming, VR,... based on [Stride](http://stride3d.net)
