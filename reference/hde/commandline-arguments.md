@@ -26,8 +26,8 @@ The following commandline arguments apply to both vvvv.exe and [vvvvc.exe](expor
 
 Description|Argument
 -|-
-Replace the default global location for NuGets|`--nuget-path` + path to directory
-List of package repositories used by VL to lookup packages. Most useful, when [working on libraries](../extending/contributing.md).|`--package-repositories` + a semi-colon separated list of package repository directories
+Replace the folder packs get extracted to (default: the global NuGet packages folder). Exporting uses it as well.|`--nuget-path` + path to directory
+List of package repositories: folders of single source packages, folders containing several source packages, or folders containing .nupkg files. See [Local packs during development](../best-practice/project-setup.md#local-packs-during-development).|`--package-repositories` + a semi-colon separated list of paths
 Opt-out of the read-only default for libraries in order to work on them. For details, see [Editable Packages](../language/compilation.md#editable-packages).|`--editable-packages` + a semi-colon separated list of packages. Glob patterns are allowed, e.g. VL.IO.*
 
 ## vvvvc.exe
