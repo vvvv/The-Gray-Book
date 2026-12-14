@@ -60,7 +60,7 @@ Like any other pack, they get extracted into the global NuGet packages folder (`
 > NuGet doesn't extract a pack again if that version is already in the packages folder. If you rebuild a pack without changing its version, delete its folder there (`<packages folder>\<pack id in lowercase>\<version>`) before restarting vvvv. Otherwise vvvv keeps using the previous build. Alternatively point `--nuget-path` to a separate folder you can simply delete.
 
 ### Exporting
-When [exporting](../hde/exporting.md) an application, the package sources vvvv uses, including these folders, are written to the `NuGet.config` of the generated project. No extra argument is needed.
+When [exporting](../hde/exporting.md) an application, the package sources vvvv uses, including these folders, are written to the `NuGet.config` of the generated project. No extra argument is needed. Only these sources are used: sources from your user-wide NuGet configuration (`%AppData%\NuGet\NuGet.Config`) or from nuget.config files above the export folder don't count.
 
 ## Central pack versioning
 If for a project you want to centrally control the versions of used packs, use a [Directory.Packages.props](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management) file next to the main .vl document or in one of its parent folders.
