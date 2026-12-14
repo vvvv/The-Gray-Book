@@ -5,7 +5,7 @@ For projects at a certain size you'll want to know about the following possibili
 ## Package sources
 Package sources can be configured like in any other .NET project.
 
-[nuget.org](https://nuget.org) is only the default source for packs. For in-house development you may want to add your own NuGet feed that serves private packs in addition to the public ones. 
+[nuget.org](https://nuget.org) is only the default source for packs. For in-house development you may want to add your own NuGet feed that serves private packs in addition to the public ones. Note that also a local folder that stores .nupkg files can act as a NuGet source! 
 
 This is possible using a [nuget.config](https://learn.microsoft.com/en-us/nuget/reference/nuget-config-file) file, placed next to your main .vl document or in one of its parent folders. 
 
@@ -16,7 +16,14 @@ For example, to access a private feed hosted on github, a config like this is ca
 ```xml
 <configuration>
   <packageSources>
+    <!-- A private online NuGet feed -->
     <add key="MyPrivateNuGetFeed" value="https://nuget.pkg.github.com/GITHUB_USERNAME/index.json" />
+
+    <!-- A local NuGet feed can be specified with absolut or relative path -->
+    <add key="MyLocalPackages" value="..\local-packages" />
+   
+    <!-- Standard NuGet feed -->
+    <add key="nuget.org" value="https://nuget.org" />
   </packageSources>
   <packageSourceCredentials>
     <MyPrivateNuGetFeed>
