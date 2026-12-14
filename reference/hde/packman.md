@@ -130,11 +130,11 @@ Despite the sheer number of packs available, you may realize that often you only
 
 ![](../../images/reference/hde/packman-fav.png)
 
-And then get quick access to those in a separate listing:
+And then get quick access to those in a separate listing in Packman and also in the Node Browser:
 
 ![](../../images/reference/hde/packman-fav2.png)
 
-Little caveat: If you've used favorites in the Helpbrowser before, those will not be transferred to the new system automatically.
+Little caveat: If you've used favorites in the Helpbrowser before 8.0, those will not be transferred to the new system automatically.
 
 ## Support developers
 
