@@ -24,6 +24,7 @@
 
 .ds-search {
   width: auto;
+  flex-shrink: 0;
   background-color: transparent;
 }
 
@@ -53,6 +54,10 @@
   color: var(--docs-fg-muted, #656d76);
   width: 15px;
   height: 15px;
+}
+
+.DocSearch-Button:hover .DocSearch-Search-Icon {
+  color: var(--docs-fg-default, #1f2328);
 }
 
 .DocSearch-Button-Placeholder {
@@ -87,20 +92,64 @@ body.DocSearch--active {
 
 .DocSearch-Modal {
   margin: 0 auto auto;
-  border-radius: 8px;
-  border: 1px solid var(--docs-border-default, #d0d7de);
+  border-radius: 0;
+  border: none;
+}
+
+@media (width < 860px) {
+  .DocSearch-Button {
+    width: 34px;
+    height: 34px;
+    min-width: 0;
+    padding: 0;
+    justify-content: center;
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .DocSearch-Button:hover {
+    background-color: var(--docs-bg-muted, #eaeef2);
+    border-color: transparent;
+  }
+
+  .DocSearch-Button-Placeholder,
+  .DocSearch-Button-Keys {
+    display: none;
+  }
 }
 
 @media (min-width: 768px) {
-  .DocSearch-Container {
-  z-index: 1060 !important;
-}
-
-body.DocSearch--active {
-  overflow: clip !important;
-}
-
-.DocSearch-Modal {
+  .DocSearch-Modal {
     margin: 120px auto auto;
+    border-radius: 8px;
+    border: 1px solid var(--docs-border-default, #d0d7de);
   }
+}
+
+#tocMobileNav .ds-search {
+  width: 100%;
+}
+
+#tocMobileNav .DocSearch-Button {
+  width: 100%;
+  height: 36px;
+  min-width: 0;
+  padding: 0 0.7rem;
+  justify-content: flex-start;
+  background-color: var(--docs-bg-subtle, #f6f8fa);
+  border: 1px solid var(--docs-border-default, #d0d7de);
+}
+
+#tocMobileNav .DocSearch-Button:hover {
+  background-color: var(--docs-bg-canvas, #ffffff);
+  border-color: var(--docs-fg-accent, #0969da);
+}
+
+#tocMobileNav .DocSearch-Button-Placeholder {
+  display: inline-block;
+  padding: 0 0.5rem;
+}
+
+#tocMobileNav .DocSearch-Button-Keys {
+  display: none;
 }

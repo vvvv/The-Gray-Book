@@ -242,9 +242,55 @@ function initAffix() {
   window.addEventListener('resize', onScroll, { passive: true });
 }
 
+/**
+ * Allow wrapping only on unusually long inline code spans so short flags and
+ * identifiers (e.g. --nuget-path) never break across lines.
+ */
+function initInlineCode() {
+  for (const code of document.querySelectorAll('article :not(pre) > code')) {
+    if (code.textContent.length > 40) {
+      code.classList.add('code-wrap');
+    }
+  }
+}
+
+/**
+ * Move site navigation, theme switcher, and search inside #tocOffcanvas on small
+ * screens so everything lives in one drawer, and restore them on desktop.
+ */
+function initMobileNav() {
+  const navpanel = document.getElementById('navpanel');
+  const mobileSlot = document.getElementById('tocMobileNav');
+  const navbar = document.getElementById('navbar');
+  const docsearch = document.getElementById('docsearch');
+  const tocOffcanvas = document.getElementById('tocOffcanvas');
+  if (!navpanel || !mobileSlot || !navbar || !docsearch) return;
+
+  const mobileQuery = window.matchMedia('(width < 768px)');
+
+  const sync = () => {
+    if (mobileQuery.matches) {
+      mobileSlot.append(navbar, docsearch);
+    } else {
+      navpanel.append(navbar, docsearch);
+    }
+  };
+
+  sync();
+  mobileQuery.addEventListener('change', sync);
+
+  docsearch.addEventListener('click', () => {
+    if (tocOffcanvas?.classList.contains('show')) {
+      tocOffcanvas.querySelector('[data-bs-dismiss="offcanvas"]')?.click();
+    }
+  }, true);
+}
+
 function initCustom() {
   initHeaderOffset();
+  initMobileNav();
   initImages();
+  initInlineCode();
   initToc();
   initAffix();
 }
@@ -256,5 +302,19 @@ if (document.readyState === 'loading') {
 }
 
 export default {
-  iconLinks: []
+  iconLinks: [],
+  configureHljs(hljs) {
+    hljs.registerLanguage('plain', () => ({
+      contains: [
+        { begin: /[a-z]+:\/\/\S+/i },
+        { className: 'comment', begin: /\/\//, end: /$/ }
+      ]
+    }));
+
+    for (const code of document.querySelectorAll('pre code')) {
+      if (!/\b(?:lang-|language-|nohighlight\b)/.test(code.className)) {
+        code.classList.add('language-plain');
+      }
+    }
+  }
 };

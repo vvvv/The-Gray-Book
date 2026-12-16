@@ -1,1 +1,1 @@
-docfx build docfx.json
+docfx build docfx.json && node scripts/convert-png-to-webp.mjs _site
