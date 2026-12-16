@@ -130,9 +130,12 @@ function enrichSeoMetadata(model) {
     model._markdownUrl = baseUrl + '/' + mdPath;
   }
 
-  var ogImageRel = normalizePath(model._ogImage || 'images/vvvv_og.png');
+  var ogImageRel = normalizePath(model._ogImage || 'images/og-cover.png');
   model._ogType = isLanding ? 'website' : 'article';
   model._ogImageUrl = baseUrl + '/' + ogImageRel;
+  model._ogImageWidth = /og-cover\.png$/i.test(ogImageRel) ? '1200' : '';
+  model._ogImageHeight = /og-cover\.png$/i.test(ogImageRel) ? '630' : '';
+  model._ogImageAlt = 'The Gray Book — vvvv gamma documentation';
   model._twitterCard = /vvvv_og\.png$/i.test(ogImageRel) ? 'summary' : 'summary_large_image';
 
   var rawTitleText = collapseWhitespace(decodeHtmlEntities(stripTags(model.rawTitle || '')));

@@ -951,8 +951,8 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
     }
   }
 
-  if (!fs.existsSync(path.join(siteDir, 'images/vvvv_og.png'))) {
-    errors.push('Social preview image images/vvvv_og.png is missing from _site (must stay PNG).');
+  if (!fs.existsSync(path.join(siteDir, 'images/og-cover.png'))) {
+    errors.push('Social preview image images/og-cover.png is missing from _site (must stay PNG).');
   }
 
   for (const requiredFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'docs-index.json']) {
@@ -1050,8 +1050,14 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
     if (!/<meta\s+property=["']og:title["']\s+content=["'][^"']+["']/i.test(html)) {
       errors.push(`${htmlRel}: missing og:title`);
     }
-    if (!/<meta\s+property=["']og:image["']\s+content=["']https?:\/\/[^"']+["']/i.test(html)) {
+    const ogImgMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["'](https?:\/\/[^"']+)["']/i);
+    if (!ogImgMatch) {
       errors.push(`${htmlRel}: missing og:image`);
+    } else if (ogImgMatch[1].startsWith(baseUrl)) {
+      const ogRel = ogImgMatch[1].slice(baseUrl.length).replace(/^\/+/, '');
+      if (!ogRel || !fs.existsSync(path.join(siteDir, ogRel))) {
+        errors.push(`${htmlRel}: og:image target missing (${ogImgMatch[1]})`);
+      }
     }
     const mdAlt = html.match(/<link\s+rel=["']alternate["']\s+type=["']text\/markdown["']\s+href=["']([^"']+)["']/i);
     if (!mdAlt) {
