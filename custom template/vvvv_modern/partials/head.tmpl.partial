@@ -4,14 +4,31 @@
       <meta http-equiv="refresh" content="0;URL='{{redirect_url}}'">
     {{/redirect_url}}
     {{^redirect_url}}
-      <title>{{#title}}{{title}}{{/title}}{{^title}}{{>partials/title}}{{/title}} {{#_appTitle}}| {{_appTitle}} {{/_appTitle}}</title>
+      <title>{{_seoTitle}}</title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="title" content="{{#title}}{{title}}{{/title}}{{^title}}{{>partials/title}}{{/title}} {{#_appTitle}}| {{_appTitle}} {{/_appTitle}}">
-      {{#_description}}<meta name="description" content="{{_description}}">{{/_description}}
-      
+      {{#_metaDescription}}<meta name="description" content="{{_metaDescription}}">{{/_metaDescription}}
+      {{#_canonicalUrl}}<link rel="canonical" href="{{_canonicalUrl}}">{{/_canonicalUrl}}
+      {{#_markdownUrl}}<link rel="alternate" type="text/markdown" href="{{_markdownUrl}}">{{/_markdownUrl}}
+      {{#_noindex}}<meta name="robots" content="noindex, follow">{{/_noindex}}
+
+      <meta property="og:type" content="{{_ogType}}">
+      {{#_siteName}}<meta property="og:site_name" content="{{_siteName}}">{{/_siteName}}
+      <meta property="og:title" content="{{_seoTitle}}">
+      {{#_metaDescription}}<meta property="og:description" content="{{_metaDescription}}">{{/_metaDescription}}
+      {{#_canonicalUrl}}<meta property="og:url" content="{{_canonicalUrl}}">{{/_canonicalUrl}}
+      {{#_ogImageUrl}}<meta property="og:image" content="{{_ogImageUrl}}">{{/_ogImageUrl}}
+
+      <meta name="twitter:card" content="{{_twitterCard}}">
+      <meta name="twitter:title" content="{{_seoTitle}}">
+      {{#_metaDescription}}<meta name="twitter:description" content="{{_metaDescription}}">{{/_metaDescription}}
+      {{#_ogImageUrl}}<meta name="twitter:image" content="{{_ogImageUrl}}">{{/_ogImageUrl}}
+
       <link rel="icon" href="{{_rel}}{{{_appFaviconPath}}}{{^_appFaviconPath}}favicon.ico{{/_appFaviconPath}}">
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link rel="preconnect" href="https://ZHW2WU2R4S-dsn.algolia.net" crossorigin>
+      <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+      <link rel="preconnect" href="https://vvvv.org" crossorigin>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
       <link rel="stylesheet" href="{{_rel}}public/docfx.min.css">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3"/>
@@ -39,17 +56,16 @@
       <meta name="loc:copy" content="{{__global.copy}}">
 
       <script defer data-domain="thegraybook.vvvv.org" src="https://plausible.io/js/script.js"></script>
-      
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+      <script type="module">
+        import options from './{{_rel}}public/main.js'
+        import { init } from './{{_rel}}public/docfx.min.js'
+        init(options)
+      </script>
     {{/redirect_url}}
   </head>
-
-  <script type="module">
-    import options from './{{_rel}}public/main.js'
-    import { init } from './{{_rel}}public/docfx.min.js'
-    init(options)
-  </script>
-
-  <script>
-    const theme = localStorage.getItem('theme') || 'auto'
-    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
-  </script>

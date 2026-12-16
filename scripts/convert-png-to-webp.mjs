@@ -7,6 +7,8 @@ import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
+const PRESERVE_PNG_PATHS = new Set(['images/vvvv_og.png', 'images/og-cover.png']);
+
 function parseArgs(argv) {
   let targetDir = '_site';
   let strict = process.env.CI === 'true';
@@ -241,6 +243,14 @@ async function main() {
 
   await runPool(pngFiles, concurrency, async (pngPath) => {
     const stat = await fs.promises.stat(pngPath);
+    const relPng = toPosixRelative(targetDir, pngPath);
+
+    if (PRESERVE_PNG_PATHS.has(relPng.toLowerCase())) {
+      skippedCount++;
+      origBytes += stat.size;
+      newBytes += stat.size;
+      return;
+    }
 
     if (await isAnimatedPng(pngPath)) {
       skippedCount++;
@@ -258,7 +268,6 @@ async function main() {
 
       if (webpStat.size < stat.size) {
         await fs.promises.unlink(pngPath);
-        const relPng = toPosixRelative(targetDir, pngPath);
         const relWebp = toPosixRelative(targetDir, webpPath);
         convertedExact.set(relPng, relWebp);
         convertedLower.set(relPng.toLowerCase(), relWebp);

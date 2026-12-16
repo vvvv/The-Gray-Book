@@ -14,15 +14,21 @@ jobs:
     
     # Setup .NET SDK
     - name: Dotnet Setup
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 6.x
 
-    # Checkout repo
-    - name: Checkout repo
-      uses: actions/checkout@v1
+    # Setup Node.js
+    - name: Node Setup
+      uses: actions/setup-node@v4
       with:
-        fetch-depth: 1
+        node-version: 20
+
+    # Checkout repo (full history for sitemap <lastmod> dates)
+    - name: Checkout repo
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
     
     # Install DocFX 2.71.0
     - name: Install DocFX
@@ -32,7 +38,11 @@ jobs:
       run: sudo apt-get update && sudo apt-get install -y webp
 
     - name: Build documentation
-      run: ./build.bat
+      run: |
+        rm -rf _site
+        docfx build docfx.json
+        node scripts/convert-png-to-webp.mjs _site --strict
+        node scripts/postbuild-seo-llm.mjs _site --check
     
     - name: SFTP Deploy
       uses: wlixcc/SFTP-Deploy-Action@v1.0

@@ -54,16 +54,20 @@
             <div class="next-article d-print-none border-top" id="nextArticle"></div>
             {{/_disableNextArticle}}
 
-            {{^_disableContribution}}
             <div class="contribution d-print-none">
+              {{^_disableContribution}}
               {{#sourceurl}}
               <a href="{{sourceurl}}" class="edit-link">{{_improveThisDoc}}</a>
               {{/sourceurl}}
               {{^sourceurl}}{{#docurl}}
               <a href="{{docurl}}" class="edit-link">{{_improveThisDoc}}</a>
               {{/docurl}}{{/sourceurl}}
+              {{/_disableContribution}}
+              {{#_markdownRelUrl}}
+              <a href="{{_markdownRelUrl}}" class="edit-link markdown-link">View Markdown</a>
+              <button type="button" class="edit-link copy-md-btn" data-md-url="{{_markdownRelUrl}}">Copy Markdown</button>
+              {{/_markdownRelUrl}}
             </div>
-            {{/_disableContribution}}
           </div>
 
           <div class="affix">

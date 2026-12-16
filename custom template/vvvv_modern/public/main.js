@@ -26,7 +26,7 @@ function initHeaderOffset() {
 function initImages() {
   for (const img of document.querySelectorAll('article img')) {
     const height = img.getAttribute('height');
-    if (height && /^\d+$/.test(height)) {
+    if (height && /^\d+$/.test(height) && !img.hasAttribute('data-intrinsic-size')) {
       img.style.maxHeight = `${height}px`;
       img.style.height = 'auto';
       img.style.width = 'auto';
@@ -286,6 +286,33 @@ function initMobileNav() {
   }, true);
 }
 
+function initCopyMarkdown() {
+  for (const btn of document.querySelectorAll('.copy-md-btn')) {
+    btn.addEventListener('click', async () => {
+      const mdUrl = btn.dataset.mdUrl;
+      if (!mdUrl) return;
+      const defaultLabel = btn.dataset.defaultLabel || btn.textContent;
+      btn.dataset.defaultLabel = defaultLabel;
+
+      try {
+        const res = await fetch(mdUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const md = await res.text();
+        await navigator.clipboard.writeText(md);
+        btn.textContent = 'Copied!';
+      } catch {
+        btn.textContent = 'Copy failed';
+      }
+
+      clearTimeout(Number(btn.dataset.resetTimer || 0));
+      const timerId = setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 1800);
+      btn.dataset.resetTimer = String(timerId);
+    });
+  }
+}
+
 function initCustom() {
   initHeaderOffset();
   initMobileNav();
@@ -293,6 +320,7 @@ function initCustom() {
   initInlineCode();
   initToc();
   initAffix();
+  initCopyMarkdown();
 }
 
 if (document.readyState === 'loading') {

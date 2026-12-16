@@ -8,7 +8,7 @@
    * https://github.com/a-v-l/dsgvo-video-embed
    */
 
-  const youtube = `<h1>Embedded YouTube Video</h1>
+  const youtube = `<p class="video-wall-title">Embedded YouTube Video</p>
   <div class="text">When playing the video, you accept the <a href="https://www.youtube.com/privacy" target="_blank">YouTube privacy policy</a>.</div>  
   <div class="buttons">
     <div class="playButton">
@@ -19,7 +19,7 @@
     <a href="https://youtu.be/%id%" rel="noopener" target="_blank" title="Open YouTube">Watch on YouTube</a>
   </div>`;
 
-  const vimeo = `<h1>Embedded Vimeo Video</h1>
+  const vimeo = `<p class="video-wall-title">Embedded Vimeo Video</p>
   <div class="text">When playing the video, you accept the <a href="https://vimeo.com/privacy" target="_blank">Vimeo privacy policy</a>.</div>  
   <div class="buttons">
     <div class="playButton">

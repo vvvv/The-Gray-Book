@@ -6,6 +6,8 @@ exports.preTransform = function (model) {
 };
 
 exports.postTransform = function (model) {
+  enrichSeoMetadata(model);
+
   var layout = model.layout || model._layout;
   if (layout !== 'landing') {
     return model;
@@ -15,6 +17,143 @@ exports.postTransform = function (model) {
   model.landing = parseLanding(model.rawTitle || '', model.conceptual || '', model.title || '');
   return model;
 };
+
+function normalizePath(p) {
+  return (p || '').replace(/\\/g, '/').replace(/^\.\//, '').replace(/^\/+/, '');
+}
+
+function decodeHtmlEntities(str) {
+  if (!str) return '';
+  return str
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&#x27;|&apos;/gi, "'");
+}
+
+function collapseWhitespace(str) {
+  return trimStr((str || '').replace(/\s+/g, ' '));
+}
+
+function truncateDescription(text, maxLen) {
+  var clean = collapseWhitespace(text);
+  if (clean.length <= maxLen) return clean;
+  var slice = clean.slice(0, maxLen - 3);
+  var lastSpace = slice.lastIndexOf(' ');
+  if (lastSpace > Math.floor((maxLen - 3) * 0.6)) {
+    slice = slice.slice(0, lastSpace);
+  }
+  return slice.replace(/[\s,;:.\-]+$/, '') + '...';
+}
+
+function extractMetaDescription(model, cleanTitle) {
+  var explicit = trimStr(model.description || model._description || '');
+  if (explicit) {
+    return truncateDescription(explicit, 160);
+  }
+
+  var html = model.conceptual || '';
+  if (html) {
+    var withoutCode = html.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, ' ');
+    var pRe = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+    var pMatch;
+    var parts = [];
+    var combinedLen = 0;
+
+    while ((pMatch = pRe.exec(withoutCode)) !== null) {
+      var pText = collapseWhitespace(decodeHtmlEntities(stripTags(pMatch[1])));
+      if (!pText) continue;
+      parts.push(pText);
+      combinedLen += pText.length + 1;
+      if (combinedLen >= 165) break;
+    }
+
+    var prose = collapseWhitespace(parts.join(' '));
+    if (!prose) {
+      var withoutHeadings = withoutCode.replace(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>/gi, ' ');
+      prose = collapseWhitespace(decodeHtmlEntities(stripTags(withoutHeadings)));
+    }
+    if (prose && prose.length >= 20) {
+      return truncateDescription(prose, 160);
+    }
+  }
+
+  var subject = cleanTitle || 'this topic';
+  return 'Documentation for ' + subject + ' in vvvv gamma, the visual live-programming environment for .NET.';
+}
+
+function disambiguateTitle(baseTitle, normPath) {
+  var title = trimStr(baseTitle);
+  var lower = title.toLowerCase();
+
+  if (normPath.indexOf('introduction/') === 0) {
+    if (lower === 'nodes' || lower === 'the language' || lower === 'operations' ||
+        lower === 'generics' || lower === 'patches' || lower === 'properties') {
+      return title + ' (Explanations)';
+    }
+  } else if (normPath.indexOf('reference/getting-started/beta/') === 0) {
+    if (lower === 'nodes' || lower === 'the language' || lower === 'user interface' || lower === 'evaluation') {
+      return title + ' (For vvvv beta Users)';
+    }
+  } else if (normPath.indexOf('reference/language/') === 0) {
+    if (lower === 'nodes' || lower === 'operations' || lower === 'generics') {
+      return title + ' (VL Language)';
+    }
+  } else if (normPath === 'reference/libraries/3d/projectionmapping.html') {
+    return 'Projection Mapping (3D)';
+  } else if (normPath === 'reference/libraries/other-io.html' && lower === 'io') {
+    return 'Other IO';
+  } else if (normPath === 'reference/hde/keyboard-shortcuts-2.html') {
+    return 'Keyboard Shortcuts (Legacy)';
+  } else {
+    var clMatch = /^changelog\/(\d+\.\d+|\d+\.x)\.html$/i.exec(normPath);
+    if (clMatch && lower.indexOf('changelog') === -1) {
+      return 'vvvv gamma ' + clMatch[1] + ' Changelog';
+    }
+  }
+
+  return title;
+}
+
+function enrichSeoMetadata(model) {
+  var baseUrl = trimStr(model._siteBaseUrl || 'https://thegraybook.vvvv.org').replace(/\/+$/, '');
+  var normPath = normalizePath(model._path || '');
+  var layout = model.layout || model._layout;
+  var isLanding = (layout === 'landing' || normPath === 'index.html');
+
+  model._canonicalUrl = isLanding ? (baseUrl + '/') : (baseUrl + '/' + normPath);
+
+  var mdPath = normPath.replace(/\.html$/i, '.md');
+  if (mdPath) {
+    var lastSlash = mdPath.lastIndexOf('/');
+    model._markdownRelUrl = lastSlash >= 0 ? mdPath.slice(lastSlash + 1) : mdPath;
+    model._markdownUrl = baseUrl + '/' + mdPath;
+  }
+
+  var ogImageRel = normalizePath(model._ogImage || 'images/vvvv_og.png');
+  model._ogType = isLanding ? 'website' : 'article';
+  model._ogImageUrl = baseUrl + '/' + ogImageRel;
+  model._twitterCard = /vvvv_og\.png$/i.test(ogImageRel) ? 'summary' : 'summary_large_image';
+
+  var rawTitleText = collapseWhitespace(decodeHtmlEntities(stripTags(model.rawTitle || '')));
+  var baseTitle = collapseWhitespace(model.seoTitle || model.title || rawTitleText || '');
+  var cleanTitle = disambiguateTitle(baseTitle, normPath);
+
+  if (isLanding && !model.seoTitle) {
+    model._seoTitle = 'vvvv gamma Documentation | The Gray Book';
+  } else {
+    var appTitle = trimStr(model._appTitle || '');
+    if (cleanTitle && appTitle) {
+      model._seoTitle = cleanTitle + ' | ' + appTitle;
+    } else {
+      model._seoTitle = cleanTitle || appTitle || 'The Gray Book';
+    }
+  }
+
+  model._metaDescription = extractMetaDescription(model, cleanTitle);
+}
 
 function trimStr(str) {
   return (str || '').replace(/^\s+|\s+$/g, '');
