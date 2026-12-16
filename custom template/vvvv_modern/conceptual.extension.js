@@ -101,8 +101,6 @@ function disambiguateTitle(baseTitle, normPath) {
     if (lower === 'nodes' || lower === 'operations' || lower === 'generics') {
       return title + ' (VL Language)';
     }
-  } else if (normPath === 'reference/libraries/3d/projectionmapping.html') {
-    return 'Projection Mapping (3D)';
   } else if (normPath === 'reference/libraries/other-io.html' && lower === 'io') {
     return 'Other IO';
   } else if (normPath === 'reference/hde/keyboard-shortcuts-2.html') {

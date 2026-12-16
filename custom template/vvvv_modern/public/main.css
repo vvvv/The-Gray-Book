@@ -749,10 +749,28 @@ body[data-layout="landing"] .main-columns > .content > article [id] {
   gap: 0.5rem;
 }
 
-button.copy-md-btn {
+.contribution .markdown-link,
+.contribution .copy-md-btn {
   background: transparent;
   border: 0;
+  border-radius: 0;
+  padding: 0.25rem 0.25rem;
   cursor: pointer;
+}
+
+.contribution a.edit-link.markdown-link::before,
+.contribution button.copy-md-btn::before {
+  content: none;
+}
+
+.contribution .markdown-link:hover,
+.contribution .markdown-link:focus,
+.contribution .copy-md-btn:hover,
+.contribution .copy-md-btn:focus {
+  background-color: transparent;
+  color: var(--docs-fg-default);
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
 }
 
 .edit-link {
@@ -1446,17 +1464,17 @@ body:not([data-layout="landing"]) .content article a:not(:has(img), .btn, .nav-l
 }
 
 .content article h4 {
-  font-size: 1rem;
+  font-size: 1.075rem;
   margin: 1.5rem 0 1rem;
 }
 
 .content article h5 {
-  font-size: 0.9rem;
+  font-size: 1rem;
   margin: 1.5rem 0 1rem;
 }
 
 .content article h6 {
-  font-size: 0.85rem;
+  font-size: 0.925rem;
   margin: 1.5rem 0 1rem;
   color: var(--docs-fg-muted);
 }
