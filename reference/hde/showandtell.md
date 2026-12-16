@@ -23,13 +23,13 @@ Press the `Add Account` button and specify:
 * The instance (without http://, e.g.: pixelfed.de)
 * The access token
 
-#### Pixelfed access token
+### Pixelfed access token
 
 In your Pixelfed account, go to `Settings > Applications > Create New Token`
 
 Fill out the form, make sure to enable the `Write` scope and press `Create`. This will prompt you with an access token that you copy-paste into the account configuration. 
 
-#### Mastodon access token
+### Mastodon access token
 
 In your Mastodon account, go to `Preferences > Development > New Application`
 

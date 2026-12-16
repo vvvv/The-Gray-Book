@@ -1,5 +1,7 @@
 ---
 layout: landing
+title: vvvv gamma Documentation
+description: "Official documentation for vvvv gamma and the VL visual live-programming language for .NET: getting started, tutorials, Stride 3D, libraries, and C# extensions."
 _disableAffix: true
 _disableBreadcrumb: true
 _disableNextArticle: true
@@ -37,10 +39,10 @@ Explore courses, tutorials, examples, and the reference documentation below.
 
 ## Examples
 - [VL.TheBigBang](https://github.com/chkw-rks/VL.TheBigBang): A tutorial series for absolute beginners, covering all nodes and techniques (by chk)
-- [VL.GenerativeGestaltung](https://forum.vvvv.org/t/vl-generativegestaltung/19350): Examples following the [Generative Gestaltung v2](http://www.generative-gestaltung.de/2/) book (by phlegma)
+- [VL.GenerativeGestaltung](https://forum.vvvv.org/t/vl-generativegestaltung/19350): Examples following the [Generative Gestaltung v2](https://www.generative-gestaltung.de/2/) book (by phlegma)
 - [VL.ExtendedTutorials](https://github.com/TobyKLight/VL.ExtendedTutorials): Extended tutorial help patches (by TobyK)
-- [Nodevember2022](https://forum.vvvv.org/t/vl-examples-patches-playground01/21166): Examples made following [Nodevember](http://www.nodevember.io/) prompts (by CeeYaa)
-- [Genuary2023](http://www.github.com/CeeYaa/Genuary2023): Examples made following [Genuary](http://www.genuary.art/) prompts (by CeeYaa)
+- [Nodevember2022](https://forum.vvvv.org/t/vl-examples-patches-playground01/21166): Examples made following [Nodevember](https://nodevember.io/) prompts (by CeeYaa)
+- [Genuary2023](https://github.com/CeeYaa/Genuary2023): Examples made following [Genuary](https://genuary.art/) prompts (by CeeYaa)
 
 ## Documentation
 

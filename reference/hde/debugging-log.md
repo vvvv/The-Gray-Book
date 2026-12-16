@@ -4,7 +4,7 @@ For an introduction to logging watch the vvvvTv episode: [Logging](https://youtu
 
 The log is collecting all messages over time and shows you the whole history, until you clear it or the buffer runs over (Buffer length defaults to 5000 but can be configured via the Settings).
 
-![](../../images/reference/hde/2023-12-20-21-15-29.png)
+![Log window displaying chronological application messages and severity levels](../../images/reference/hde/2023-12-20-21-15-29.png)
 
 ## Severity Threshold
 Every log message has one of the following severities assigned:

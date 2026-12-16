@@ -2,7 +2,7 @@
 
 Using presets you can take snapshots of any combination of [Public Channels](the_channelbrowser.md), store and recall them again anytime. A simple recall will jump to the stored value. Using a transition, values will be smoothly converged to. 
 
-![](../../images/reference/hde/presets.png)
+![Channel Browser preset column and Presets Panel for storing snapshots](../../images/reference/hde/presets.png)
 <center><small>A preset column to store, and the Presets Panel to trigger snapshots</small></center>
 
 ## Storing presets
@@ -10,7 +10,7 @@ There are two ways to store presets:
 - Via the Channel Browsers "Preset Columns"
 - Via a set of nodes
 
-![](../../images/reference/hde/preset-columns.png)
+![Multiple preset columns capturing parallel channel snapshots](../../images/reference/hde/preset-columns.png)
 
 <center><small>Multiple preset columns can be used in parallel, allowing you to capture and manipulate presets.</small></center>
 
@@ -23,7 +23,7 @@ There are two ways to recall presets:
 - Via the Channel Browsers "Presets Panel"
 - Via a set of nodes
 
-![](../../images/reference/hde/presets-panel.png)
+![Presets Panel listing saved presets with transition and trigger controls](../../images/reference/hde/presets-panel.png)
 
 The Presets Panel shows a list of all available presets. Here you can quickly transition to or jump to any of the them, but also rename them, add descriptions or delete them.
 

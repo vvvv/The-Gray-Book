@@ -1,3 +1,8 @@
+---
+title: "Patches in VL"
+description: "Learn how Datatype and Definition patches organize nodes, links, operations, and state within a VL document in vvvv gamma."
+---
+
 # Patches
 
 A "Patch" is a canvas that holds [Nodes](nodes.md), [Links](links.md) and other VL language elements. A VL document can comprise of many patches. There are two main types of patches:
@@ -22,14 +27,14 @@ In case a documents application patch is empty, the document is only used as a l
 ## Definitions patch
 This is where all the node definitions of a VL document are placed. Here you can use [Categories](categories.md) and [Groups](groups.md) to build a hierarchy and organize your definitions. You can reach this patch via the shortcut <span class="keyseq"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>A</kbd></span>.
 
-![](../../images/language/vl-DocumentPatch.png)
+![Definitions patch of VL.CoreLib.vl organized with categories](../../images/language/vl-DocumentPatch.png)
 <center>Section of the definitions patch of VL.CoreLib.vl</center>
 
 Here we typically see a range of type-definitions and categories, though a document patch can also directly hold [static operations](operations.md#static-operations).
 
 The document patch can set or omit a base category.
 
-![](../../images/language/vl-DocumentPatch-BaseCategory.png)
+![Document patch setting Foo as the base category](../../images/language/vl-DocumentPatch-BaseCategory.png)
 <center>Document base category set to "Foo"</center>
 
 ## Datatype Patches
@@ -45,7 +50,7 @@ Process, Record and Class patches can have [Properties](properties.md) and [Memb
 
 Every datatype patch has a corresponding type-definition element in a definition patch.
 
-![](../../images/language/vl-DatatypePatch.png)
+![Datatype definitions for Process, Record, and Class in a definitions patch](../../images/language/vl-DatatypePatch.png)
 <center>Datatypes: Process, Record and Class</center>
 
 There are different ways to create a new datatype patch:

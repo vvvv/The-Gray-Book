@@ -1,8 +1,8 @@
 # Data and Data Hubs
 <p style="text-align:center">
-<img src="../images/introduction/small.bmp" width="150" title="small data" />
-<img src="../images/introduction/big.bmp" width="150" title="big data"/>
-<img src="../images/introduction/BrentSpiner1.png" width="150" title="Mr. Data"/>
+<img src="../images/introduction/small.bmp" width="150" title="small data" alt="Illustration representing small data" />
+<img src="../images/introduction/big.bmp" width="150" title="big data" alt="Illustration representing big data" />
+<img src="../images/introduction/BrentSpiner1.png" width="150" title="Mr. Data" alt="Star Trek character Data representing data" />
 </p>
 <p style="text-align:center">
 Data is everywhere.</br> And programming pretty much is all about dealing with data.
@@ -14,13 +14,13 @@ In a rapid prototyping system like this you often also have actual current data 
 # [Hover on Data](#tab/tabid-1)
 
 <p style="text-align:center">
-<img src="../images/introduction/data_pin_inspect_hover.png">
+<img src="../images/introduction/data_pin_inspect_hover.png" alt="Inspecting data by hovering over a data hub in VL">
 </br>inspecting data by hovering over data-hub</p>
 
 # [Toggle Dataview/Editor](#tab/tabid-2)
 
 <p style="text-align:center">
-<img src="../images/introduction/data_pin_inspect_editor.gif">
+<img src="../images/introduction/data_pin_inspect_editor.gif" alt="Inspecting data by toggling the IOBox editor view">
 </br>inspecting data by toggling editor-view</p>
 
 ***
@@ -45,12 +45,12 @@ So you'll be thinking all about
 For the latter have a look at [Data and DataTypes](data.md).
 For now let's just go ahead and make up a few terms: data hubs, data sources, data sinks.
 
-A data hub is something that you can connect to. It's either a data source <img src="../images/introduction/data_pin_source.png" style="height: 1.5rem"/> or a data sink <img src="../images/introduction/data_pin_sink.png" style="height: 1.5rem"/>.
+A data hub is something that you can connect to. It's either a data source <img src="../images/introduction/data_pin_source.png" style="height: 1.5rem" alt="Data source pin icon"/> or a data sink <img src="../images/introduction/data_pin_sink.png" style="height: 1.5rem" alt="Data sink pin icon"/>.
 A data source is able to give you data that you can work with. A data sink would love to be given some data from you.
 Both let you link to.
 
 Well, actually data flow programming is mainly about linking data sources to data sinks. The idea being that the data flows from a data source into a data sink.
 
 <p style="text-align:center">
-<img src="../images/introduction/data_pin_connect.gif">
+<img src="../images/introduction/data_pin_connect.gif" alt="Animation of connecting a data source pin to a matching data sink pin">
 </br>data source getting linked to a matching data sink</p>

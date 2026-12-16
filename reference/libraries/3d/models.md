@@ -15,7 +15,7 @@ A `Model` is a high-level class that combines geometry (meshes) with appearance 
 
 In the scene graph, a model has to be assigned to a `ModelComponent` that is part of an `Entity`. See [Rendering](rendering.md).
 
-![](../../../images/libraries/3d/stride_model.svg)
+![Stride Model data structure diagram showing meshes and materials](../../../images/libraries/3d/stride_model.svg)
 <center><i>Model data structure</i></center>
 <br>
 
@@ -24,7 +24,7 @@ To join the data of a model you can use the node `MeshModel` for the simple case
 ### Mesh
 A `Mesh` is a part of the model that contains the geometry information and an index that points to a material in the material list of the model.
 
-![](../../../images/libraries/3d/stride_mesh.svg)
+![Stride Mesh data structure diagram showing geometry and material index](../../../images/libraries/3d/stride_mesh.svg)
 <center><i>Mesh data structure</i></center>
 <br>
 

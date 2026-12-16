@@ -1,3 +1,8 @@
+---
+title: "Best Practices for vvvv gamma"
+description: "Practical guides for running vvvv gamma on Arm and Mac, portable setups, video playback/capture/sync, Git version control, and Raspberry Pi."
+---
+
 # Best Practice
 Here is a list of best-practice articles on various topics:
 

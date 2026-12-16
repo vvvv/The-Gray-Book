@@ -1,3 +1,8 @@
+---
+title: "The VL Visual Programming Language"
+description: "Overview of VL, the visual live-programming language behind vvvv gamma: patches, nodes, pins, links, operations, regions, and datatypes."
+---
+
 # The language VL
 
 VL is the name of the language used in vvvv. Here is a quick overview:
@@ -12,7 +17,7 @@ VL is the name of the language used in vvvv. Here is a quick overview:
 * One _VL Document A_ can reference another _VL Document B_ to use its data types and operations as nodes. File B is then called a *_Dependency_* of A
 * Patches can also contain *_Regions_*. A region defines a new computational context. There are different kinds of regions
 * Nodes and regions can have inputs and outputs called *_Pins_*
-* Static data can be entered into an operation using [IOBoxes](ioboxes.md). IOBoxes are little editors for basic types like numbers, text, color… They can also be used to display the current value of anything connected upstream.
+* Static data can be entered into an operation using [IOBoxes](ioboxes.md). IOBoxes are little editors for basic types like numbers, text, colorâ€¦ They can also be used to display the current value of anything connected upstream.
 * Links transport data from outputs to inputs. Therefore they define the data flow and execution order of the nodes in an operation.
 
 ## Multi-Paradigm

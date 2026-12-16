@@ -1,3 +1,8 @@
+---
+title: "Using .NET Libraries in vvvv gamma"
+description: "Reference and use existing .NET assemblies and NuGet packages directly as nodes inside VL patches in vvvv gamma."
+---
+
 # Using .NET Libraries
 
 Any static or member method of a public class defined in a .NET .dll can be used as a node in VL.
@@ -9,7 +14,7 @@ To get access to the content of a library in a patch you only need to [reference
 
 Each referenced .dll shows up as a top-level category in the NodeBrowser. Enter it to explore the libraries' namespaces, types and operations. Hover the individual operations to read their associated xml-documentation. Click any operation to use it as a node in the patch.
 
-![](../../images/libraries/vl-libraries-using-NodeBrowser.png)
+![Node Browser showing DemoLib namespace from a referenced .NET DLL](../../images/libraries/vl-libraries-using-NodeBrowser.png)
 <center>NodeBrowser with the namespace 'DemoLib' from the VL.DemoLib.dll showing up as a toplevel category</center>
 
 Like this you can use practically any thirdparty .NET library and start patching with it immediately.
@@ -17,7 +22,7 @@ Like this you can use practically any thirdparty .NET library and start patching
 ### Hiding dependencies from the Nodebrowser
 At times it may be overwhelming to see all nodes from all dependencies in the nodebrowser. Use the toggle next to the edit-field to include or hide nodes from all dependencies in the nodebrowser.
 
-![](../../images/libraries/vl-libraries-using-NodeBrowser-hideDependencies.png)
+![Node Browser toggle to include or hide nodes from external dependencies](../../images/libraries/vl-libraries-using-NodeBrowser-hideDependencies.png)
 <center>Toggle to show/hide nodes of dependencies</center>
 
 ## For your Consideration

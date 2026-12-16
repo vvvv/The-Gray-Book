@@ -1,3 +1,8 @@
+---
+title: "Extending vvvv with .NET & C#"
+description: "Extend vvvv gamma by importing .NET libraries, writing custom C# nodes and regions, building editor extensions, and publishing NuGet packs."
+---
+
 # Extending vvvv
 vvvv makes it easy for you to extend it with your own nodes and libraries. Here is how: 
 

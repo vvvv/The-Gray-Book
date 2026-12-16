@@ -4,7 +4,7 @@ As already stated: Nodes are all about using functionality that is already avail
 
 VL offers different flavors of nodes. Let's have a look:
 
-#### Operation Applications
+## Operation Applications
 
 An operation application applies an operation.
 
@@ -18,7 +18,7 @@ Here are some operation applications:
 
 [TODO: snapshot]
 
-#### Process Applications
+## Process Applications
 
 A process application applies a process.
 

@@ -1,3 +1,9 @@
+---
+_noindex: true
+deprecated: true
+replaced_by: reference/hde/packman.md
+---
+
 # Managing NuGets
 
 > [!NOTE]
@@ -5,7 +11,7 @@
 >
 > Information below applies to **vvvv gamma < 7.x only**!
 
-![](../../images/libraries/vl-Dependencies-ManageNugets-Commandline.png)
+![Command-line window installing a VL NuGet package in vvvv gamma](../../images/libraries/vl-Dependencies-ManageNugets-Commandline.png)
 <center>Installing a nuget via the commandline</center>
 
 ## Find on nuget.org

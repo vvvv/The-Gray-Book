@@ -1,3 +1,8 @@
+---
+title: "Writing Shaders (SDSL) in VL.Stride"
+description: "Write custom vertex, pixel, geometry, and compute shaders using Stride Shading Language (SDSL) and HLSL in vvvv gamma."
+---
+
 # Shaders
 Shaders are written in [SDSL](https://doc.stride3d.net/4.0/en/manual/graphics/effects-and-shaders/shading-language/index.html), an advanced high-level shader language that supports OOP concepts and multiple inheritance. This allows to write short and nice looking shader code.
 
@@ -7,7 +12,7 @@ Here is a step by step guide to get you started:
 vvvv does not come with a built-in shader editor. We recommend **Visual Studio Code** with the **Stride Shader Tools** extension for the best experience. See [Editing Shaders](editing-shaders.md) for setup and other options. 
 
 ## Start from a Template
-![](../../../images/libraries/3d/shaderwizard.png)
+![Shader Wizard dialog for creating a new SDSL shader file from a template](../../../images/libraries/3d/shaderwizard.png)
 
 Use the built-in Sharder Wizard (as of version 5.0)
 - `Quad` -> `New` -> `Shader File`

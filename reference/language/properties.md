@@ -88,7 +88,7 @@ To define metadata for a property, it needs to be viewed via the [Inspector](../
 
 To read metadata programmatically, see "HowTo Reflect over Property Metadata" in the [Help Browser](../hde/findinghelp.md)
 
-![](../../images/reference/language/pad-inspector.png)
+![Float32 property inspected in the Inspector window](../../images/reference/language/pad-inspector.png)
 
 <center><small>A property of type Float32 as seen in the Inspector.</small></center>
 

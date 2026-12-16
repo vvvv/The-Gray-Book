@@ -1,9 +1,14 @@
+---
+title: "Editor Overview & Menus"
+description: "Overview of the vvvv gamma editor interface, including the Quad menu, Document menu, tooltips, tabs, and workspace navigation."
+---
+
 # Overview
 
 ## The Quad menu
 The Quad menu collects all global commands.
 
-![](../../images/hde/quadmenu.png)
+![Quad menu showing global editor commands in vvvv gamma](../../images/hde/quadmenu.png)
 
 It gives you quick access to:
 - Recent Sketches: For quickly accessing .vl documents you've been working on most recently
@@ -18,7 +23,7 @@ It gives you quick access to:
 ## The document menu
 The document menu collects all commands relevant for the active document.
 
-![](../../images/hde/documentmenu.png)
+![Document menu showing active document commands and dependencies](../../images/hde/documentmenu.png)
 
 It gives you quick access to:
 - The documents [References](packman.md)
@@ -32,13 +37,13 @@ At the bottom of the document menu you see the VL version the document was last 
 
 *Green* 
 
-![](../../images/hde/gamma-active_document_menu_savedOlder_line.png)
+![Green indicator next to document name meaning saved with an older vvvv version](../../images/hde/gamma-active_document_menu_savedOlder_line.png)
 
 A little green symbol next to the document's name is a hint that the document was upgraded to the currently running version, which is usually just fine. Still this hint is given so you know that if you save the document in this version it may have troubles being loaded in an older version.
 
 *Red*
 
-![](../../images/hde/gamma-active_document_menu_savedNewer_line.png)
+![Red warning indicator next to document name meaning saved with a newer vvvv version](../../images/hde/gamma-active_document_menu_savedNewer_line.png)
 
 A red symbol is a warning that the document was last saved with a newer version and therefore things may not look/work as expected. In that case consider running a newer version of VL to open this document.
   
@@ -46,10 +51,10 @@ A red symbol is a warning that the document was last saved with a newer version 
 
 Shows titles of all open patches.
 
-![](../../images/hde/documenttabs.png)
+![Document tabs bar listing open VL patches](../../images/hde/documenttabs.png)
 
 ## About
-![](../../images/hde/about-icon.png)
+![About icon in top-right editor bar](../../images/hde/about-icon.png)
 
 Can be invoked via <span class="keyseq"><kbd>Shift</kbd><kbd>F1</kbd></span>
 
@@ -59,7 +64,7 @@ Can be invoked via <span class="keyseq"><kbd>Shift</kbd><kbd>F1</kbd></span>
 - Licensing Terms including a link to the [vvvv License Store](https://store.vvvv.org)
 
 ## Settings
-![](../../images/hde/settings-icon.png)
+![Settings icon in top-right editor bar](../../images/hde/settings-icon.png)
 
 Can be invoked via <span class="keyseq"><kbd>Ctrl</kbd><kbd>F1</kbd></span>
 

@@ -6,7 +6,7 @@ But they are somehow "unsure about the details", so they let the end-user step i
 
 In general we can describe regions as nodes with a *callback mechanism*: A way to call back that small patch inside the region, patched by the end-user of the region.
 
-# Region flavors
+## Region flavors
 
 VL offers several of those callback mechanisms for region developers. 
 

@@ -1,3 +1,8 @@
+---
+title: "Loops (ForEach & Repeat) in VL"
+description: "Iterate over spreads and repeat computations in VL using ForEach and Repeat loop regions, splicers, accumulators, Break, and Keep pins."
+---
+
 # Loops
 
 There are two different Loops in VL:
@@ -71,8 +76,8 @@ Set it to true or false in each iteration to specify whether results of this ite
 
 Note that the keep has no influence on accumulators, meaning that accumulators will still be changed for iterations that are not 'kept'.
 
-# Other Loops
-## While 
+## Other Loops
+### While 
 Use a Repeat loop with its _Iteration Count_ set to a very high number which in this case you can consider as the maximum iteration count you specify in order to make sure your patch can never hang indefinitely. Inside the loop you specify the condition that needs to be met for the loop to continue to execute and connect its negation to the loops _Break_ output.
 
 *Image:Simulating a while loop using a Repeat loop*

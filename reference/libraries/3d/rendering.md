@@ -1,3 +1,8 @@
+---
+title: "3D Rendering Workflows in VL.Stride"
+description: "Compare high-level SceneGraph entity rendering and low-level GPU draw-call workflows in VL.Stride for vvvv gamma."
+---
+
 # Rendering
 VL.Stride offers two workflows for rendering:
 * **High-level**: Work with models, lights, materials, textures (Entity-Component-System)
@@ -10,13 +15,13 @@ Both workflows can be combined without any drawbacks, and both can render into a
 ## High-level (scene graph)
 Commonly known as entity-component-system (ECS). The scene graph consists of a tree of scenes that have entities.
 
-![](../../../images/libraries/3d/stride_ecs.svg)
+![Stride scene graph entity-component-system data structure diagram](../../../images/libraries/3d/stride_ecs.svg)
 <center><i>Scene graph data structure</i></center>
 <br>
 
 Each entity has a list of components that define the behavior and functionality of the entity. An entity can also have a list of child entities.
 
-![](../../../images/libraries/3d/stride_entity.svg)
+![Stride Entity data structure diagram showing components and child entities](../../../images/libraries/3d/stride_entity.svg)
 <center><i>Entity data structure</i></center>
 <br>
 

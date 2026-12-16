@@ -5,26 +5,26 @@ Gives a quick overview of elements in a patch and allows to configure the patch 
 ## Showing and Hiding the Explorer
 By default the patch explorer is not showing. It's visibilty can be toggled by clicking the lower of the two Quad icons in the top left corner of the editor:
 
-![](../../images/hde/patch-explorer.png)
+![Toggling Patch Explorer visibility from the lower Quad icon](../../images/hde/patch-explorer.png)
 
 Depending on the type of patch, the explorer shows the relevant information:
 
 ## Application Patch Explorer
-![](../../images/hde/application-patch-explorer.png)
+![Application Patch Explorer panel](../../images/hde/application-patch-explorer.png)
 
 - Does not allow to specify a name
 - Lists all [Properties](../language/properties.md) of the patch and allows to add/remove them
 - Lists additional nested elements, like [Datatype Patch definitions](../language/patches.md#datatype-patches) and [Static Operation definitions](../language/operations.md#creating-a-static-operation)
 
 ## Definition Patch Explorer
-![](../../images/hde/definition-patch-explorer.png)
+![Definition Patch Explorer panel showing document category](../../images/hde/definition-patch-explorer.png)
 
 - Allows to specify a Category which is applied to all elements in the document
 - Lists nested elements, like [Datatype Patch definitions](../language/patches.md#datatype-patches) and [Static Operation definitions](../language/operations.md#creating-a-static-operation) and [Categories](../language/categories.md)
 
 ## Datatype Patch Explorer
 ### Process/Record/Class
-![](../../images/hde/datatype-patch-explorer.png)
+![Datatype Patch Explorer panel for Process, Record, or Class](../../images/hde/datatype-patch-explorer.png)
 
 - Allows to specify the datatypes name
 - Allows to set the type of [datatype patch](../language/patches.md#datatype-patches)
@@ -49,7 +49,7 @@ Not officially supported yet.
 See [Forwarding .NET Libraries](../extending/forwarding.md).
 
 ## Category Patch Explorer
-![](../../images/hde/category-patch-explorer.png)
+![Category Patch Explorer panel for Category or Group settings](../../images/hde/category-patch-explorer.png)
 - Allows to specify a name for the [Category](../language/categories.md) or [Group](../language/groups.md)
 - Allows to change the type of [Category](../language/categories.md)
 - Lists nested elements, like [Datatype Patch definitions](../language/patches.md#datatype-patches) and [Static Operation definitions](../language/operations.md#creating-a-static-operation) and [Categories](../language/categories.md)

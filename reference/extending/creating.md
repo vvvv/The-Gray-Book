@@ -18,7 +18,7 @@ e.g.:
 \VL.Devices.Leap\VL.Devices.Leap.vl
 </pre>
 
-The .nuspec file describes a nuget in a simple text format as defined by the [Nuspec Reference](http://docs.nuget.org/Create/Nuspec-Reference).
+The .nuspec file describes a nuget in a simple text format as defined by the [Nuspec Reference](https://learn.microsoft.com/en-us/nuget/reference/nuspec).
 
 The .vl file acts as the central entry point when using the nuget. It defines all actual nodes that you get by using the nuget: everything has to be either patched in there or marked as a 'forwarded dependency'.
 
@@ -27,7 +27,7 @@ The .vl file acts as the central entry point when using the nuget. It defines al
 
 In order for nugets to work with vvvv you have to provide the following structure where of course all the directories are optional and only needed when actually used by a specific nuget:
 
-```
+```text
 \lib              //for managed .dlls
 \runtimes         //for native/un-managed .dlls *
 \src              //for c# sources
@@ -44,4 +44,4 @@ Once you're ready to create a NuGet .nupkg from your library, there are differen
 
 * [Use a build-service like GitHub Actions](publishing.md)
 * [nuget.exe commandline](https://docs.microsoft.com/de-de/nuget/reference/nuget-exe-cli-reference)
-* [NuGet Package Explorer UI](http://docs.nuget.org/Create/using-a-gui-to-build-packages)
+* [NuGet Package Explorer UI](https://learn.microsoft.com/en-us/nuget/create-packages/creating-a-package)

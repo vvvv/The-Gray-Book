@@ -1,3 +1,8 @@
+---
+title: "Packman Package Manager"
+description: "Install, update, and manage VL packs, NuGet packages, .vl files, .csproj projects, and .NET assemblies in vvvv gamma with Packman."
+---
+
 # Packman
 
 The package manager covers two aspects:
@@ -10,13 +15,13 @@ In this section you get an overview of all referenced packs, files and .NET Fram
 
 ### Packs
 
-![](../../images/reference/hde/addpacks.png)
+![Packman Packs section listing referenced packages and Add button](../../images/reference/hde/addpacks.png)
 
 Click the `Add...` button in the Packs section to switch to the [package browser](#browsing-packs) from where you can add packs.
 
 ### Files
 
-![](../../images/reference/hde/addfiles.png)
+![Packman Files section for adding .vl, .dll, or .csproj references](../../images/reference/hde/addfiles.png)
 
 Click the `Add...` button in the Files section to add a reference to either:
 - Existing Files: (.vl documents, .csproj files, .dll files)
@@ -38,7 +43,7 @@ If any of the pack or file references has a Node Factory, it will also show up i
 
 ## Browsing packs
 
-![](../../images/reference/hde/packman.png)
+![Packman package browser showing available VL and NuGet packs](../../images/reference/hde/packman.png)
 
 For basic usage there is not much you need to know:
 - Open Packman using Ctrl + F3
@@ -57,15 +62,15 @@ That's mostly what you need to know for a start.
 
 Next thing you may encounter is that a new version was released for a pack that you reference. Packman will hint this to you like:
 
-![](../../images/reference/hde/packman-update-avail.png)
+![Packman indicator showing a newer version is available for a referenced pack](../../images/reference/hde/packman-update-avail.png)
 
 In case you want to update, simply choose the new version via the dropdown:
 
-![](../../images/reference/hde/packman-updating.png)
+![Packman version dropdown selecting a new pack version to install](../../images/reference/hde/packman-updating.png)
 
 vvvv will now download and reference this new version but also ask you to restart: 
 
-![](../../images/reference/hde/packman-restart.png)
+![Packman prompt to restart vvvv after updating a referenced pack](../../images/reference/hde/packman-restart.png)
 
 The reason for the required restart is that vvvv cannot replace the version of a pack at runtime. So only a restart makes sure that the newly selected version of the pack is loaded! You can savely click the "Restart vvvv" button there, and vvvv will re-open in the exact same state you were in but with the new reference loaded.  
 
@@ -73,7 +78,7 @@ The reason for the required restart is that vvvv cannot replace the version of a
 
 A version mismatch warning generally shows up for referenced packs if the version you've chosen does not match the version of the pack that is currently loaded.
 
-![](../../images/reference/hde/packman-version-miss.png)
+![Packman version mismatch warning on a referenced pack](../../images/reference/hde/packman-version-miss.png)
 
 This can happen under different circumstances:
 - If you see this warning after you've just changed the version of a pack, a restart is required to make sure the newly selected version of the pack is loaded (see above)
@@ -92,7 +97,7 @@ If you have a version mismatch with one of those, you loose. In such cases, the 
 
 In order to reduce "Version mismatch" warnings with built-in packs and help managing versions of packs across multiple documents there is a special feature: When referencing a pack, you can choose to "not use a specific version". This means that you're delegating the decision as to which exact version of a pack is loaded.  
 
-![](../../images/reference/hde/packman-noversion.png)
+![Packman option to not pin a specific pack version](../../images/reference/hde/packman-noversion.png)
 
 Generally this option is the default for packs that have the "Built-In" tag, as for those, the decision regarding the exact version has already been made for you.
 
@@ -109,7 +114,7 @@ The question may arise: When you simply choose to add a reference of a pack via 
 
 Note how this information is also visualized in the version dropdown of each pack. If vvvv is aware of any incompatibilities between a specific version of a pack and the running instance of vvvv you'll see those "Stop" sign icons, meaning those versions of the pack will not work with the current vvvversion.
 
-![](../../images/reference/hde/packman-preferred.png)
+![Packman version dropdown with stop sign icons indicating incompatible versions](../../images/reference/hde/packman-preferred.png)
 
 Keep in mind that the package-constraints file is edited by humans like you. So the information it provides is only as accurate as it is communaly maintained. 
 
@@ -122,17 +127,17 @@ nuget.org (the default package repository vvvv gets packs from) maintains a list
 
 When installing a pack, vvvv checks against that list and informs you in case you've chosen a vulnerable version. Keep an eye on the [Log](https://thegraybook.vvvv.org/reference/hde/debugging-log.html) when adding a pack and look out for warnings like the following, to be aware of issues:
 
-![](../../images/reference/hde/packman-vulnerables.png)
+![Log window warning for a known vulnerable NuGet package version](../../images/reference/hde/packman-vulnerables.png)
 
 ## Favorites
 
 Despite the sheer number of packs available, you may realize that often you only use the same. To give you quick access to those, we've added the idea of favorite packs. You can star packs in the Packman or Helpbrowser:
 
-![](../../images/reference/hde/packman-fav.png)
+![Starring a pack as a favorite in Packman](../../images/reference/hde/packman-fav.png)
 
 And then get quick access to those in a separate listing:
 
-![](../../images/reference/hde/packman-fav2.png)
+![Packman Favorites listing for quick access to starred packs](../../images/reference/hde/packman-fav2.png)
 
 Little caveat: If you've used favorites in the Helpbrowser before, those will not be transferred to the new system automatically.
 
@@ -140,6 +145,6 @@ Little caveat: If you've used favorites in the Helpbrowser before, those will no
 
 Please pay extra attention to this special listing: 
 
-![](../../images/reference/hde/packman-support.png)
+![Packman listing highlighting packs with creator support links](../../images/reference/hde/packman-support.png)
 
 Packs don't appear out of thin air. They are made and maintained by your fellow patchers. If a pack is useful to you, please support the creator! 

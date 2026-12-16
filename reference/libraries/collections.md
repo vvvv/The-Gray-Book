@@ -1,3 +1,8 @@
+---
+title: "Collections in VL (Spread & Sequence)"
+description: "Work with Sequence, Spread, SpreadBuilder, Dictionary, HashSet, and Mutable collections in VL and vvvv gamma."
+---
+
 # Collections
 
 A large number of different collection types is shipping with the VL.CoreLib:

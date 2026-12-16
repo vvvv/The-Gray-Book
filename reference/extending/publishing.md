@@ -29,7 +29,7 @@ Our action will do the following tasks for you :
 
 An action takes input parameters, listed as key-value pairs. In a workflow script, our action could look like this :
 
-```
+```yaml
 - name: Publish VL Nuget
     uses: vvvv/PublishVLNuget@1.1.0
     with:
@@ -84,7 +84,7 @@ Our Github Action allows you to specify a package icon from an external source w
 
 Please note that you have to set the `icon-dst` input parameter to an already existing folder in your repo. We suggest you simply download it to the root of the repository, like so:
 
-```
+```yaml
 (...)
 - name: Publish VL Nuget
     uses: vvvv/PublishVLNuget@1.1.0
@@ -98,7 +98,7 @@ Please note that you have to set the `icon-dst` input parameter to an already ex
 
 In your action, set the icon destination to the root of the repo :
 
-```
+```yaml
 (...)
 - name: Publish VL Nuget
     uses: vvvv/PublishVLNuget@1.1.0
@@ -112,7 +112,7 @@ In your action, set the icon destination to the root of the repo :
 
 Then, in the `file` section, your nuspec file must reference it from where the action will download it (`src` attribute) and place it wherever you like (`target` attribute), making sure `target` matches where the `metadata` section expects it.
 
-```
+```xml
 (...)
     <metadata>
         (...)
@@ -133,7 +133,7 @@ You can setup an icon for your project inside Visual Studio. Beware you'll have 
 
 For instance, your worflow file would look like this:
 
-```
+```yaml
 (...)
 - name: Publish VL Nuget
     uses: vvvv/PublishVLNuget@1.1.0
@@ -207,7 +207,7 @@ Click on `Copy` below your package's description and add it to your repository's
 
 Create a new `main.yml` file in your repository in a `.github/workflows` directory. Your repo structure should look like this :
 
-```
+```text
 ├── .github
 │   └── workflows
 │       └── main.yml
@@ -228,7 +228,7 @@ Create a new `main.yml` file in your repository in a `.github/workflows` directo
 
 Before using `PublishVLNuget`, you need to add a few pre-existing other actions that are needed by it. So in your `main.yml` file, paste the following :
 
-```
+```yaml
 name: push_nuget
 
 # on push on main
@@ -269,7 +269,7 @@ Then, in our job, we add three actions :
 
 Now that everything is setup, we can add our action and fill its parameters accordingly.
 
-```
+```yaml
 - name: Publish VL Nuget
     uses: vvvv/PublishVLNuget@1.1.0
     with:
@@ -295,6 +295,6 @@ Head over to the _Action_ section of your repo to monitor your worflow run in re
 ![Workflow Run](/images/libraries/publishing_workflow_run_report.png)
 
 ### Categorize the pack
-In order for packs that are on nuget.org to show up in the [package browser](http://vvvv.org/packs) make sure:
+In order for packs that are on nuget.org to show up in the [package browser](https://vvvv.org/packs) make sure:
 - The pack has a tag "VL" -> This will make it show up but only in the "Unsorted" category
 - The pack is added to the [list of curated libraries](https://github.com/vvvv/PublicContent/blob/master/Libraries.xml), which defines the categories used in the browser. Note: A pack can appear in multiple categories!

@@ -1,8 +1,13 @@
+---
+title: "The Cache Region in VL"
+description: "Optimize performance in vvvv gamma by caching expensive patch computations so nodes only re-evaluate when inputs change."
+---
+
 # The Cache region
 
 To prevent parts of a patch being executed every frame, you can use a `Cache` region. The number one use-case for Cache regions is optimizing performance by making sure things only get executed when they really need to, thus saving precious CPU cycles.
 
-![](../../images/language/cache-region.png)
+![Cache region with Force input and border control points](../../images/language/cache-region.png)
 
 All nodes inside a Cache region are only executed if one of its border control inputs is changed or its `Force` input is set to true.
 

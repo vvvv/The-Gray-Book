@@ -2,12 +2,12 @@
 
 Short for "Input/Output boxes", they allow you to _input_ constant data into your program or _output_ it for debugging or display purposes.
 
-![](../../images/language/ioboxes-8e444.png)
+![Examples of VL IOBoxes for different data types](../../images/language/ioboxes-8e444.png)
 <center>Some IOBoxes of different types</center>
 
 You typically create an IOBox by starting a link from an input or output pin and then using a Middleclick (or <span class="keyseq"><kbd>ALT</kbd></span> + leftclick) to create the according IOBox. Alternatively you can create an IOBox by selecting one from the nodebrowser popping up when you right doubleclick in the patch.
 
-![](../../images/language/ioboxes-fb5fa.png)
+![Creating an IOBox from the Node Browser via right double-click](../../images/language/ioboxes-fb5fa.png)
 <center>Choose an IOBox from the nodebrowser after double rightclick</center>
 
 An IOBox exists for each primitive datatype and they all have some special features which you can learn about here:
@@ -18,7 +18,7 @@ Configuring IOBoxes via their inspector works the same for all of them:
 * Middleclick the IOBox
 * or Rightclick its label and select `Configure`.
 
-![](../../images/language/ioboxes-e0989.png)
+![Configuration menu for a numeric IOBox](../../images/language/ioboxes-e0989.png)
 <center>Configuring a number IOBox</center>
 
 ## Numbers
@@ -47,7 +47,7 @@ Via the inspector you can configure the IOBox:
 ## Vectors
 For Vector IOBoxes you can foremost configure whether you want to view their individual components in a vertical or horizontal stack.
 
-![](../../images/language/ioboxes-d3c5e.png)
+![2D Vector IOBox showing all components editor](../../images/language/ioboxes-d3c5e.png)
 <center>A 2d vector IOBox with the all-components editor visible</center>
 
 Also you can change all components at once by changing the value popping up above the IOBox when hovering it.
@@ -55,7 +55,7 @@ Also you can change all components at once by changing the value popping up abov
 ## Booleans
 A boolean IOBox has three different button modes:
 
-![](../../images/language/ioboxes-6d217.png)
+![Three button modes of a Boolean IOBox: Bang, Press, and Toggle](../../images/language/ioboxes-6d217.png)
 <center>The three modes of a boolean IOBox</center>
 
 * Toggle: a rightclick toggles between TRUE and FALSE
@@ -79,7 +79,7 @@ Via the inspector you can configure the IOBox:
   * *Link*: to put a link as comment in a patch that open in the browser on rightclick
 * Choose to visualize non-printable characters (ie. those with an ascii code < 32)
 
-![](../../images/language/ioboxes-4e18c.png)
+![Three String IOBox types: normal, file path, and directory](../../images/language/ioboxes-4e18c.png)
 <center>The three different types of string IOBoxes</center>
 
 ## Colors
@@ -119,17 +119,17 @@ Via the inspector you can configure the IOBox:
 ## Collections
 Collection IOBoxes work with all the above datatypes. Most often you'd create them automatically by starting a link from a pin that has a collection type (e.g. Spread, Sequence,...) and then middle-click to create the according IOBox automatically. 
 
-![](../../images/language/collectioniobox.gif)
+![Animation creating a collection IOBox by middle-clicking from a pin](../../images/language/collectioniobox.gif)
 <center>Middleclick to create an IOBox</center>
 
 If you want to manually create a collection IOBox, first create a normal IOBox and then configure its type to be of eg. `Spread<Float32>`.
 
-![](../../images/language/collectioniobox2.gif)
+![Animation annotating a collection IOBox type as Spread of Float32](../../images/language/collectioniobox2.gif)
 <center>Annotating the type of an IOBox</center>
 
 The number you see topleft in the IOBox specifies the number of elements in the collection and can be changed. By default a collection IOBox will display up to 5 elements. When the collection contains more items, a scrollbar will be shown.
 
-![](../../images/language/ioboxes-08b7c.png)
+![Collection IOBox inspecting a Spread of floats with scrollbar](../../images/language/ioboxes-08b7c.png)
 <center>A spread of floats inspected via a collection IOBox</center>
 
 Via the inspector you can configure the IOBox:

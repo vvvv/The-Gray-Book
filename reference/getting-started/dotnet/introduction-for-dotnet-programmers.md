@@ -1,3 +1,8 @@
+---
+title: "VL for .NET & C# Programmers"
+description: "Learn VL, the visual programming language for .NET used in vvvv gamma, mapping C# concepts, OOP patterns, and .NET libraries to patches."
+---
+
 # Introduction for .NET programmers
 
 VL is a visual programming language for [.NET](https://en.wikipedia.org/wiki/.NET). It combines dataflow programming with features known from object-oriented programming. vvvv is the editing environment for VL.
@@ -40,4 +45,4 @@ Then head back to the [Overview](../overview.md#tutorials) for more sources of l
 
 You may also want to find out how you can [extend vvvv](../../extending/overview.md) and have a look at our [Demo Library](https://github.com/vvvv/vl.demolib) including C# and F# examples of writing your own nodes for VL.
 
-Any questions left? Get them answered in the [forum](http://forum.vvvv.org) or [chat](https://app.element.io/#/room/#vvvv:matrix.org).
+Any questions left? Get them answered in the [forum](https://forum.vvvv.org) or [chat](https://app.element.io/#/room/#vvvv:matrix.org).

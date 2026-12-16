@@ -44,22 +44,22 @@ Referring to the example above:
 
 To access the value of only the first occurrence of an element, use the *XPathGetValue [System.XML]* node:
 
-![](../../images/libraries/xml-1a41f.png)
+![XPathGetValue nodes querying the first matching XML element](../../images/libraries/xml-1a41f.png)
 <center>The first XPathGetValue node is grayed out (ie. not in use), because it does not yet have anything connected to its output. The second node has an IOBox connected that is configured to type 'String' which tells the XPathGetValue node to interpret the XElements value as a string</center>
 
 To get the values of all occurrences of an element, use the *XPathGetValues [System.XML]* node:
 
-![](../../images/libraries/xml-a7e85.png)
+![XPathGetValues node returning a spread of matching XML element values](../../images/libraries/xml-a7e85.png)
 <center>XPathGetValues returns the values of all queried elements as spread of whatever type is connected</center>
 
 ### Accessing an element's attributes
 
 To access an attribute of only the first occurrence of an element, use the  *XPathGetAttributeValue [System.XML]* node:
 
-![](../../images/libraries/xml-cc084.png)
+![XPathGetAttributeValue nodes reading an XML attribute as boolean](../../images/libraries/xml-cc084.png)
 <center>The first XPathGetAttributeValue node is grayed out (ie. not in use), because it does not yet have anything connected to its output. The second node has an IOBox connected that is configured to type 'Boolean' which tells the XPathGetAttributeValue node to interpret the XElements value as a boolean</center>
 
 To get the attributes of all occurrences of an element, use the *XPathGetAttributeValues [System.XML]* node:
 
-![](../../images/libraries/xml-028d5.png)
+![XPathGetAttributeValues node returning a spread of XML attribute values](../../images/libraries/xml-028d5.png)
 <center>XPathGetAttributeValues returns the values of all queried attributes as spread of whatever type is connected</center>

@@ -27,7 +27,7 @@ and specify the destination and filename for your new extension .vl document in 
 
 This copies the template to the given destination and opens the document for you, which should look like this:
 
-![](../../images/reference/extending/extension-command.png)
+![Editor extension template patch using Command node to register a command](../../images/reference/extending/extension-command.png)
 
 Note the `Command` node here that allows you to register a command with the editor, by specifying:
 - A label for the menu entry

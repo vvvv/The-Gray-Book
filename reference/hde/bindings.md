@@ -2,7 +2,7 @@
 
 Bindings offer a unified way to expose [Public Channels](the_channelbrowser.md) from your app and allow them to interact with the outside world. Think easy connections to RCP, OSCQuery, OSC, Midi, Redis,...
 
-![](../../images/reference/hde/binding-columns.png)
+![Channel Browser showing binding columns for MIDI, OSC, OSCQuery, and Redis](../../images/reference/hde/binding-columns.png)
 <center><small>Binding columns for MIDI, OSC, OSCQuery and Redis established by the respective nodes</small></center>
 
 ## Adding Binding Columns
@@ -11,7 +11,7 @@ Before you can add a binding you need to establish the existence of a binding se
 
 For OSCQuery, eg. simply place an OSCQueryServer node to get a new binding column in the channel browser.
 
-![](../../images/reference/hde/binding-column.png)
+![Single OSCQuery binding column inside the Channel Browser](../../images/reference/hde/binding-column.png)
 
 For each channel you see the following:
 - Direction: Arrows indicating incoming and/or outgoing values
@@ -27,7 +27,7 @@ Once you have a binding column, you can activate individual bindings for public 
 
 Alternatively you can establish bindings to channels (including non-public ones) using the BindTo... nodes coming with the respective IO packages. So for OSCQuery, eg. use the BindToOSCQuery node and you're done.
 
-![](../../images/reference/hde/bindto-node.png)
+![BindToOSCQuery node establishing a channel binding in a patch](../../images/reference/hde/bindto-node.png)
 
 Note that also multiple bindings are possible to a single channel. Like this you can e.g. define that a value that comes in via MIDI, should go out via OSC or the other way round...
 

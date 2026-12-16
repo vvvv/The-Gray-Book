@@ -1,3 +1,8 @@
+---
+title: "Nodes & Pins in VL"
+description: "Understand nodes as the core building blocks of VL patches, including input and output pins, node applications, and state."
+---
+
 # Nodes
 
 Nodes are the main building blocks of a patch. They have input Pins at the top and output Pins at the bottom. Pins are the hubs that allow Nodes to be connected via [Links](links.md). 
@@ -12,7 +17,7 @@ A nodes name consists of the following components:
 
 Hovering a node to view its tooltip shows its full name:
 
-![](../../images/language/nodename.png)
+![Tooltip showing node name Split, version Count, and category Primitive.String](../../images/language/nodename.png)
 <center>The node "Split" of version "Count" in the category "Primitive.String"</center>
 
 ## Types of Nodes
@@ -65,7 +70,7 @@ By default values are not visible in the patch. Pins that are drawn bigger indic
 
 Optionally, values can be configured to be visible in the patch for individual pins using the "Show in patch" toggle: 
 
-![](../../images/reference/language/pin-editor.png)
+![Pin context menu with Show in patch toggle](../../images/reference/language/pin-editor.png)
 
 This option defaults to true for pins of type string that have a [Choice Provider](../extending/writing-nodes.md#choice-providers).
 

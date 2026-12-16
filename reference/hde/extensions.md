@@ -2,7 +2,7 @@
 
 Editor extensions are little tools that can be installed to enhance vvvv. Use the "Extensions" tab in the [Settings](settings.md) to browse and install them. 
 
-![](../../images/hde/extensions.png)
+![Extensions tab in Settings for browsing and installing editor extensions](../../images/hde/extensions.png)
 
 ## Creating extensions
 

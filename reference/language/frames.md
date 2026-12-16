@@ -4,10 +4,10 @@ Frames help you structure your patches visually. You can put a frame behind part
 
 For an overview of all keyboard shortcuts related to frames, see [Frame Shortcuts](../hde/keyboard-shortcuts.md#Frames).
 
-![](../../images/language/frame.png)
+![VL patch frame grouping nodes visually](../../images/language/frame.png)
 
 When selected, the frame can be tinted using one of the predefined colors:
-![](../../images/language/frame-selected.png)
+![Selected patch frame showing color tint options and drag bar](../../images/language/frame-selected.png)
 
 You can move a frame around without its content, by dragging the gray bar (when selected). To move a frame and its content, drag it on its title.
 
