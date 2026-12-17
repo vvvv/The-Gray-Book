@@ -128,8 +128,10 @@ function loadTocData(siteDir) {
     const name = item.name || '';
     const href = resolveTocHref('', item.href || item.topicHref || '');
     const tocHref = resolveTocHref('', item.tocHref || '');
+    const tocDir = tocHref ? path.posix.dirname(tocHref) : '';
+    const sectionPrefix = tocDir && tocDir !== '.' ? `${tocDir}/` : '';
     if (name && href) {
-      topNavItems.push({ name, href });
+      topNavItems.push({ name, href, sectionPrefix });
       if (fs.existsSync(path.join(siteDir, href))) {
         tocLinkedHtmlSet.add(href);
         if (!breadcrumbMap.has(href)) {
@@ -301,7 +303,7 @@ function transformMarkdownForLlm(rawMd, pageMeta, siteDir, baseUrl) {
       line = line.replace(/^#\s+\[([^\]]+)\]\(#tab\/[^)]+\)\s*$/, '### $1');
 
       // Rewrite Markdown links & images: ![alt](url) or [text](url)
-      line = line.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(\s+"[^"]*")?\)/g, (m, bang, text, url, titlePart) => {
+      line = line.replace(/(!?)\[([^\]]*)\]\(([^)\s]+)(\s+(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'))?\)/g, (m, bang, text, url, titlePart) => {
         const title = titlePart || '';
         if (bang === '!') {
           const absImg = rewriteRelativeLink(url, sourceDirPosix, siteDir, baseUrl, 'image');
@@ -440,6 +442,16 @@ function resolveLocalAssetPath(rawSrc, htmlRelPath, siteDir) {
   return fs.existsSync(full) ? full : null;
 }
 
+function addHtmlClass(attrs, className) {
+  const m = attrs.match(/\bclass\s*=\s*(["'])([^"']*)\1/i);
+  if (!m) return `${attrs} class="${className}"`;
+  const classes = m[2].split(/\s+/).filter(Boolean);
+  for (const c of className.split(/\s+/).filter(Boolean)) {
+    if (!classes.includes(c)) classes.push(c);
+  }
+  return attrs.replace(m[0], `class="${classes.join(' ')}"`);
+}
+
 function enhanceArticleImages(html, htmlRelPath, siteDir, dimCache) {
   return html.replace(/(<article\b[^>]*>)([\s\S]*?)(<\/article>)/i, (full, openTag, body, closeTag) => {
     let imgIndex = 0;
@@ -447,6 +459,20 @@ function enhanceArticleImages(html, htmlRelPath, siteDir, dimCache) {
       const idx = imgIndex++;
       let nextAttrs = attrs;
       const srcMatch = nextAttrs.match(/\bsrc\s*=\s*(["'])([^"']+)\1/i);
+      const explicitHeightMatch = !/\bdata-intrinsic-size\b/i.test(nextAttrs)
+        ? nextAttrs.match(/\bheight\s*=\s*(["'])(\d+)\1/i)
+        : null;
+
+      if (explicitHeightMatch) {
+        const styleExtra = `max-height:${explicitHeightMatch[2]}px;height:auto;width:auto`;
+        const styleMatch = nextAttrs.match(/\bstyle\s*=\s*(["'])([^"']*)\1/i);
+        if (styleMatch) {
+          const existing = styleMatch[2].replace(/;+\s*$/, '');
+          nextAttrs = nextAttrs.replace(styleMatch[0], `style="${existing ? existing + ';' : ''}${styleExtra}"`);
+        } else {
+          nextAttrs += ` style="${styleExtra}"`;
+        }
+      }
 
       if (srcMatch) {
         const assetPath = resolveLocalAssetPath(srcMatch[2], htmlRelPath, siteDir);
@@ -487,6 +513,162 @@ function enhanceArticleImages(html, htmlRelPath, siteDir, dimCache) {
 
     return `${openTag}${updatedBody}${closeTag}`;
   });
+}
+
+function enhanceArticleStaticClasses(html) {
+  return html.replace(/(<article\b[^>]*>)([\s\S]*?)(<\/article>)/i, (_, openTag, body, closeTag) => {
+    const preBlocks = [];
+    let out = body.replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/gi, (pre) => {
+      const token = `\x00PRE_BLOCK_${preBlocks.length}\x00`;
+      preBlocks.push(pre);
+      return token;
+    });
+
+    // Standalone image blocks (<p><img ...></p>) + optional immediately following caption
+    out = out.replace(
+      /<p\b([^>]*)>\s*(<img\b[^>]*>)\s*<\/p>(\s*(?:<center\b([^>]*)>([\s\S]*?)<\/center>|<p\b([^>]*)>\s*<em>([\s\S]*?)<\/em>\s*<\/p>))?/gi,
+      (full, pAttrs, imgTag, captionWrap, centerAttrs, centerInner, emPAttrs, emInner) => {
+        const titleMatch = imgTag.match(/\btitle\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+        const rawTitle = titleMatch ? (titleMatch[1] ?? titleMatch[2] ?? '') : '';
+        const decodedTitle = decodeHtmlEntities(rawTitle).trim();
+        const hasLegacyCenter = Boolean(captionWrap && centerInner !== undefined && !/<img\b/i.test(centerInner));
+        const hasLegacyEm = Boolean(captionWrap && emInner !== undefined && !/<\/em>/i.test(emInner));
+
+        if (decodedTitle && !hasLegacyCenter && !hasLegacyEm) {
+          const cleanImg = imgTag.replace(/<img\b([^>]*)>/i, (_, ia) => {
+            const withoutTitle = ia.replace(/\s*\btitle\s*=\s*(?:"[^"]*"|'[^']*')/i, '');
+            return `<img${addHtmlClass(withoutTitle, 'img-standalone')}>`;
+          });
+          return `<figure class="img-figure">${cleanImg}<figcaption>${escapeHtml(decodedTitle)}</figcaption></figure>${captionWrap || ''}`;
+        }
+
+        const taggedImg = imgTag.replace(/<img\b([^>]*)>/i, (_, ia) => `<img${addHtmlClass(ia, 'img-standalone')}>`);
+        let hasCaption = false;
+        let nextCaption = captionWrap || '';
+
+        if (captionWrap) {
+          if (hasLegacyCenter) {
+            hasCaption = true;
+            nextCaption = captionWrap.replace(
+              /<center\b([^>]*)>/i,
+              (_, ca) => `<center${addHtmlClass(ca, 'img-caption')}>`
+            );
+          } else if (hasLegacyEm) {
+            hasCaption = true;
+            nextCaption = captionWrap.replace(
+              /<p\b([^>]*)>/i,
+              (_, pa) => `<p${addHtmlClass(pa, 'img-caption')}>`
+            );
+          }
+        }
+
+        const pCls = hasCaption ? 'img-block has-caption' : 'img-block';
+        return `<p${addHtmlClass(pAttrs, pCls)}>${taggedImg}</p>${nextCaption}`;
+      }
+    );
+
+    // Long inline code spans (> 40 chars) outside <pre>
+    out = out.replace(/<code([^>]*)>([\s\S]*?)<\/code>/gi, (full, attrs, inner) => {
+      const text = decodeHtmlEntities(inner.replace(/<[^>]+>/g, ''));
+      if (text.length > 40) {
+        return `<code${addHtmlClass(attrs, 'code-wrap')}>${inner}</code>`;
+      }
+      return full;
+    });
+
+    out = out.replace(/\x00PRE_BLOCK_(\d+)\x00/g, (_, idx) => preBlocks[Number(idx)]);
+    return `${openTag}${out}${closeTag}`;
+  });
+}
+
+function injectConditionalGdprVideo(html, htmlRel) {
+  if (!/<iframe\b[^>]*(?:src|data-src)\s*=\s*["'][^"']*(?:youtube|vimeo)/i.test(html)) {
+    return html;
+  }
+  const relPrefix = htmlRel.includes('/') ? '../'.repeat(htmlRel.split('/').length - 1) : '';
+  let out = html.replace(/<\/head>/i, `      <link rel="stylesheet" href="${relPrefix}public/gdpr-video.css">\n  </head>`);
+  out = out.replace(/<\/body>/i, `    <script defer src="${relPrefix}public/gdpr-video.js"></script>\n  </body>`);
+  return out;
+}
+
+function minifyCss(css) {
+  let out = '';
+  let i = 0;
+  const len = css.length;
+
+  while (i < len) {
+    const ch = css[i];
+
+    if (ch === '/' && css[i + 1] === '*') {
+      const end = css.indexOf('*/', i + 2);
+      i = end === -1 ? len : end + 2;
+      continue;
+    }
+
+    if (ch === '"' || ch === "'") {
+      const quote = ch;
+      let j = i + 1;
+      while (j < len) {
+        if (css[j] === '\\') j += 2;
+        else if (css[j] === quote) {
+          j++;
+          break;
+        } else j++;
+      }
+      out += css.slice(i, j);
+      i = j;
+      continue;
+    }
+
+    if ((ch === 'u' || ch === 'U') && css.slice(i, i + 4).toLowerCase() === 'url(') {
+      const close = css.indexOf(')', i + 4);
+      if (close !== -1 && !/["']/.test(css.slice(i + 4, close))) {
+        out += `url(${css.slice(i + 4, close).trim()})`;
+        i = close + 1;
+        continue;
+      }
+    }
+
+    if (/\s/.test(ch)) {
+      let j = i + 1;
+      while (j < len && /\s/.test(css[j])) j++;
+      const prev = out[out.length - 1] || '';
+      const next = css[j] || '';
+      const noSpaceBefore = '{};,)';
+      const noSpaceAfter = '{};,(';
+      if (!prev || !next || noSpaceAfter.includes(prev) || noSpaceBefore.includes(next) || prev === ':') {
+        i = j;
+        continue;
+      }
+      out += ' ';
+      i = j;
+      continue;
+    }
+
+    if (ch === ';') {
+      let j = i + 1;
+      while (j < len && /\s/.test(css[j])) j++;
+      if (css[j] === '}') {
+        i = j;
+        continue;
+      }
+    }
+
+    out += ch;
+    i++;
+  }
+
+  return out;
+}
+
+function minifyCustomCssAssets(siteDir) {
+  const publicDir = path.join(siteDir, 'public');
+  for (const name of ['main.css', 'landing.css']) {
+    const p = path.join(publicDir, name);
+    if (fs.existsSync(p)) {
+      fs.writeFileSync(p, minifyCss(fs.readFileSync(p, 'utf8')), 'utf8');
+    }
+  }
 }
 
 function buildJsonLd(pageMeta, baseUrl) {
@@ -561,22 +743,45 @@ function relativeHref(fromHtmlRel, targetHtmlRel) {
 function injectStaticFallbacks(html, pageMeta, topNavItems) {
   let out = html;
 
-  // 1. Static <noscript> navigation immediately after <div id="navbar"></div>
+  // 1. Pre-rendered static navigation inside #navbar (eliminates blink before toc.json loads; also works without JS)
   if (topNavItems.length > 0) {
     const linksHtml = topNavItems
       .map((item) => {
         const href = escapeHtml(relativeHref(pageMeta.htmlRel, item.href));
-        return `<li class="nav-item"><a class="nav-link" href="${href}">${escapeHtml(item.name)}</a></li>`;
+        const isActive =
+          item.href === pageMeta.htmlRel ||
+          (item.sectionPrefix && pageMeta.htmlRel.startsWith(item.sectionPrefix));
+        const cls = isActive ? 'nav-link active' : 'nav-link';
+        const current = isActive ? ' aria-current="page"' : '';
+        return `<li class="nav-item"><a class="${cls}"${current} href="${href}">${escapeHtml(item.name)}</a></li>`;
       })
       .join('');
-    const noscriptBlock = `<noscript class="static-nav"><ul class="navbar-nav">${linksHtml}</ul></noscript>`;
+    const staticNavHtml =
+      `<ul class="navbar-nav" data-static-nav="true">${linksHtml}</ul>` +
+      `<form class="icons" data-static-nav="true"><div class="dropdown">` +
+      `<a title="Change theme" class="btn border-0 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">` +
+      `<i class="bi bi-circle-half"></i> </a></div></form>`;
     out = out.replace(/<noscript class="static-nav">[\s\S]*?<\/noscript>/gi, '');
-    out = out.replace(/<div id="navbar"><\/div>/i, `<div id="navbar"></div>${noscriptBlock}`);
+    out = out.replace(
+      /<div id="navbar">(?:<ul class="navbar-nav" data-static-nav="true">[\s\S]*?<\/form>)?<\/div>/i,
+      `<div id="navbar">${staticNavHtml}</div>`
+    );
   }
 
-  // 2. Static breadcrumb inside #customBreadcrumb
+  // 2. Static breadcrumb inside #customBreadcrumb (matches runtime trail: omit leading Home + dedupe consecutive hrefs)
   if (pageMeta.breadcrumb.length > 0) {
-    const itemsHtml = pageMeta.breadcrumb
+    const rawTrail =
+      pageMeta.breadcrumb.length > 1 && pageMeta.breadcrumb[0].href === 'index.html'
+        ? pageMeta.breadcrumb.slice(1)
+        : pageMeta.breadcrumb;
+    const visibleTrail = [];
+    for (const entry of rawTrail) {
+      const prev = visibleTrail[visibleTrail.length - 1];
+      if (prev?.href && entry.href && prev.href === entry.href) continue;
+      visibleTrail.push(entry);
+    }
+
+    const itemsHtml = visibleTrail
       .map((entry) => {
         if (entry.href) {
           const href = escapeHtml(relativeHref(pageMeta.htmlRel, entry.href));
@@ -825,8 +1030,10 @@ function buildPostBuildArtifacts(siteDir, baseUrl) {
     fs.writeFileSync(mdOutPath, mdContent, 'utf8');
     mdContentsMap.set(htmlRel, mdContent);
 
-    // 2. Enhance HTML (JSON-LD, static nav/breadcrumb fallbacks, image dims + lazy)
+    // 2. Enhance HTML (JSON-LD, static nav/breadcrumb fallbacks, image dims + static classes, conditional video)
     let updatedHtml = enhanceArticleImages(html, htmlRel, siteDir, dimCache);
+    updatedHtml = enhanceArticleStaticClasses(updatedHtml);
+    updatedHtml = injectConditionalGdprVideo(updatedHtml, htmlRel);
     updatedHtml = injectStaticFallbacks(updatedHtml, pageMeta, tocData.topNavItems);
     updatedHtml = injectJsonLd(updatedHtml, buildJsonLd(pageMeta, baseUrl));
     fs.writeFileSync(htmlPath, updatedHtml, 'utf8');
@@ -931,6 +1138,8 @@ function buildPostBuildArtifacts(siteDir, baseUrl) {
   };
   fs.writeFileSync(path.join(siteDir, 'docs-index.json'), JSON.stringify(catalog, null, 2) + '\n', 'utf8');
 
+  minifyCustomCssAssets(siteDir);
+
   console.log(
     `[postbuild] Processed ${pages.length} pages -> sitemap.xml, robots.txt, llms.txt, llms-full.txt, 3 section bundles, docs-index.json, and .md mirrors.`
   );
@@ -955,7 +1164,19 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
     errors.push('Social preview image images/og-cover.png is missing from _site (must stay PNG).');
   }
 
-  for (const requiredFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'docs-index.json']) {
+  for (const requiredFile of [
+    'sitemap.xml',
+    'robots.txt',
+    'llms.txt',
+    'llms-full.txt',
+    'docs-index.json',
+    'public/main.css',
+    'public/landing.css',
+    'public/main.js',
+    'public/customDocSearch.css',
+    'public/docfx.min.css',
+    'public/docfx.min.js',
+  ]) {
     const p = path.join(siteDir, requiredFile);
     if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
       errors.push(`Required generated file missing or empty: ${requiredFile}`);
@@ -1031,6 +1252,12 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
     }
     if (/styles\/gdpr-video\.js/i.test(html)) {
       errors.push(`${htmlRel}: broken 404 reference to styles/gdpr-video.js`);
+    }
+    if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(html)) {
+      errors.push(`${htmlRel}: unexpected Google Fonts reference`);
+    }
+    if (htmlRel !== 'index.html' && /public\/landing\.css/i.test(html)) {
+      errors.push(`${htmlRel}: non-landing page should not link landing.css`);
     }
 
     const title = extractHtmlAttr(html, /<title>([\s\S]*?)<\/title>/i);

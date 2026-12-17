@@ -44,6 +44,7 @@ Using [Categories](../language/categories.md) with any of the above keywords as 
 Note that even though specified as categories, aspects do not contribute to a nodes actual full category. So for example categories *MyLibrary.Particles.Advanced* or *MyLibrary.Advanced.Particles* will simply become *MyLibrary.Value*.
 
 In a tooltip aspects are clearly distinguished from categories:
+
 ![Node tooltip distinguishing aspect tags from categories](../../images/libraries/aspect_tooltip.PNG)
 
 ## Specifying an aspect for a single datatype definition

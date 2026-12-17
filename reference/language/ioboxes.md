@@ -2,13 +2,11 @@
 
 Short for "Input/Output boxes", they allow you to _input_ constant data into your program or _output_ it for debugging or display purposes.
 
-![Examples of VL IOBoxes for different data types](../../images/language/ioboxes-8e444.png)
-<center>Some IOBoxes of different types</center>
+![Examples of VL IOBoxes for different data types](../../images/language/ioboxes-8e444.png "Some IOBoxes of different types")
 
 You typically create an IOBox by starting a link from an input or output pin and then using a Middleclick (or <span class="keyseq"><kbd>ALT</kbd></span> + leftclick) to create the according IOBox. Alternatively you can create an IOBox by selecting one from the nodebrowser popping up when you right doubleclick in the patch.
 
-![Creating an IOBox from the Node Browser via right double-click](../../images/language/ioboxes-fb5fa.png)
-<center>Choose an IOBox from the nodebrowser after double rightclick</center>
+![Creating an IOBox from the Node Browser via right double-click](../../images/language/ioboxes-fb5fa.png "Choose an IOBox from the nodebrowser after double rightclick")
 
 An IOBox exists for each primitive datatype and they all have some special features which you can learn about here:
 
@@ -18,8 +16,7 @@ Configuring IOBoxes via their inspector works the same for all of them:
 * Middleclick the IOBox
 * or Rightclick its label and select `Configure`.
 
-![Configuration menu for a numeric IOBox](../../images/language/ioboxes-e0989.png)
-<center>Configuring a number IOBox</center>
+![Configuration menu for a numeric IOBox](../../images/language/ioboxes-e0989.png "Configuring a number IOBox")
 
 ## Numbers
 
@@ -47,16 +44,14 @@ Via the inspector you can configure the IOBox:
 ## Vectors
 For Vector IOBoxes you can foremost configure whether you want to view their individual components in a vertical or horizontal stack.
 
-![2D Vector IOBox showing all components editor](../../images/language/ioboxes-d3c5e.png)
-<center>A 2d vector IOBox with the all-components editor visible</center>
+![2D Vector IOBox showing all components editor](../../images/language/ioboxes-d3c5e.png "A 2d vector IOBox with the all-components editor visible")
 
 Also you can change all components at once by changing the value popping up above the IOBox when hovering it.
 
 ## Booleans
 A boolean IOBox has three different button modes:
 
-![Three button modes of a Boolean IOBox: Bang, Press, and Toggle](../../images/language/ioboxes-6d217.png)
-<center>The three modes of a boolean IOBox</center>
+![Three button modes of a Boolean IOBox: Bang, Press, and Toggle](../../images/language/ioboxes-6d217.png "The three modes of a boolean IOBox")
 
 * Toggle: a rightclick toggles between TRUE and FALSE
 * Bang: a rightclick makes it return TRUE for one frame, otherwise returns FALSE
@@ -79,8 +74,7 @@ Via the inspector you can configure the IOBox:
   * *Link*: to put a link as comment in a patch that open in the browser on rightclick
 * Choose to visualize non-printable characters (ie. those with an ascii code < 32)
 
-![Three String IOBox types: normal, file path, and directory](../../images/language/ioboxes-4e18c.png)
-<center>The three different types of string IOBoxes</center>
+![Three String IOBox types: normal, file path, and directory](../../images/language/ioboxes-4e18c.png "The three different types of string IOBoxes")
 
 ## Colors
 Color IOBoxes let you enter colors in many different ways:
@@ -119,18 +113,15 @@ Via the inspector you can configure the IOBox:
 ## Collections
 Collection IOBoxes work with all the above datatypes. Most often you'd create them automatically by starting a link from a pin that has a collection type (e.g. Spread, Sequence,...) and then middle-click to create the according IOBox automatically. 
 
-![Animation creating a collection IOBox by middle-clicking from a pin](../../images/language/collectioniobox.gif)
-<center>Middleclick to create an IOBox</center>
+![Animation creating a collection IOBox by middle-clicking from a pin](../../images/language/collectioniobox.gif "Middleclick to create an IOBox")
 
 If you want to manually create a collection IOBox, first create a normal IOBox and then configure its type to be of eg. `Spread<Float32>`.
 
-![Animation annotating a collection IOBox type as Spread of Float32](../../images/language/collectioniobox2.gif)
-<center>Annotating the type of an IOBox</center>
+![Animation annotating a collection IOBox type as Spread of Float32](../../images/language/collectioniobox2.gif "Annotating the type of an IOBox")
 
 The number you see topleft in the IOBox specifies the number of elements in the collection and can be changed. By default a collection IOBox will display up to 5 elements. When the collection contains more items, a scrollbar will be shown.
 
-![Collection IOBox inspecting a Spread of floats with scrollbar](../../images/language/ioboxes-08b7c.png)
-<center>A spread of floats inspected via a collection IOBox</center>
+![Collection IOBox inspecting a Spread of floats with scrollbar](../../images/language/ioboxes-08b7c.png "A spread of floats inspected via a collection IOBox")
 
 Via the inspector you can configure the IOBox:
 

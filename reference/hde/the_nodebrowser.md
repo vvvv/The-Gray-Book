@@ -117,6 +117,7 @@ But in some cases there are several nodes that share all of the above.
 When in the process of designing the surface of a library we typically give nodes a Version to distinguish nodes that only differ by a detail, but in other cases we import nodes from a dll without naming each of the overloads differently.
 
 In these cases the user needs to select the node by choosing a signature:
+
 ![grafik](https://user-images.githubusercontent.com/575557/200344675-54f48159-7444-41e6-b6b4-3a864916608d.png)
 
 We have two modes to let the user select the node:
@@ -125,6 +126,7 @@ We have two modes to let the user select the node:
 
 ### Choose a node signature
 In our case we see three entries corresponding to the three available nodes:
+
 ![grafik](https://user-images.githubusercontent.com/575557/200342798-ecf5e1c0-ba9b-4e97-adbc-3bb549f74a8a.png)
 
 ### Choose single pins
@@ -137,5 +139,6 @@ This is how the workflow for choosing single pins works:
 This workflow can be helpful in cases where many overloads with many pins show up. You don't need to keep track of all the different variations. Just tell the node browser which pins you want to work with and you'll be presented pins that are still an option.
 
 Activate this workflow by choosing
+
 ![grafik](https://user-images.githubusercontent.com/575557/200347537-bee02efb-80e3-4ce2-a770-27175a3c5fc6.png)
 

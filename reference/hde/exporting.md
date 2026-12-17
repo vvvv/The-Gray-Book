@@ -32,9 +32,7 @@ See [commandline arguments](commandline-arguments.md#vvvvexe-and-vvvvcexe) and t
 
 ## The Application Exporter UI
 
-![Application Exporter dialog with target platform and build settings](../../images/reference/hde/exportdialog.png)
-
-<center>The Application Exporter UI</center>
+![Application Exporter dialog with target platform and build settings](../../images/reference/hde/exportdialog.png "The Application Exporter UI")
 
 ## Application to export
 Choose which application to export (in case you have multiple projects open at the same time).
@@ -166,8 +164,7 @@ Chances are that you're missing a dependency on the target PC. See [Dependencies
 ### Export fails
 In case the export fails, the console will be opened to show there was an error.
 
-![Application Exporter console output reporting an export error](../../images/hde/exporting-74bc1.png)
-<center>The Application Exporter reporting a problem</center>
+![Application Exporter console output reporting an export error](../../images/hde/exporting-74bc1.png "The Application Exporter reporting a problem")
 
 #### Export fails with error MSB3073
 This error [originates from Stride](https://github.com/stride3d/stride/issues/2232). If you're facing this issue, please try this workaround:

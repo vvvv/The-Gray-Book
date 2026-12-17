@@ -67,27 +67,23 @@ A help flag is used to specify which how-to patch should open when a user presse
 
 In a how-to patch, select the node you want this patch to open for as a help patch and press <span class="keyseq"><kbd>Ctrl</kbd><kbd>H</kbd></span>. This sets a high-priority help flag. Press a second time to change it to low-priority, press a third time, to clear the help flag again.
 
-![FileReader with high-priority help flag and SplitToLines with low-priority flag](../../images/libraries/helpflags-a2c55.png)
-<center>FileReader with a high-priority help flag, SplitToLines with low-priority</center>
+![FileReader with high-priority help flag and SplitToLines with low-priority flag](../../images/libraries/helpflags-a2c55.png "FileReader with a high-priority help flag, SplitToLines with low-priority")
 
 ### High vs. Low Priority
 When pressing <span class="keyseq"><kbd>F1</kbd></span> on a node, the system will go through all help flags in all how-to patches of a library. If it encounters a high-priority help flag for the given node in a how-to patch, this patch will be displayed as the help patch. Therefore it only makes sense to specify a high-priority help flag once for each node!
 
-![Bubble highlighting the target node when a help patch opens](../../images/libraries/helpflags-7a40e.png)
-<center>The bubble indicating which node the help patch was opened for</center>
+![Bubble highlighting the target node when a help patch opens](../../images/libraries/helpflags-7a40e.png "The bubble indicating which node the help patch was opened for")
 
 After pressing <span class="keyseq"><kbd>F1</kbd></span>, when the user decides to also view the Node Info for the node, the help browser will display a list of how-to patches that include the node with a low-priority help flag set. Therefore it makes sense to specify multiple low-priority help flags for the same node in different how-to patches to indicate that those could also be interesting when looking for use-cases of the given node.
 
 ### Help flag indicator
 Since the end-user doesn't need to see the help flags, by default they are invisible when a help patch is opened. You can toggle the help flag indicator to show/hide help flags in this patch.
 
-![Help flag indicator toggled to show help flags inside a how-to patch](../../images/libraries/helpflags-21aea.png)
-<center>The help flag indicator indicating that this how-to patch has help flags set</center>
+![Help flag indicator toggled to show help flags inside a how-to patch](../../images/libraries/helpflags-21aea.png "The help flag indicator indicating that this how-to patch has help flags set")
 
 ### Troubleshooting
 
-![Warning tooltip when a help flag cannot be set on a node](../../images/libraries/helpflags-79980.png)
-<center>Warning: Help flag cannot be set on this node</center>
+![Warning tooltip when a help flag cannot be set on a node](../../images/libraries/helpflags-79980.png "Warning: Help flag cannot be set on this node")
 
 If you get this warning, check the following:
 - Make sure the pack you're adding a help patch to is referenced as a [source repository](contributing.md#source-package-repositories)

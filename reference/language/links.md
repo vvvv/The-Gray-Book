@@ -2,9 +2,7 @@
 
 Links are the connections between pins on which data flows from one node to another. There are 3 different kinds of links:
 
-![Three VL link types: normal solid link, reference dotted link, and delegate dashed link](../../images/reference/language/linktypes.png)
-
-*Image:Normal Link (solid), Reference Link (dotted), Delegate Link (dashed)*
+![Three VL link types: normal solid link, reference dotted link, and delegate dashed link](../../images/reference/language/linktypes.png "Normal Link (solid), Reference Link (dotted), Delegate Link (dashed)")
 
 In [datatype patches](patches.md#datatype-patches), links can have colors, which tells you which [member operation](operations.md#member-operations) they belong to. 
 

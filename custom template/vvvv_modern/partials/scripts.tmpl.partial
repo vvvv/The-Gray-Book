@@ -1,5 +1,4 @@
 <script defer src="https://vvvv.org/js/header.min.js"></script>
-<script defer src="{{_rel}}public/gdpr-video.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@docsearch/js@3"></script>
 <script>
   window.addEventListener('DOMContentLoaded', function () {

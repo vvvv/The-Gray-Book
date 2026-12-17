@@ -27,15 +27,13 @@ In case a documents application patch is empty, the document is only used as a l
 ## Definitions patch
 This is where all the node definitions of a VL document are placed. Here you can use [Categories](categories.md) and [Groups](groups.md) to build a hierarchy and organize your definitions. You can reach this patch via the shortcut <span class="keyseq"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>A</kbd></span>.
 
-![Definitions patch of VL.CoreLib.vl organized with categories](../../images/language/vl-DocumentPatch.png)
-<center>Section of the definitions patch of VL.CoreLib.vl</center>
+![Definitions patch of VL.CoreLib.vl organized with categories](../../images/language/vl-DocumentPatch.png "Section of the definitions patch of VL.CoreLib.vl")
 
 Here we typically see a range of type-definitions and categories, though a document patch can also directly hold [static operations](operations.md#static-operations).
 
 The document patch can set or omit a base category.
 
-![Document patch setting Foo as the base category](../../images/language/vl-DocumentPatch-BaseCategory.png)
-<center>Document base category set to "Foo"</center>
+![Document patch setting Foo as the base category](../../images/language/vl-DocumentPatch-BaseCategory.png "Document base category set to \"Foo\"")
 
 ## Datatype Patches
 There are different types of datatype patches that can be switched between in the [Patch Explorer](patch-explorer.md):
@@ -50,8 +48,7 @@ Process, Record and Class patches can have [Properties](properties.md) and [Memb
 
 Every datatype patch has a corresponding type-definition element in a definition patch.
 
-![Datatype definitions for Process, Record, and Class in a definitions patch](../../images/language/vl-DatatypePatch.png)
-<center>Datatypes: Process, Record and Class</center>
+![Datatype definitions for Process, Record, and Class in a definitions patch](../../images/language/vl-DatatypePatch.png "Datatypes: Process, Record and Class")
 
 There are different ways to create a new datatype patch:
 

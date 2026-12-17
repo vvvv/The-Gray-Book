@@ -10,20 +10,17 @@ The Reactive category gives you tools to handle asynchronous events, background 
 ## Processing Events
 The go to node for handling events is the _ForEach Region_ in the category _Reactive_. This region allows you to place any node inside and can also remember any data between two events. There is also one with version _Keep_ that can filter out events using a boolean output. This region is very similar to the ForEach region for spreads, only that its input and output is event values in time instead of slices of a spread.
 
-![Reactive ForEach region refreshing web data every 30 seconds in the background](../../images/libraries/vl-libraries-reactive-refreshEvery30secInBackground.PNG)
-<center>Refresh web data every 30 seconds in the background and pass the result on to the mainloop</center>
+![Reactive ForEach region refreshing web data every 30 seconds in the background](../../images/libraries/vl-libraries-reactive-refreshEvery30secInBackground.PNG "Refresh web data every 30 seconds in the background and pass the result on to the mainloop")
 
 ### Switching or merging event sources
 
-![Switching and merging reactive MIDI event streams in VL](../../images/libraries/vl-libraries-reactive-switchingAndMerging.PNG)
-<center>Switching or merging midi events</center>
+![Switching and merging reactive MIDI event streams in VL](../../images/libraries/vl-libraries-reactive-switchingAndMerging.PNG "Switching or merging midi events")
 
 ### Filtering
 
 There are also filtering options with _OfType_ or _Where_:
 
-![Filtering TouchDown events from an observable stream using OfType](../../images/libraries/vl-libraries-reactive-onlyGetTouchDown.PNG)
-<center>Only get TouchDown events from a combined event stream</center>
+![Filtering TouchDown events from an observable stream using OfType](../../images/libraries/vl-libraries-reactive-onlyGetTouchDown.PNG "Only get TouchDown events from a combined event stream")
 
 Other nodes include
 
@@ -43,14 +40,12 @@ If you want to leave the observable world and pass event values to the mainloop 
 
 which all behave a little bit different. Depends on what you need:
 
-![HoldLatest, Sampler, and S+H nodes bringing reactive event values to mainloop](../../images/libraries/vl-libraries-reactive-3waysToGetEventValuesToMainloop.PNG)
-<center>Three ways to get event values to the mainloop</center>
+![HoldLatest, Sampler, and S+H nodes bringing reactive event values to mainloop](../../images/libraries/vl-libraries-reactive-3waysToGetEventValuesToMainloop.PNG "Three ways to get event values to the mainloop")
 
 ## Creating Events
 It's also easy to generate event sources of your own:
 
-![Nodes for creating custom observable event sources in VL](../../images/libraries/vl-libraries-reactive-waysToCreateObservableSources.PNG)
-<center>Different ways to create observable event sources</center>
+![Nodes for creating custom observable event sources in VL](../../images/libraries/vl-libraries-reactive-waysToCreateObservableSources.PNG "Different ways to create observable event sources")
 
 > [!NOTE]
 > Only send values of type Record as event data because they are thread safe. If you send values of any Class type be sure that you know exactly what you are doing!

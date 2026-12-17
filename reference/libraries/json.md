@@ -15,19 +15,16 @@ Loading a file is potentially a time-consuming process and thus can interrupt yo
 ### Blocking
 Use the *JSONReader [System.XML]* node to read a .json file and get the result in the form of an XElement:
 
-![JSONReader node reading a JSON file synchronously into an XElement](../../images/libraries/json-37ff4.png)
-<center>The JSONReader loads a .json file and returns it as XElement instantly, potentially blocking the execution of the rest of the program</center>
+![JSONReader node reading a JSON file synchronously into an XElement](../../images/libraries/json-37ff4.png "The JSONReader loads a .json file and returns it as XElement instantly, potentially blocking the execution of the rest of the program")
 
 ### Non-Blocking (Reactive)
 The simplest way to load a .json file asynchronously is to use the *JSONReader (Reactive) [System.XML]* in connection with a *HoldLatest [Reactive]*. Once the file is loaded, the HoldLatest will bang its __On Data__ output and return the files content as an XElement:
 
-![JSONReader Reactive node connected to HoldLatest for non-blocking JSON loading](../../images/libraries/json-3b519.png)
-<center>The JSONReader (Reactive) loads a .json file and returns it as XElement in a later frame, so that the rest of the program is not interrupted</center>
+![JSONReader Reactive node connected to HoldLatest for non-blocking JSON loading](../../images/libraries/json-3b519.png "The JSONReader (Reactive) loads a .json file and returns it as XElement in a later frame, so that the rest of the program is not interrupted")
 
 But while you're in the reactive/asynchronous world, you can also do some further parsing to the file, by e.g. using the *ForEach [Reactive]*:
 
-![JSONReader Reactive with Reactive ForEach extracting root element name asynchronously](../../images/libraries/json-1a150.png)
-<center>In addition to loading the file asynchronously, in this example the name of the root element is being extracted as a simple example. But obviously here you can do more expensive operations that would still not interrupt your framerate</center>
+![JSONReader Reactive with Reactive ForEach extracting root element name asynchronously](../../images/libraries/json-1a150.png "In addition to loading the file asynchronously, in this example the name of the root element is being extracted as a simple example. But obviously here you can do more expensive operations that would still not interrupt your framerate")
 
 Like this loading and parsing is done asynchronously and only when both is done, you get access to the result for further processing.
 

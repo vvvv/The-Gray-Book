@@ -8,50 +8,22 @@ function initHeaderOffset() {
   const header = document.querySelector('body > header');
   if (!header) return;
 
-  const update = () => {
-    const height = header.getBoundingClientRect().height;
-    document.documentElement.style.setProperty('--docs-header-height', `${height}px`);
+  let lastHeight = -1;
+  const update = (h) => {
+    const rounded = Math.round(h);
+    if (rounded !== lastHeight) {
+      lastHeight = rounded;
+      document.documentElement.style.setProperty('--docs-header-height', `${rounded}px`);
+    }
   };
 
-  update();
+  update(header.getBoundingClientRect().height);
   if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(update).observe(header);
-  }
-}
-
-/**
- * Respect explicit HTML height attributes (overridden by docfx.min.css)
- * and tag standalone images + captions with clean layout classes.
- */
-function initImages() {
-  for (const img of document.querySelectorAll('article img')) {
-    const height = img.getAttribute('height');
-    if (height && /^\d+$/.test(height) && !img.hasAttribute('data-intrinsic-size')) {
-      img.style.maxHeight = `${height}px`;
-      img.style.height = 'auto';
-      img.style.width = 'auto';
-    }
-
-    const parent = img.parentElement;
-    const isDirect = parent?.tagName === 'ARTICLE';
-    const isSoleInP = parent?.tagName === 'P' && parent.textContent.trim() === '' && parent.children.length === 1;
-    if (!isDirect && !isSoleInP) continue;
-
-    img.classList.add('img-standalone');
-    const block = isSoleInP ? parent : img;
-    block.classList.add('img-block');
-
-    const next = block.nextElementSibling;
-    const isCenterCaption = next?.tagName === 'CENTER' && !next.querySelector('img');
-    const isEmCaption = next?.tagName === 'P'
-      && next.children.length === 1
-      && next.firstElementChild.tagName === 'EM'
-      && next.textContent.trim() === next.firstElementChild.textContent.trim();
-
-    if (isCenterCaption || isEmCaption) {
-      block.classList.add('has-caption');
-      next.classList.add('img-caption');
-    }
+    new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        update(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height);
+      }
+    }).observe(header);
   }
 }
 
@@ -98,6 +70,23 @@ function syncBreadcrumb(toc) {
 
   if (trail.length === 0) return;
 
+  const normalizeHref = (href) => {
+    if (!href) return '';
+    try {
+      return new URL(href, window.location.href).href;
+    } catch {
+      return href;
+    }
+  };
+
+  const existing = Array.from(breadcrumbEl.querySelectorAll('.breadcrumb-item > a, .breadcrumb-item > span'));
+  const unchanged = existing.length === trail.length && existing.every((el, idx) => {
+    const entry = trail[idx];
+    const elHref = el.tagName === 'A' ? normalizeHref(el.getAttribute('href')) : '';
+    return el.textContent.trim() === entry.name && elHref === normalizeHref(entry.href);
+  });
+  if (unchanged) return;
+
   const ol = document.createElement('ol');
   ol.className = 'breadcrumb';
   for (const entry of trail) {
@@ -130,8 +119,10 @@ function initToc() {
   const navbarEl = document.getElementById('navbar');
   if (navbarEl) {
     const navbarObserver = new MutationObserver(() => {
-      if (navbarEl.querySelector('.navbar-nav')) {
-        syncBreadcrumb(toc);
+      if (navbarEl.querySelector(':scope > .navbar-nav:not([data-static-nav])')) {
+        if (toc.querySelector('li.active')) {
+          syncBreadcrumb(toc);
+        }
         navbarObserver.disconnect();
       }
     });
@@ -162,6 +153,90 @@ function initAffix() {
   const affixCol = affix?.closest('.affix');
   if (!affix) return;
 
+  let items = [];
+  let headingObserver = null;
+  let endObserver = null;
+  let atBottom = false;
+  const passed = new Set();
+  const collapsedQuery = window.matchMedia('(max-width: 1140px)');
+
+  const updateActive = () => {
+    if (items.length === 0) return;
+
+    let current = items[0];
+    if (atBottom) {
+      current = items[items.length - 1];
+    } else {
+      for (const item of items) {
+        if (passed.has(item.target)) {
+          current = item;
+        }
+      }
+    }
+
+    for (const item of items) {
+      item.link.classList.toggle('active', item === current);
+    }
+
+    const heading = affix.querySelector('h5, .h5');
+    if (heading) {
+      if (!heading.dataset.defaultTitle) {
+        heading.dataset.defaultTitle = heading.textContent.trim();
+      }
+      const isCollapsedBar = collapsedQuery.matches && !affixCol?.classList.contains('affix-open');
+      const nextTitle = isCollapsedBar ? current.link.textContent.trim() : heading.dataset.defaultTitle;
+      if (heading.textContent !== nextTitle) {
+        heading.textContent = nextTitle;
+      }
+    }
+  };
+
+  const setupObservers = () => {
+    headingObserver?.disconnect();
+    endObserver?.disconnect();
+    passed.clear();
+    atBottom = false;
+
+    items = Array.from(affix.querySelectorAll('a[href^="#"]'))
+      .map((link) => {
+        const raw = link.getAttribute('href').slice(1);
+        const target = document.getElementById(decodeURIComponent(raw)) || document.getElementById(raw);
+        return target ? { link, target } : null;
+      })
+      .filter(Boolean);
+
+    if (items.length === 0 || typeof IntersectionObserver === 'undefined') {
+      updateActive();
+      return;
+    }
+
+    headingObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.boundingClientRect.top <= AFFIX_SCROLL_OFFSET) {
+          passed.add(entry.target);
+        } else {
+          passed.delete(entry.target);
+        }
+      }
+      updateActive();
+    }, { rootMargin: `-${AFFIX_SCROLL_OFFSET}px 0px 0px 0px`, threshold: 0 });
+
+    for (const item of items) {
+      headingObserver.observe(item.target);
+    }
+
+    const endTarget = document.querySelector('.contribution') || document.querySelector('footer');
+    if (endTarget) {
+      endObserver = new IntersectionObserver((entries) => {
+        atBottom = entries.some((e) => e.isIntersecting);
+        updateActive();
+      }, { threshold: 0.9 });
+      endObserver.observe(endTarget);
+    }
+
+    updateActive();
+  };
+
   if (affixCol) {
     affix.addEventListener('click', (event) => {
       if (event.target.closest('h5, .h5')) {
@@ -174,84 +249,17 @@ function initAffix() {
     });
   }
 
-  let ticking = false;
-  let items = [];
-
-  const collectItems = () => {
-    items = Array.from(affix.querySelectorAll('a[href^="#"]'))
-      .map((link) => {
-        const raw = link.getAttribute('href').slice(1);
-        const target = document.getElementById(decodeURIComponent(raw)) || document.getElementById(raw);
-        return target ? { link, target } : null;
-      })
-      .filter(Boolean);
-  };
-
-  const updateActive = () => {
-    ticking = false;
-    if (items.length === 0) return;
-
-    let current = items[0];
-    for (const item of items) {
-      if (item.target.getBoundingClientRect().top <= AFFIX_SCROLL_OFFSET) {
-        current = item;
-      } else {
-        break;
-      }
-    }
-
-    if (window.innerHeight + Math.ceil(window.scrollY) >= document.documentElement.scrollHeight - 2) {
-      current = items[items.length - 1];
-    }
-
-    for (const item of items) {
-      item.link.classList.toggle('active', item === current);
-    }
-
-    const heading = affix.querySelector('h5, .h5');
-    if (heading) {
-      if (!heading.dataset.defaultTitle) {
-        heading.dataset.defaultTitle = heading.textContent.trim();
-      }
-      const isCollapsedBar = window.innerWidth <= 1140 && !affixCol?.classList.contains('affix-open');
-      const nextTitle = isCollapsedBar ? current.link.textContent.trim() : heading.dataset.defaultTitle;
-      if (heading.textContent !== nextTitle) {
-        heading.textContent = nextTitle;
-      }
-    }
-  };
-
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(updateActive);
-  };
+  collapsedQuery.addEventListener('change', updateActive);
 
   const affixObserver = new MutationObserver(() => {
-    collectItems();
-    if (items.length > 0) {
+    if (affix.querySelector('a[href^="#"]')) {
       affixObserver.disconnect();
-      updateActive();
+      setupObservers();
     }
   });
   affixObserver.observe(affix, { childList: true, subtree: true });
 
-  collectItems();
-  updateActive();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-}
-
-/**
- * Allow wrapping only on unusually long inline code spans so short flags and
- * identifiers (e.g. --nuget-path) never break across lines.
- */
-function initInlineCode() {
-  for (const code of document.querySelectorAll('article :not(pre) > code')) {
-    if (code.textContent.length > 40) {
-      code.classList.add('code-wrap');
-    }
-  }
+  setupObservers();
 }
 
 /**
@@ -313,11 +321,38 @@ function initCopyMarkdown() {
   }
 }
 
+/**
+ * Sync static theme icon and remove pre-rendered static navbar markup as soon
+ * as DocFX hydrates #navbar (runs in a microtask before paint, preventing blink).
+ */
+function initNavbarHydration() {
+  const navbarEl = document.getElementById('navbar');
+  if (!navbarEl) return;
+
+  const removeStatic = () => {
+    if (!navbarEl.querySelector(':scope > .navbar-nav:not([data-static-nav])')) {
+      return false;
+    }
+    for (const el of navbarEl.querySelectorAll('[data-static-nav]')) {
+      el.remove();
+    }
+    return true;
+  };
+
+  if (removeStatic()) return;
+
+  const observer = new MutationObserver(() => {
+    if (removeStatic()) {
+      observer.disconnect();
+    }
+  });
+  observer.observe(navbarEl, { childList: true });
+}
+
 function initCustom() {
+  initNavbarHydration();
   initHeaderOffset();
   initMobileNav();
-  initImages();
-  initInlineCode();
   initToc();
   initAffix();
   initCopyMarkdown();

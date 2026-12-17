@@ -17,8 +17,7 @@ A nodes name consists of the following components:
 
 Hovering a node to view its tooltip shows its full name:
 
-![Tooltip showing node name Split, version Count, and category Primitive.String](../../images/language/nodename.png)
-<center>The node "Split" of version "Count" in the category "Primitive.String"</center>
+![Tooltip showing node name Split, version Count, and category Primitive.String](../../images/language/nodename.png "The node \"Split\" of version \"Count\" in the category \"Primitive.String\"")
 
 ## Types of Nodes
 There are different types of nodes:

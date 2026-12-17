@@ -15,18 +15,14 @@ A `Model` is a high-level class that combines geometry (meshes) with appearance 
 
 In the scene graph, a model has to be assigned to a `ModelComponent` that is part of an `Entity`. See [Rendering](rendering.md).
 
-![Stride Model data structure diagram showing meshes and materials](../../../images/libraries/3d/stride_model.svg)
-<center><i>Model data structure</i></center>
-<br>
+![Stride Model data structure diagram showing meshes and materials](../../../images/libraries/3d/stride_model.svg "Model data structure")
 
 To join the data of a model you can use the node `MeshModel` for the simple case of one mesh and one material or `MeshesModel` for multiple meshes and materials. To connect a single model to the scene graph, you can use the node `ModelEntity` that internally does all the entity and component setup for you.
 
 ### Mesh
 A `Mesh` is a part of the model that contains the geometry information and an index that points to a material in the material list of the model.
 
-![Stride Mesh data structure diagram showing geometry and material index](../../../images/libraries/3d/stride_mesh.svg)
-<center><i>Mesh data structure</i></center>
-<br>
+![Stride Mesh data structure diagram showing geometry and material index](../../../images/libraries/3d/stride_mesh.svg "Mesh data structure")
 
 The actual geometry data is stored in a class called `MeshDraw`, it holds the GPU resources for the index and vertex buffers that will be used to draw the geometry. In detail, the `MeshDraw` has `IndexBufferBinding` and `VertexBufferBinding` properties that hold the respective buffer plus some information for the graphics pipeline. So the full path from model to first vertex buffer is: `Model.Meshes[0].Draw.VertexBuffers[0].Buffer`.
 

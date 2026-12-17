@@ -42,8 +42,7 @@ There are two ways to create a type forward:
 4. Find the type you want to forward
 5. Drag-Drop the type into the group
 
-![Dragging and dropping a .NET type from Solution Explorer into a VL group](../../images/libraries/vl-libraries-wrapping-dragndrop.png)
-<center>Drag-Drop type from Solution Explorer into group</center>
+![Dragging and dropping a .NET type from Solution Explorer into a VL group](../../images/libraries/vl-libraries-wrapping-dragndrop.png "Drag-Drop type from Solution Explorer into group")
 
 #### 3.2 Manually
 
@@ -52,21 +51,18 @@ There are two ways to create a type forward:
 3. Set the `patch type` to 'Forward'
 4. Set a `type-annotation` on the patch
 
-![Setting patch type to Forward and choosing a .NET type annotation](../../images/libraries/vl-libraries-wrapping-Manually.png)
-<center>Left: Click the `patch type` drop-down and set 'Forward'. Right: Click the `type-annotation` and choose a type from the NodeBrowser</center>
+![Setting patch type to Forward and choosing a .NET type annotation](../../images/libraries/vl-libraries-wrapping-Manually.png "Left: Click the 'patch type' drop-down and set 'Forward'. Right: Click the 'type-annotation' and choose a type from the NodeBrowser")
 
 ### Configure Type Forward
 #### Rename Type
 Typically you may want to keep the name of a type from the original library. If you have a good reason to rename it, simply do so.
 
-![Renaming a forwarded .NET type in the Patch Explorer](../../images/libraries/vl-libraries-wrapping-Rename.png)
-<center>Renaming a Type</center>
+![Renaming a forwarded .NET type in the Patch Explorer](../../images/libraries/vl-libraries-wrapping-Rename.png "Renaming a Type")
 
 #### Forward All Nodes
 When you create a type forward, every operation of the type is forwarded as a node by default. If you prefer to selectively forward only a subset of a types' operations, uncheck the 'Forward All Nodes' option.
 
-![Forward All Nodes checkbox on a forwarded .NET type patch](../../images/libraries/vl-libraries-wrapping-ForwardAll.png)
-<center>Forward All Nodes</center>
+![Forward All Nodes checkbox on a forwarded .NET type patch](../../images/libraries/vl-libraries-wrapping-ForwardAll.png "Forward All Nodes")
 
 > [!NOTE]
 > Even if the option is activated you can still adjust the forwarding of individual operations by simply creating an operation forward for them, see below.
@@ -74,8 +70,7 @@ When you create a type forward, every operation of the type is forwarded as a no
 #### Mutability
 .NET Libraries don't come with meta information of whether a type is mutable or not. Because of this we need to tell VL manually by setting the mutable flag accordingly.
 
-![Mutable checkbox marking a forwarded .NET type as mutable](../../images/libraries/vl-libraries-wrapping-Mutable.png)
-<center>Mutable checkbox</center>
+![Mutable checkbox marking a forwarded .NET type as mutable](../../images/libraries/vl-libraries-wrapping-Mutable.png "Mutable checkbox")
 
 Since most .NET types are mutable, this flag is activated by default. Here is how to detect whether a .NET type is immutable:
 
@@ -95,8 +90,7 @@ Member operation nodes often expect a type on their main input and throw a 'Null
 
 To do so, simply create an operation called `CreateDefault` in a type forward patch and implement it so that it returns an instance of the type. Often this requires nothing more than returning the result of a constructor of the type.
 
-![Implementing CreateDefault operation inside a type forward patch](../../images/libraries/vl-libraries-wrapping-CreateDefault.png)
-<center>Creating a Default for a type</center>
+![Implementing CreateDefault operation inside a type forward patch](../../images/libraries/vl-libraries-wrapping-CreateDefault.png "Creating a Default for a type")
 
 ### Process Node
 Each type forward can also directly expose a process node. This is exactly the same as exposing a [process node](../language/nodes.md#process-nodes) from an ordinary patch.
@@ -119,8 +113,7 @@ To create forwards for individual operations:
 4. Find the operation you want to import
 5. Drag-Drop the operation into the type
 
-![Dragging an operation from Solution Explorer into a forwarded type patch](../../images/libraries/vl-libraries-wrapping-DroppingOperation.png)
-<center>Dropping the operation into type</center>
+![Dragging an operation from Solution Explorer into a forwarded type patch](../../images/libraries/vl-libraries-wrapping-DroppingOperation.png "Dropping the operation into type")
 
 > [!NOTE]
 > You can also select multiple operations and drop those into the patch at once.
@@ -132,37 +125,31 @@ Still you can apply the following modifications to a forward without manually ma
 ### Renaming a Pin
 If you have a good reason to change the name of a pin, e.g. in order to have it conform to the [VL naming conventions](/reference/language/namings.md), then do so by manually creating an input or output for a particular pin and renaming it.
 
-![Renaming a forwarded operation pin in VL](../../images/libraries/vl-libraries-wrapping-ForwardPins-Rename.png)
-<center>Renaming a Pin</center>
+![Renaming a forwarded operation pin in VL](../../images/libraries/vl-libraries-wrapping-ForwardPins-Rename.png "Renaming a Pin")
 
 ### Setting a Default
 Parameters of operations rarely have meaningful defaults. In order to forward a pin with a proper default, manually create an input for a particular pin and set a default for it.
 
-![Setting a default value on a forwarded input pin](../../images/libraries/vl-libraries-wrapping-ForwardPins-Default.png)
-<center>Setting a default on an input via Middleclick or `Rightclick > Configure`</center>
+![Setting a default value on a forwarded input pin](../../images/libraries/vl-libraries-wrapping-ForwardPins-Default.png "Setting a default on an input via Middleclick or 'Rightclick > Configure'")
 
 ### Hiding a Pin
 Even if the automatic forwarding of all pins is on, you can override forwarding of individual pins by simply connecting an IOBox to them.
 
-![Hiding a forwarded pin by connecting an IOBox internally](../../images/libraries/vl-libraries-wrapping-ForwardPins-HidingPins.png)
-<center>Hiding a Pin</center>
+![Hiding a forwarded pin by connecting an IOBox internally](../../images/libraries/vl-libraries-wrapping-ForwardPins-HidingPins.png "Hiding a Pin")
 
 ### Type or Unit Conversions
 Forwards are a good place to do simple type or unit conversions. Consider an operation that takes angles in radians, but you want to use vl-conform cycles.
 
-![Converting cycle input to radians inside a forwarded SineWave operation](../../images/libraries/vl-libraries-wrapping-ForwardPins-Conversion.png)
-<center>SineWave takes an angle in cycles</center>
+![Converting cycle input to radians inside a forwarded SineWave operation](../../images/libraries/vl-libraries-wrapping-ForwardPins-Conversion.png "SineWave takes an angle in cycles")
 
 ### Show Category
 By default member operations have this activated while static operations don't. The only reason to change this default should be nodes like the Vector (Join) where the fact that they are members is not relevant to the readability of a patch. Compare the following:
 
-![Comparison of Vector Join hiding category vs GetSlice showing category](../../images/libraries/vl-libraries-wrapping-ShowCategory-Compare.png)
-<center>Vector (Join) [2D.Vector2] does not show its category, while GetSlice [Collections.Spreads] does</center>
+![Comparison of Vector Join hiding category vs GetSlice showing category](../../images/libraries/vl-libraries-wrapping-ShowCategory-Compare.png "Vector (Join) [2D.Vector2] does not show its category, while GetSlice [Collections.Spreads] does")
 
 Rightclick on the header of the operation you're forwarding and choose `Configure > Show Category` to specify whether or not a node shows its type category.
 
-![Show Category toggle in forwarded operation configuration menu](../../images/libraries/vl-libraries-wrapping-ShowCategory.png)
-<center>Show Category checkbox</center>
+![Show Category toggle in forwarded operation configuration menu](../../images/libraries/vl-libraries-wrapping-ShowCategory.png "Show Category checkbox")
 
 ### Manually managing the Signature
 When forwarding a node, you'll usually want to automatically sync its signature to the one of its surrounding definition. This is why by default the two options which manage this behavior are on:
@@ -188,15 +175,12 @@ Connect to Signature is enabled by default for nodes dropped in from the solutio
 
 Rightclick on the node you're forwarding and choose `Configure > Connect to Signature`.
 
-![Connect to Signature](../../images/reference/extending/connect-to-signature.png)
-
-*The "Connect to Signature" feature*
+![Connect to Signature](../../images/reference/extending/connect-to-signature.png "The \"Connect to Signature\" feature")
 
 ## Forwarding Enums
 In order to forward an enum from a .dll to the user of a .vl document simply drag-drop the enum onto the patch.
 
-![Forwarded .NET enum type placed in a VL definitions patch](../../images/libraries/vl-libraries-wrapping-Enums.png)
-<center>Enum Forward</center>
+![Forwarded .NET enum type placed in a VL definitions patch](../../images/libraries/vl-libraries-wrapping-Enums.png "Enum Forward")
 
 ## Wrapping Non-Standard Events or Delegates
 Events or delegates in third-party libraries are often a reason for writing a little c# wrapper. While events that conform to the [.NET Core Event Pattern](https://docs.microsoft.com/en-us/dotnet/csharp/modern-events) are conveniently translated to observables in vl automatically, many libraries use non-standard events or delegates in which case you'll have to write a conversion to observable in c# manually using [Observable.FromEvent](https://msdn.microsoft.com/en-us/library/system.reactive.linq.observable.fromevent(v=vs.103).aspx) that comes with the System.Reactive nuget.

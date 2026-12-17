@@ -29,16 +29,14 @@
       {{#_ogImageAlt}}<meta name="twitter:image:alt" content="{{_ogImageAlt}}">{{/_ogImageAlt}}
 
       <link rel="icon" href="{{_rel}}{{{_appFaviconPath}}}{{^_appFaviconPath}}favicon.ico{{/_appFaviconPath}}">
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
       <link rel="preconnect" href="https://ZHW2WU2R4S-dsn.algolia.net" crossorigin>
       <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
       <link rel="preconnect" href="https://vvvv.org" crossorigin>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
       <link rel="stylesheet" href="{{_rel}}public/docfx.min.css">
       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3"/>
       <link rel="stylesheet" href="https://vvvv.org/scss/_header.css">
       <link rel="stylesheet" href="{{_rel}}public/main.css">
+      {{#landing}}<link rel="stylesheet" href="{{_rel}}public/landing.css">{{/landing}}
       <link rel="stylesheet" href="{{_rel}}public/customDocSearch.css">
 
       <meta name="docfx:navrel" content="{{_navRel}}">
@@ -64,6 +62,7 @@
 
       <script>
         const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-theme-pref', theme)
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
       </script>
 

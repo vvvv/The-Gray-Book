@@ -13,15 +13,11 @@ In a rapid prototyping system like this you often also have actual current data 
 
 # [Hover on Data](#tab/tabid-1)
 
-<p style="text-align:center">
-<img src="../images/introduction/data_pin_inspect_hover.png" alt="Inspecting data by hovering over a data hub in VL">
-</br>inspecting data by hovering over data-hub</p>
+![Inspecting data by hovering over a data hub in VL](../images/introduction/data_pin_inspect_hover.png "inspecting data by hovering over data-hub")
 
 # [Toggle Dataview/Editor](#tab/tabid-2)
 
-<p style="text-align:center">
-<img src="../images/introduction/data_pin_inspect_editor.gif" alt="Inspecting data by toggling the IOBox editor view">
-</br>inspecting data by toggling editor-view</p>
+![Inspecting data by toggling the IOBox editor view](../images/introduction/data_pin_inspect_editor.gif "inspecting data by toggling editor-view")
 
 ***
 
@@ -51,6 +47,4 @@ Both let you link to.
 
 Well, actually data flow programming is mainly about linking data sources to data sinks. The idea being that the data flows from a data source into a data sink.
 
-<p style="text-align:center">
-<img src="../images/introduction/data_pin_connect.gif" alt="Animation of connecting a data source pin to a matching data sink pin">
-</br>data source getting linked to a matching data sink</p>
+![Animation of connecting a data source pin to a matching data sink pin](../images/introduction/data_pin_connect.gif "data source getting linked to a matching data sink")
