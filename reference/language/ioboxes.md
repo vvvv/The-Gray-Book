@@ -28,8 +28,7 @@ Number IOBoxes work the same for whole (integer32, byte, ...) and real (float32,
 * Doubleclick to enter a value via keyboard
 
 > [!NOTE]
-> You can also enter math formulas like, e.g.: "1/3" that will be immediately be evaluated and fill the IOBox with the result.  
-> For a signchange like "-1" you'll have to write "±1"!
+> You can also enter math formulas like, e.g.: "1/3" that will be immediately be evaluated and fill the IOBox with the result.
 
 * Right-drag up and down to change the value gradually
   * hold <span class="keyseq"><kbd>SHIFT</kbd></span> while dragging, to divide the step-size by 10
