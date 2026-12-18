@@ -7,7 +7,13 @@ import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
-const PRESERVE_PNG_PATHS = new Set(['images/vvvv_og.png', 'images/og-cover.png']);
+const PRESERVE_PNG_PATHS = new Set([
+  'images/vvvv_og.png',
+  'images/og-cover.png',
+  'images/favicon-48x48.png',
+  'images/favicon-96x96.png',
+  'images/apple-touch-icon.png',
+]);
 
 function parseArgs(argv) {
   let targetDir = '_site';

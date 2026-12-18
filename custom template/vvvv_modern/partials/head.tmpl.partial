@@ -28,7 +28,11 @@
       {{#_ogImageUrl}}<meta name="twitter:image" content="{{_ogImageUrl}}">{{/_ogImageUrl}}
       {{#_ogImageAlt}}<meta name="twitter:image:alt" content="{{_ogImageAlt}}">{{/_ogImageAlt}}
 
-      <link rel="icon" href="{{_rel}}{{{_appFaviconPath}}}{{^_appFaviconPath}}favicon.ico{{/_appFaviconPath}}">
+      <link rel="icon" href="{{_rel}}favicon.ico" sizes="48x48">
+      <link rel="icon" href="{{_rel}}images/favicon.svg" type="image/svg+xml">
+      <link rel="icon" href="{{_rel}}images/favicon-96x96.png" type="image/png" sizes="96x96">
+      <link rel="icon" href="{{_rel}}images/favicon-48x48.png" type="image/png" sizes="48x48">
+      <link rel="apple-touch-icon" href="{{_rel}}images/apple-touch-icon.png" sizes="180x180">
       <link rel="preconnect" href="https://ZHW2WU2R4S-dsn.algolia.net" crossorigin>
       <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
       <link rel="preconnect" href="https://vvvv.org" crossorigin>
@@ -64,6 +68,8 @@
         const theme = localStorage.getItem('theme') || 'auto'
         document.documentElement.setAttribute('data-theme-pref', theme)
         document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+        const fontSize = localStorage.getItem('font-size') || 'large'
+        document.documentElement.setAttribute('data-font-size', fontSize)
       </script>
 
       <script type="module">

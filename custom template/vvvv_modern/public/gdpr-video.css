@@ -12,11 +12,11 @@
   border-radius: 6px;
   background-color: var(--docs-bg-subtle);
   color: var(--docs-fg-muted);
-  font-size: 0.95rem;
+  font-size: calc(0.95 * var(--docs-rem));
 }
 
 .video-wall .video-wall-title {
-  font-size: 1.25rem;
+  font-size: calc(1.25 * var(--docs-rem));
   font-weight: 600;
   margin: 0 0 0.75rem;
   color: var(--docs-fg-default);

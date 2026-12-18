@@ -270,6 +270,7 @@ function initMobileNav() {
   const navpanel = document.getElementById('navpanel');
   const mobileSlot = document.getElementById('tocMobileNav');
   const navbar = document.getElementById('navbar');
+  const fontSizeToggle = document.getElementById('fontSizeToggle');
   const docsearch = document.getElementById('docsearch');
   const tocOffcanvas = document.getElementById('tocOffcanvas');
   if (!navpanel || !mobileSlot || !navbar || !docsearch) return;
@@ -278,9 +279,9 @@ function initMobileNav() {
 
   const sync = () => {
     if (mobileQuery.matches) {
-      mobileSlot.append(navbar, docsearch);
+      mobileSlot.append(navbar, docsearch, ...(fontSizeToggle ? [fontSizeToggle] : []));
     } else {
-      navpanel.append(navbar, docsearch);
+      navpanel.append(navbar, ...(fontSizeToggle ? [fontSizeToggle] : []), docsearch);
     }
   };
 
@@ -349,8 +350,38 @@ function initNavbarHydration() {
   observer.observe(navbarEl, { childList: true });
 }
 
+/**
+ * Toggle root font size between larger (106.25%, default) and browser default (100%).
+ */
+function initFontSizeToggle() {
+  const btn = document.getElementById('fontSizeToggle');
+  if (!btn) return;
+
+  const apply = (size) => {
+    const normalized = size === 'small' ? 'small' : 'large';
+    document.documentElement.setAttribute('data-font-size', normalized);
+    const isLarge = normalized === 'large';
+    btn.setAttribute('aria-pressed', String(isLarge));
+    btn.title = isLarge ? 'Switch to default font size' : 'Switch to larger font size';
+  };
+
+  apply(document.documentElement.getAttribute('data-font-size'));
+
+  btn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-font-size');
+    const next = current === 'small' ? 'large' : 'small';
+    apply(next);
+    try {
+      localStorage.setItem('font-size', next);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  });
+}
+
 function initCustom() {
   initNavbarHydration();
+  initFontSizeToggle();
   initHeaderOffset();
   initMobileNav();
   initToc();

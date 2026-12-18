@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -1164,7 +1165,24 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
     errors.push('Social preview image images/og-cover.png is missing from _site (must stay PNG).');
   }
 
+  const DOCFX_DEFAULT_FAVICON_SHA256 = '9eae305ccf4b5ec904782c13086c5ba886ae037cf1c47c0a5bfcd8170d4817ae';
+  const rootFaviconPath = path.join(siteDir, 'favicon.ico');
+  if (fs.existsSync(rootFaviconPath)) {
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(rootFaviconPath)).digest('hex');
+    if (hash === DOCFX_DEFAULT_FAVICON_SHA256) {
+      errors.push('_site/favicon.ico is still the default DocFX "D" icon.');
+    }
+  }
+  if (fs.existsSync(path.join(siteDir, 'logo.svg'))) {
+    errors.push('Unused default DocFX _site/logo.svg should not be present.');
+  }
+
   for (const requiredFile of [
+    'favicon.ico',
+    'images/favicon.svg',
+    'images/favicon-48x48.png',
+    'images/favicon-96x96.png',
+    'images/apple-touch-icon.png',
     'sitemap.xml',
     'robots.txt',
     'llms.txt',

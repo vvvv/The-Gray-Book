@@ -6,6 +6,7 @@
   <div class="container-xxl flex-nowrap">
     <div class="docs-navpanel" id="navpanel">
       <div id="navbar"></div>
+      <button type="button" id="fontSizeToggle" class="font-size-toggle" aria-label="Toggle font size" title="Switch to default font size" aria-pressed="true"><span class="font-size-small" aria-hidden="true">a</span><span class="font-size-large" aria-hidden="true">A</span></button>
       <div id="docsearch" class="ds-search"></div>
     </div>
   </div>
