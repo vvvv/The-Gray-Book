@@ -212,7 +212,8 @@ body[data-layout="landing"] > header {
   color: var(--docs-fg-default);
   font-size: 1rem;
   font-weight: 500;
-  padding: 0.4rem 0.65rem;
+  line-height: 1.25;
+  padding: 0.25rem 0.65rem;
   border-radius: 6px;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -235,7 +236,8 @@ body[data-layout="landing"] > header {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 6px;
-  padding: 0.35rem 0.5rem;
+  line-height: 1.25;
+  padding: 0.22rem 0.5rem;
   font-size: 1rem;
   text-decoration: none;
 }
@@ -500,6 +502,15 @@ body[data-layout="landing"] .main-columns > .content > article [id] {
 
   #tocOffcanvas .offcanvas-body {
     padding: 1rem;
+  }
+
+  #tocOffcanvas .toc li > a,
+  #tocOffcanvas .toc li > span.name-only {
+    font-size: 0.8rem;
+  }
+
+  #tocOffcanvas .toc .expand-stub {
+    top: 0.3rem;
   }
 
   .toc-toggle-btn {
@@ -818,7 +829,7 @@ body[data-layout="landing"] .main-columns > .content > article [id] {
 .affix ul li a {
   display: block;
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 1.4;
   color: var(--docs-fg-muted);
   padding: 0.35rem 0.6rem;
@@ -874,6 +885,25 @@ body:not([data-layout="landing"]) .content article a:not(:has(img), .btn, .nav-l
 body:not([data-layout="landing"]) .content article a:not(:has(img), .btn, .nav-link, .anchorjs-link, [role="tab"]):hover {
   color: var(--vvvv-link-hover);
   text-decoration-color: var(--vvvv-link-hover);
+}
+
+body:not([data-layout="landing"]) .content article a.external[href]:not(:has(img), .btn, .nav-link, .anchorjs-link, [role="tab"])::after {
+  content: "\f1c5";
+  font-family: bootstrap-icons;
+  font-style: normal;
+  font-weight: 400;
+  display: inline-block;
+  font-size: 0.72em;
+  line-height: 1;
+  margin-left: 0.5em;
+  vertical-align: 0;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+body:not([data-layout="landing"]) .content article a.external[href]:not(:has(img), .btn, .nav-link, .anchorjs-link, [role="tab"]):hover::after {
+  opacity: 1;
 }
 
 .content article h1,
@@ -1157,7 +1187,8 @@ body:not([data-layout="landing"]) .content article a:not(:has(img), .btn, .nav-l
 
 .next-article:has(div) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 1rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
@@ -1166,6 +1197,7 @@ body:not([data-layout="landing"]) .content article a:not(:has(img), .btn, .nav-l
 
 .next-article > div {
   position: relative;
+  min-width: 0;
   border: none;
   border-radius: 6px;
   padding: 0.9rem 1rem;
@@ -1208,6 +1240,22 @@ body:not([data-layout="landing"]) .content article a:not(:has(img), .btn, .nav-l
   content: "";
   position: absolute;
   inset: 0;
+}
+
+@media (width < 768px) {
+  .next-article:has(div) {
+    gap: 0.65rem;
+  }
+
+  .next-article > div {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .next-article > div > a {
+    font-size: 0.85rem;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
 }
 
 /* ==========================================================================
