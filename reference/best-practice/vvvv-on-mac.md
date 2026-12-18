@@ -10,7 +10,7 @@ Here are the options:
 
 ## Parallels Desktop
 
-![](../../images/reference/best-practice/vvvv-on-mac.png)
+![vvvv gamma running inside Windows on macOS via Parallels Desktop](../../images/reference/best-practice/vvvv-on-mac.png)
 
 [Parallels Desktop](https://www.parallels.com/de/products/desktop) allows you to run Windows in a virtual machine on macOS. Installation of Parallels, including Windows takes < 30min. When set-up, make sure to download and install the [Arm build of vvvv](vvvv-on-arm.md).
 

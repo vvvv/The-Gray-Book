@@ -76,7 +76,7 @@
 ### [Shaders](libraries/3d/shaders.md)
 ### [TextureFX](libraries/3d/texturefx.md)
 ### [Editing Shaders](libraries/3d/editing-shaders.md)
-### [Projection Mapping](libraries/projectionmapping.md)
+### [Projection Mapping](libraries/3d/projectionmapping.md)
 ### [Virtual Reality](libraries/3d/virtual-reality.md)
 ### [Graphics Cards](libraries/3d/graphics-cards.md)
 ### [GPU Debugging](libraries/3d/gpu-debugging.md)
@@ -109,3 +109,4 @@
 ## [Project Setup](best-practice/project-setup.md)
 ## [Version Control using Git](best-practice/version-control.md)
 ## [Deploying to a Raspberry Pi](best-practice/raspberry-pi.md)
+## [High Precision Clock (PTP)](best-practice/ptp.md)

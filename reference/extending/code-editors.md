@@ -8,7 +8,7 @@ vvvv doesn't include an editor for editing C# code. Instead you can choose your 
 
 During installation make sure to check the ".NET desktop development" workload.
 
-![](../../images/reference/extending/vs-workload.png)
+![Visual Studio Installer showing .NET desktop development workload selected](../../images/reference/extending/vs-workload.png)
 
 ## Visual Studio Code
 
@@ -16,7 +16,7 @@ During installation make sure to check the ".NET desktop development" workload.
 
 After installation make sure to install the "C# Dev Kit" extension.
 
-![](../../images/reference/extending/vsc-extension.png)
+![Visual Studio Code Extensions panel showing C# Dev Kit extension](../../images/reference/extending/vsc-extension.png)
 
 ## JetBrains Rider
 

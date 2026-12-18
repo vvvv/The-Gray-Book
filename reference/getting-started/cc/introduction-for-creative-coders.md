@@ -1,3 +1,8 @@
+---
+title: "vvvv gamma for Creative Coders"
+description: "Introduction to vvvv gamma and VL visual live-programming for creative coders, covering generative design, real-time graphics, VR, and prototyping."
+---
+
 # Introduction for Creative Coders
 
 What you can do with the various existing creative coding frameworks, is often roughly the same. What's mostly different is the way in which things are done. vvvv has a history spanning since the early twothousands. With the newer version "vvvv gamma" you get to use the results of many years of research into creating a convenient and fast to use visual live-programming environment.
@@ -16,7 +21,7 @@ If you're familiar with visual creative coding environments, like:
 * [cables](https://cables.gl)
 * [Isadora](https://troikatronix.com)
 * [Max](https://cycling74.com)
-* [PD](http://puredata.info)
+* [PD](https://puredata.info)
 * [TouchDesigner](https://derivative.ca)
 * [Vuo](https://vuo.org)
 
@@ -27,9 +32,9 @@ If you're familiar with visual creative coding environments, like:
 vvvv is built in a very modular way. The initial download is only about 100mb (as of vvvv 8.0). Any additional functionality you want to use can be installed at the click of a button via the built-in [Package Manager](../../hde/packman.md). There is also this [online package browser](https://vvvv.org/packs) to give you an idea of what's available before even installing vvvv. 
 
 Almost all libraries are open-source, including all of the core libraries, like:
-- VL.Stride: for 3d rendering, shader programming, VR,... based on [Stride](http://stride3d.net)
+- VL.Stride: for 3d rendering, shader programming, VR,... based on [Stride](https://stride3d.net)
 - VL.Skia: for 2d rendering, vector graphics export,... based on [Skia](https://skia.org)
-- [VL.OpenCV](https://www.nuget.org/packages/VL.OpenCV): for computer vision,... based on [OpenCV](http://opencv.org)
+- [VL.OpenCV](https://www.nuget.org/packages/VL.OpenCV): for computer vision,... based on [OpenCV](https://opencv.org)
 - [VL.Fuse](https://www.nuget.org/packages/VL.Fuse): a collection of GPU tools and libraries to use with VL.Stride
 
 Further there is a big focus on supporting loads of [Devices](https://vvvv.org/packs/?c=Devices) and [Protocols](https://vvvv.org/packs/?c=IO) out of the box.
@@ -48,7 +53,7 @@ vvvv is free for non-commercial use. Simply download, install and run it:
 - You own the last version you paid for
 - Yearly or monthly payment options
 
-As you're starting to use vvvv for commercial projects, you simply [buy a per-developer-seat license](http://store.vvvv.org). 
+As you're starting to use vvvv for commercial projects, you simply [buy a per-developer-seat license](https://store.vvvv.org). 
 
 ## Coming from text based coding
 If you're familiar with text based creative coding, like:
@@ -71,7 +76,7 @@ VL (the language used in vvvv) is not your ordinary visual language where you on
 
 ### Write your own nodes
 
-True, certain things, like low-level algorithms, are sometimes easier to write in text. [Nodes can be written](../../extending/overview.md) using plain C# or F#, without the need for any vvvv specific boilerplate code. That's why you can also directly use any of the .NET libraries hosted by the [NuGet](http://nuget.org) package manager. 
+True, certain things, like low-level algorithms, are sometimes easier to write in text. [Nodes can be written](../../extending/overview.md) using plain C# or F#, without the need for any vvvv specific boilerplate code. That's why you can also directly use any of the .NET libraries hosted by the [NuGet](https://nuget.org) package manager. 
 
 ## What you may miss
 Compared to one or the other frameworks listed above, you may miss:
@@ -87,4 +92,4 @@ Compared to one or the other frameworks listed above, you may miss:
 
 Press <span class="keyseq"><kbd>F1</kbd></span> in vvvv to open the Helpbrowser. There you'll find numerous example and help patches on various topics. Also: With any node selected press F1 to see its dedicated help patch.
 
-Any questions left? Get help and support by the developers and a welcoming global community in the [forum](http://forum.vvvv.org) or [chat](https://app.element.io/#/room/#vvvv:matrix.org).
+Any questions left? Get help and support by the developers and a welcoming global community in the [forum](https://forum.vvvv.org) or [chat](https://app.element.io/#/room/#vvvv:matrix.org).

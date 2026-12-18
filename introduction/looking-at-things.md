@@ -1,3 +1,3 @@
 # Looking at Things
 
-![](../../images/introduction/eliasLookingAtWaves.png)
+![Illustration of looking at data waves in VL](../../images/introduction/eliasLookingAtWaves.png)

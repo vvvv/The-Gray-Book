@@ -1,0 +1,99 @@
+{{#hero}}
+<div class="landing-hero">
+  <h1>{{{titleHtml}}}</h1>
+  {{#leadHtml}}<p class="landing-hero-lead">{{{leadHtml}}}</p>{{/leadHtml}}
+  {{#cta}}<a class="landing-btn-primary" href="{{href}}">{{{textHtml}}} <i class="bi bi-arrow-right"></i></a>{{/cta}}
+  {{#after}}
+  <div class="landing-hero-after">
+    {{#headingHtml}}<h2 class="landing-hero-subheading">{{{headingHtml}}}</h2>{{/headingHtml}}
+    {{#leadHtml}}<p class="landing-hero-sub">{{{leadHtml}}}</p>{{/leadHtml}}
+  </div>
+  {{/after}}
+</div>
+{{/hero}}
+
+{{#courses}}
+<section class="landing-band landing-band-first">
+  <div class="landing-band-header">
+    <h2{{#id}} id="{{id}}"{{/id}}>{{{headingHtml}}}{{#subtitleHtml}} <span class="landing-band-subtitle">{{{subtitleHtml}}}</span>{{/subtitleHtml}}</h2>
+    {{#cta}}<a class="landing-btn-secondary" href="{{href}}">{{{textHtml}}} <i class="bi bi-arrow-right"></i></a>{{/cta}}
+  </div>
+  <ul class="landing-course-grid">
+    {{#items}}
+    <li class="landing-course-card">
+      <div class="landing-course-top">
+        <span class="landing-course-token">{{{dateHtml}}}</span>
+        <i class="bi bi-arrow-up-right landing-course-arrow" aria-hidden="true"></i>
+      </div>
+      <a class="landing-course-title" href="{{href}}">{{{titleHtml}}}</a>
+    </li>
+    {{/items}}
+  </ul>
+</section>
+{{/courses}}
+
+{{#hasDirectory}}
+<section class="landing-band">
+  <div class="landing-dir-grid">
+    {{#tutorials}}
+    <div class="landing-dir-col">
+      <div class="landing-dir-col-header">
+        <h2{{#id}} id="{{id}}"{{/id}}>{{{headingHtml}}}</h2>
+      </div>
+      <ul class="landing-dir-list">
+        {{#items}}
+        <li class="landing-dir-item">
+          <span class="landing-dir-icon" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+          <div class="landing-dir-body">
+            <a class="landing-dir-title" href="{{href}}">{{{titleHtml}}}</a>
+            {{#metaHtml}}<span class="landing-dir-meta">{{{metaHtml}}}</span>{{/metaHtml}}
+          </div>
+        </li>
+        {{/items}}
+      </ul>
+    </div>
+    {{/tutorials}}
+    {{#examples}}
+    <div class="landing-dir-col">
+      <div class="landing-dir-col-header">
+        <h2{{#id}} id="{{id}}"{{/id}}>{{{headingHtml}}}</h2>
+      </div>
+      <ul class="landing-dir-list">
+        {{#items}}
+        <li class="landing-dir-item">
+          <span class="landing-dir-icon" aria-hidden="true"><i class="bi bi-box-seam"></i></span>
+          <div class="landing-dir-body">
+            <a class="landing-dir-title" href="{{href}}">{{{titleHtml}}}</a>
+            {{#metaHtml}}<span class="landing-dir-meta">{{{metaHtml}}}</span>{{/metaHtml}}
+          </div>
+        </li>
+        {{/items}}
+      </ul>
+    </div>
+    {{/examples}}
+  </div>
+</section>
+{{/hasDirectory}}
+
+{{#documentation}}
+<section class="landing-band">
+  <div class="landing-band-header">
+    <h2{{#id}} id="{{id}}"{{/id}}>{{{headingHtml}}}</h2>
+  </div>
+  <div class="landing-card-grid">
+    {{#items}}
+    <div class="landing-card landing-card-clickable">
+      <span class="landing-card-icon" aria-hidden="true"><i class="bi {{icon}}"></i></span>
+      <h3><a class="landing-card-link" href="{{href}}">{{{titleHtml}}}</a></h3>
+      {{#descHtml}}<p class="landing-card-desc">{{{descHtml}}}</p>{{/descHtml}}
+    </div>
+    {{/items}}
+  </div>
+</section>
+{{/documentation}}
+
+{{#extraHtml}}
+<section class="landing-band">
+  {{{extraHtml}}}
+</section>
+{{/extraHtml}}

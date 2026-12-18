@@ -4,7 +4,7 @@ Debuted in 2001 with [vvvv beta](https://beta.vvvv.org/using-vvvv/boygrouping/),
 
 Like this, vvvv can drive projections or screens of any size with realtime or video content while the app is being live-edited.
 
-![](../../images/reference/hde/boygroup.png)
+![Boygrouping server-client distributed rendering diagram](../../images/reference/hde/boygroup.png)
 
 Think large-scale, interactive and immersive rooms, like e.g. in [Dataland](https://dataland.art/). Combine boygrouping with the stereoscopic rendering feature and building applications for a [CAVE](https://en.wikipedia.org/wiki/Cave_automatic_virtual_environment) is not more complicated than for a single screen.
 
@@ -36,7 +36,7 @@ Examples:
 
 You can verify the command has taken effect when you see the blue boygrouping icon in the top right corner of vvvv's window:
 
-![](../../images/reference/hde/boygroupservericon.png)
+![Blue Boygrouping server icon showing connected client count](../../images/reference/hde/boygroupservericon.png)
 
 The number in the icon shows how many clients there are currently connected. If you see a red "0" it means that the binding address is not available. Hovering the icon shows additional details like a list of all connected clients IPs.
 
@@ -63,7 +63,7 @@ Examples:
 
 You can verify the command has taken effect when you see the blue boygrouping icon in the top right corner of vvvv's window:
 
-![](../../images/reference/hde/boygroupclienticon.png)
+![Blue Boygrouping client icon indicating server connection status](../../images/reference/hde/boygroupclienticon.png)
 
 If you see a blue circle, the client is connected, if the circle is orange, the connection to the server failed. Hovering the icon shows additional details.
 
@@ -76,7 +76,7 @@ The `BoygroupServerStatus` node returns:
 - Working Directory
 - Binding Address
 
-![](../../images/reference/hde/boygroupserverstatus.png)
+![BoygroupServerStatus node outputs showing client count and binding address](../../images/reference/hde/boygroupserverstatus.png)
 
 The `BoygroupClientStatus` node returns:
 - Is Client
@@ -84,7 +84,7 @@ The `BoygroupClientStatus` node returns:
 - Server Address
 - Working Directory
 
-![](../../images/reference/hde/boygroupclientstatus.png)
+![BoygroupClientStatus node outputs showing connection state and working directory](../../images/reference/hde/boygroupclientstatus.png)
 
 ### ClientID node
 In case you need a unique ID on each of your clients, you can use the `ClientID` node. Feed it all IPs of your clients in the desired order and on each client the node will return the respective ID. On the server it returns -1:

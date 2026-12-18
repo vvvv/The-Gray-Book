@@ -18,10 +18,10 @@ Then the below patch should be read as: The lower foo pad corresponds to the lef
 
     foo (lower pad) = foo (upper pad) + 1;
 
-![](../images/vl-for-c-programmers-2e149.png)
+![VL patch assigning an IOBox to the foo pad on Create constructor](../../../../images/vl-for-c-programmers-2e149.png)
 .Note how the link from the IOBox to the foo pad is white, meaning it is assigned to the constructor
 
-![](../images/vl-for-c-programmers-23458.png)
+![VL patch incrementing the foo pad with an Inc node on Update](../../../../images/vl-for-c-programmers-23458.png)
 .Shortcut for + 1: Use the Inc node
 
 ## Nullable

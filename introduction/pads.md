@@ -1,2 +1,6 @@
+---
+_noindex: true
+---
+
 # Pads
 

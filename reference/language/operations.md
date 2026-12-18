@@ -1,3 +1,8 @@
+---
+title: "Operations in VL"
+description: "Understand stateless operations in VL, how operation definitions differ from node applications, and how to create custom operations."
+---
+
 # Operations
 
 Operations define a simple functionality. They take input, do something with it and return a result. Operations cannot hold state, meaning they cannot store any data between consecutive calls. Data instead is stored in [Properties](properties.md). 
@@ -76,18 +81,15 @@ Static operations are on their own, operating only on data they are being fed wi
 ### Creating a Static Operation
 Static operation definitions can be created via the NodeBrowser.
 
-![](../../images/language/vl-Operations-Static-NodeBrowser.png)
-<center>Choose to create an operation definition in the NodeBrowser</center>
+![Creating a static operation definition via the Node Browser](../../images/language/vl-Operations-Static-NodeBrowser.png "Choose to create an operation definition in the NodeBrowser")
 
 By default, static operations have their _Is Generic_ property set to false. Errors will be shown for all inputs and outputs of the operation whose datatype is not specified or cannot be infered. To allow generic inputs, enable this toggle.
 
-![](../../images/language/vl-Utils-StaticOperation-GenericToggle.png)
-<center>The "Is Generic" toggle of an operation definition is off by default</center>
+![Is Generic toggle on a static operation definition](../../images/language/vl-Utils-StaticOperation-GenericToggle.png "The \"Is Generic\" toggle of an operation definition is off by default")
 
 Once created, the operation definition shows up in the NodeBrowser and can now be created as a node.
 
-![](../../images/language/vl-Operations-Static-MyOperation-NodeBrowser.png)
-<center>The newly created operation can now be selected via the NodeBrowser</center>
+![Selecting a newly created static operation in the Node Browser](../../images/language/vl-Operations-Static-MyOperation-NodeBrowser.png "The newly created operation can now be selected via the NodeBrowser")
 
 ## Input and Output Pins
 Inputs and Outputs in operation definitions show up as Pins on the corresponding Node.
@@ -120,20 +122,16 @@ Pins of type `Spread<T>`, `Array<T>`, `MutableArray<T>`, `Dictionary<string, T>`
 
 In order to make a pin into a pin group, it has to be annotated to one of the above types. Only then you can set the Pin Group flag in the configuration menu to TRUE.
 
-![](../../images/language/PinGroup.png)
+![Configuring a pin as a Pin Group in the pin configuration menu](../../images/language/PinGroup.png)
 
 ### Operation Signature
 The signature of an operation allows you to define the order in which its Inputs and Outputs show up on corresponding nodes.
 
-For static operations the signature can be opened directly on the operation definition region. The signature of member operations can be accessed via the PatchExplorer.
+For static operations the signature can be opened directly on the operation definition region. The signature of member operations can be accessed via the [Patch Explorer](patch-explorer.md).
 
-![](../../images/language/member-operation-signature.png)
+![Locked signature of member operation Update in the Patch Explorer](../../images/language/member-operation-signature.png "Locked signature of member operation \"Update\" in the Patch Explorer")
 
-*Locked signature of member operation "Update" in the [Patch Explorer](patch-explorer.md)*
-
-![](../../images/language/static-operation-signature.png)
-
-*Unlocked signature of static operation "Confine"*
+![Unlocked signature of static operation Confine](../../images/language/static-operation-signature.png "Unlocked signature of static operation \"Confine\"")
 
 By default signatures are *locked*, meaning the order of pins is defined by their left-to-right placement in the patch. In order to manually manage an operations signature you have to *unlock* it by pressing the Lock icon toggle. In an unlocked signature you can arrange pins via drag'n'drop.
 

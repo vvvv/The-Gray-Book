@@ -1,3 +1,8 @@
+---
+title: "Getting Started with vvvv gamma"
+description: "Start learning vvvv gamma and the VL visual programming language with tailored guides for creative coders, vvvv beta users, and .NET developers."
+---
+
 # Getting Started
 
 So you want to get serious with vvvv? You've come to the right place!
@@ -18,6 +23,6 @@ You may also want to use the third-party [Gamma Launcher](https://github.com/seb
 ## Finding Help
 * [Courses & Tutorials](../../index.md#online-courses) An overview of online courses and tutorial videos
 * [HelpBrowser](../hde/findinghelp.md#help-browser) Integrated in vvvv, this  is your entry point into the world of Tutorials, Examples and more.
-* [Forum](http://forum.vvvv.org) Any questions left? Get them answered here
+* [Forum](https://forum.vvvv.org) Any questions left? Get them answered here
 * [Chat](https://matrix.to/#/#vvvv-space:matrix.org) Want to talk with other vvvv users? Here is our space on Matrix with chat rooms on different topics
 * [Custom Support](https://vvvv.org/support/) Need custom support for your commercial project? We're here to help!

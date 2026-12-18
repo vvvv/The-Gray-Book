@@ -1,3 +1,8 @@
+---
+title: "Exporting Standalone Applications"
+description: "Build and export vvvv gamma patches into standalone desktop or console executables for Windows, Linux, and macOS."
+---
+
 # Exporting Applications
 
 vvvv allows you to export a patch into an executable, standalone program. As of 7.x the following exports are supported:
@@ -27,9 +32,7 @@ See [commandline arguments](commandline-arguments.md#vvvvexe-and-vvvvcexe) and t
 
 ## The Application Exporter UI
 
-![](../../images/reference/hde/exportdialog.png)
-
-<center>The Application Exporter UI</center>
+![Application Exporter dialog with target platform and build settings](../../images/reference/hde/exportdialog.png "The Application Exporter UI")
 
 ## Application to export
 Choose which application to export (in case you have multiple projects open at the same time).
@@ -161,8 +164,7 @@ Chances are that you're missing a dependency on the target PC. See [Dependencies
 ### Export fails
 In case the export fails, the console will be opened to show there was an error.
 
-![](../../images/hde/exporting-74bc1.png)
-<center>The Application Exporter reporting a problem</center>
+![Application Exporter console output reporting an export error](../../images/hde/exporting-74bc1.png "The Application Exporter reporting a problem")
 
 #### Export fails with error MSB3073
 This error [originates from Stride](https://github.com/stride3d/stride/issues/2232). If you're facing this issue, please try this workaround:
@@ -199,7 +201,7 @@ This may happen when you have packages referenced as source repository. To still
 #### Export fails With vvvv gamma 2021.4.x
 There is a known incompatibility with newer versions of MSBuild tools than what vvvv expects. So in order to make sure the right version of MSBuild tools is installed do as follows:
 - Uninstall all versions of Visual Studio and Build Tools you can find on your machine 
-- Then run the vvvv 2021.4.x installer again with having the “Build Tools” checkbox enabled
+- Then run the vvvv 2021.4.x installer again with having the â€œBuild Toolsâ€ checkbox enabled
 
 #### None of the above
 Please send us the console output by pressing "Copy To Clipboard" and pasting it to us via [the forum](https://forum.vvvv.org/c/vvvv-gamma/bug/31).

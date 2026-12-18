@@ -1,3 +1,8 @@
+---
+title: "Live Compilation & Hotswap"
+description: "Understand on-the-fly compilation, Hotswap, editable vs. read-only packages, and compiler behavior in vvvv gamma."
+---
+
 # Compilation
 
 Everytime you make a change in a patch, vvvv compiles it on-the-fly and updates your running programm accordingly. We call this "Hotswap" and yes, this is similar to what you may know as [.NET Hot Reload](https://devblogs.microsoft.com/dotnet/introducing-net-hot-reload/). Only that in vvvv it happens automatically, always, and you'll most often not notice it. 
@@ -17,7 +22,7 @@ Patches in read-only Packs are excluded from on-the-fly compilation. Like this, 
 ### Restrictions in read-only Packs
 Patches part of a read-only Pack can be recognized by this banner:
 
-![](../../images/reference/language/readonly-package-banner.png)
+![Read-only package banner displayed at the top of a locked pack patch](../../images/reference/language/readonly-package-banner.png)
 
 In read-only patches, beware of the following restrictions:
 - Tooltips will not show any data flowing in the patch

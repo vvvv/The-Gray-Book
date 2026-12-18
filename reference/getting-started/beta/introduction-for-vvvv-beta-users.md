@@ -1,3 +1,8 @@
+---
+title: "vvvv gamma for vvvv beta Users"
+description: "Transition from vvvv beta to vvvv gamma and VL: understand how the visual language, evaluation model, documents, and nodes evolved."
+---
+
 # Introduction for vvvv beta users
 
 Over the years people have been using vvvv beta to realize more and more complex projects, often maxing out its capabilities. New programming concepts and techniques had to be introduced to keep it up to date with today's user requirements.

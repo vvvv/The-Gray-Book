@@ -4,14 +4,14 @@ Let's look at some more data:
 
 |Type|Data-Pad|
 |---|---|
-|Color (RGBA)|<img src="../images/introduction/datatype-color.png" style="height: 1.5em"/>|
-|Number (Integer32)|<img src="../images/introduction/datatype-Integer32.png" style="height: 1.5em"/>|
-|Number (Float32)|<img src="../images/introduction/datatype-float32.png" style="height: 1.5em"/>|
-|Boolean (true or false)|<img src="../images/introduction/datatype-boolean.png" style="height: 1.5em"/>|
-|String (aka a text)|<img src="../images/introduction/datatype-string.png" style="height: 1.5em"/>|
-|Vector2|<img src="../images/introduction/datatype-vector2.png" style="height: 1.5em"/>|
-|Vector3|<img src="../images/introduction/datatype-vector3.png" style="height: 1.5em"/>|
-|Vector4|<img src="../images/introduction/datatype-vector4.png" style="height: 1.5em"/>|
+|Color (RGBA)|<img src="../images/introduction/datatype-color.png" style="height: 1.5em" alt="VL RGBA Color IOBox"/>|
+|Number (Integer32)|<img src="../images/introduction/datatype-Integer32.png" style="height: 1.5em" alt="VL Integer32 IOBox"/>|
+|Number (Float32)|<img src="../images/introduction/datatype-float32.png" style="height: 1.5em" alt="VL Float32 IOBox"/>|
+|Boolean (true or false)|<img src="../images/introduction/datatype-boolean.png" style="height: 1.5em" alt="VL Boolean toggle IOBox"/>|
+|String (aka a text)|<img src="../images/introduction/datatype-string.png" style="height: 1.5em" alt="VL String IOBox"/>|
+|Vector2|<img src="../images/introduction/datatype-vector2.png" style="height: 1.5em" alt="VL Vector2 IOBox"/>|
+|Vector3|<img src="../images/introduction/datatype-vector3.png" style="height: 1.5em" alt="VL Vector3 IOBox"/>|
+|Vector4|<img src="../images/introduction/datatype-vector4.png" style="height: 1.5em" alt="VL Vector4 IOBox"/>|
 
 You get the picture. All of this above is called data. But still all this data differs a lot and often you need to know where to expect which "type of data". Luckily people refer to the "type of data" as the "data type", which just captures this very basic idea of ordering the mess by separating all possible data into different types of data, which themselves refer to all possible data of that type of data. 
 
@@ -19,7 +19,7 @@ E.g. at a particular data source in our patch we expect to get a hand onto some 
 
 Since data and data types are everywhere people started  calling a data type just the "type" skipping the redundant "data" part. 
 
-#### Instances
+## Instances
 Data of a certain data type also is called an instance of that data type.
 
 *For the vvvv user:*

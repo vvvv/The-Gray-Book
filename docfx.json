@@ -17,22 +17,16 @@
     "content": [
       {
         "files": [
-          "api/**.yml",
-          "api/index.md"
-        ]
-      },
-      {
-        "files": [
           "introduction/**.md",
           "introduction/**/toc.md",
-		      "reference/**.md",
+          "reference/**.md",
           "reference/**/toc.md",
           "changelog/**.md",
           "changelog/**/toc.md",
           "roadmap/**.md",
           "roadmap/**/toc.md",
           "toc.md",
-          "*.md"
+          "index.md"
         ]
       }
     ],
@@ -58,14 +52,18 @@
     "globalMetadataFiles": [],
     "fileMetadataFiles": [],
     "globalMetadata": {
+      "_lang": "en",
+      "_siteBaseUrl": "https://thegraybook.vvvv.org",
+      "_siteName": "The Gray Book — vvvv gamma documentation",
+      "_ogImage": "images/og-cover.png",
       "_improveThisDoc": "Edit this page",
       "_inThisArticle": "IN THIS ARTICLE",
       "_appTitle": "vvvv gamma documentation",
       "_appFooter": "",
       "_enableSearch": false,
       "_enableNewTab": true,
-      "_appLogoPath": "/images/logo.svg",
-      "_appFaviconPath": "/images/favicon.ico",
+      "_appLogoPath": "images/logo.svg",
+      "_appFaviconPath": "favicon.ico",
       "_disableContribution": false,
       "_disableSideFilter": true,
       "_disableAffix": false,

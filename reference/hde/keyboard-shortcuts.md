@@ -1,3 +1,8 @@
+---
+title: "Keyboard Shortcuts Reference"
+description: "Complete reference of keyboard shortcuts and mouse controls for patching, navigation, debugging, and editing in vvvv gamma."
+---
+
 # Keyboard Shortcuts
 
 ## Quad Menu

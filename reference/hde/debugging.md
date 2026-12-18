@@ -1,3 +1,8 @@
+---
+title: "Debugging in vvvv gamma"
+description: "Step through patches, pause execution, and diagnose compile or runtime issues using Build Result, App Health, and Log windows in vvvv gamma."
+---
+
 # Debugging
 
 Press <span class="keyseq"><kbd>Ctrl</kbd><kbd>F2</kbd></span> to open the following debug windows

@@ -1,3 +1,9 @@
+---
+_noindex: true
+deprecated: true
+replaced_by: reference/hde/packman.md
+---
+
 # Managing NuGets
 
 > [!NOTE]
@@ -5,8 +11,7 @@
 >
 > Information below applies to **vvvv gamma < 7.x only**!
 
-![](../../images/libraries/vl-Dependencies-ManageNugets-Commandline.png)
-<center>Installing a nuget via the commandline</center>
+![Command-line window installing a VL NuGet package in vvvv gamma](../../images/libraries/vl-Dependencies-ManageNugets-Commandline.png "Installing a nuget via the commandline")
 
 ## Find on nuget.org
 Opens a webbrowser and lets you search for NuGets in the [online repository](https://nuget.org). Note that for now, after you've found what you're looking for, you'll still have to install a NuGet manually via the commandline.

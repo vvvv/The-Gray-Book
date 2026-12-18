@@ -1,7 +1,6 @@
 {{!Licensed to the .NET Foundation under one or more agreements. The .NET Foundation licenses this file to you under the MIT license.}}
 {{!include(/^public/.*/)}}
 {{!include(favicon.ico)}}
-{{!include(logo.svg)}}
 
 <!DOCTYPE html>
 <html {{#_lang}}lang="{{_lang}}"{{/_lang}}>
@@ -9,8 +8,8 @@
 {{>partials/head}}
 
   {{^redirect_url}}
-  <body class="tex2jax_ignore" data-layout="{{_layout}}{{layout}}" data-yaml-mime="{{yamlmime}}">
-    <header class="bg-body">
+  <body id="top" class="tex2jax_ignore" data-layout="{{_layout}}{{layout}}" data-yaml-mime="{{yamlmime}}">
+    <header>
       {{>partials/navbar}}
     </header>
 
@@ -18,48 +17,62 @@
       <div class="toc-offcanvas">
         <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
           <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Navigation</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
           </div>
           <div class="offcanvas-body">
+            <div class="toc-mobile-nav d-md-none" id="tocMobileNav"></div>
             <nav class="toc" id="toc"></nav>
           </div>
         </div>
       </div>
 
-      <div class="content">
-        <div class="actionbar">
-          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em"
+      <div class="main-right">
+        <div class="actionbar{{#_disableBreadcrumb}} d-md-none actionbar-landing{{/_disableBreadcrumb}}">
+          <button class="btn d-md-none toc-toggle-btn"
               type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas"
-              aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
-            <i class="bi bi-list"></i>
+              aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Open navigation and table of contents">
+            <i class="bi bi-list" aria-hidden="true"></i>
           </button>
-
-          <nav id="breadcrumb"></nav>
+          {{^_disableBreadcrumb}}
+          <nav id="customBreadcrumb" aria-label="Breadcrumb"></nav>
+          <nav id="breadcrumb" hidden aria-hidden="true"></nav>
+          {{/_disableBreadcrumb}}
+          {{#_disableBreadcrumb}}
+          <span class="actionbar-label d-md-none">Menu</span>
+          {{/_disableBreadcrumb}}
         </div>
 
-        <article data-uid="{{uid}}">
-          {{!body}}
-        </article>
+        <div class="main-columns">
+          <div class="content">
+            <article data-uid="{{uid}}">
+              {{!body}}
+            </article>
 
-        {{^_disableNextArticle}}
-        <div class="next-article d-print-none border-top" id="nextArticle"></div>
-        {{/_disableNextArticle}}
-        
-      </div>
+            {{^_disableNextArticle}}
+            <div class="next-article d-print-none border-top" id="nextArticle"></div>
+            {{/_disableNextArticle}}
 
-      <div class="affix">
-        {{^_disableContribution}}
-        <div class="contribution d-print-none">
-          {{#sourceurl}}
-          <a href="{{sourceurl}}" class="edit-link">{{_improveThisDoc}}</a>
-          {{/sourceurl}}
-          {{^sourceurl}}{{#docurl}}
-          <a href="{{docurl}}" class="edit-link">{{_improveThisDoc}}</a>
-          {{/docurl}}{{/sourceurl}}
+            <div class="contribution d-print-none">
+              {{^_disableContribution}}
+              {{#sourceurl}}
+              <a href="{{sourceurl}}" class="edit-link">{{_improveThisDoc}}</a>
+              {{/sourceurl}}
+              {{^sourceurl}}{{#docurl}}
+              <a href="{{docurl}}" class="edit-link">{{_improveThisDoc}}</a>
+              {{/docurl}}{{/sourceurl}}
+              {{/_disableContribution}}
+              {{#_markdownRelUrl}}
+              <a href="{{_markdownRelUrl}}" class="contribution-action markdown-link">View Markdown</a>
+              <button type="button" class="contribution-action copy-md-btn" data-md-url="{{_markdownRelUrl}}">Copy Markdown</button>
+              {{/_markdownRelUrl}}
+            </div>
+          </div>
+
+          <div class="affix">
+            <nav id="affix"></nav>
+          </div>
         </div>
-        {{/_disableContribution}}
-        <nav id="affix"></nav>
       </div>
     </main>
 

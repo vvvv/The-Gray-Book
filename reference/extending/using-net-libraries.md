@@ -1,3 +1,8 @@
+---
+title: "Using .NET Libraries in vvvv gamma"
+description: "Reference and use existing .NET assemblies and NuGet packages directly as nodes inside VL patches in vvvv gamma."
+---
+
 # Using .NET Libraries
 
 Any static or member method of a public class defined in a .NET .dll can be used as a node in VL.
@@ -9,16 +14,14 @@ To get access to the content of a library in a patch you only need to [reference
 
 Each referenced .dll shows up as a top-level category in the NodeBrowser. Enter it to explore the libraries' namespaces, types and operations. Hover the individual operations to read their associated xml-documentation. Click any operation to use it as a node in the patch.
 
-![](../../images/libraries/vl-libraries-using-NodeBrowser.png)
-<center>NodeBrowser with the namespace 'DemoLib' from the VL.DemoLib.dll showing up as a toplevel category</center>
+![Node Browser showing DemoLib namespace from a referenced .NET DLL](../../images/libraries/vl-libraries-using-NodeBrowser.png "NodeBrowser with the namespace 'DemoLib' from the VL.DemoLib.dll showing up as a toplevel category")
 
 Like this you can use practically any thirdparty .NET library and start patching with it immediately.
 
 ### Hiding dependencies from the Nodebrowser
 At times it may be overwhelming to see all nodes from all dependencies in the nodebrowser. Use the toggle next to the edit-field to include or hide nodes from all dependencies in the nodebrowser.
 
-![](../../images/libraries/vl-libraries-using-NodeBrowser-hideDependencies.png)
-<center>Toggle to show/hide nodes of dependencies</center>
+![Node Browser toggle to include or hide nodes from external dependencies](../../images/libraries/vl-libraries-using-NodeBrowser-hideDependencies.png "Toggle to show/hide nodes of dependencies")
 
 ## For your Consideration
 Having access to just about any .NET library directly in VL is indeed quite convenient and powerful. With many simple libraries you'll have instant success. But obviously most libraries you'll find in the wild are not designed to be used in a dataflow context like VL. Patching with those is still possible but will require a better understanding of things than we'd normally want to ask from our users. Therefore we consider this feature of _"using .NET libraries directly"_ to be for the more advanced audience.

@@ -1,3 +1,4 @@
+# [Home](index.md)
 # [Reference](reference/)
 # [Explanations](introduction/)
 # [Changelog](changelog/)

@@ -1,12 +1,17 @@
+---
+title: "Writing Custom Nodes Using C#"
+description: "Step-by-step guide to writing custom VL nodes and stateful process nodes in plain C# for vvvv gamma."
+---
+
 # Writing nodes using C#
 
 First you'll have to [choose a Code Editor](code-editors.md).
 
-Writing your own nodes for VL using C# requires no VL specific knowledge or preparation. Essentially you’re writing plain C# code that VL then turns into nodes. Here is a step by step guide to get you started, also available as a [vvvvTv episode](https://www.youtube.com/live/LZ-y5FOrdh0?si=76lNgMwPNrN1MgaO).
+Writing your own nodes for VL using C# requires no VL specific knowledge or preparation. Essentially youâ€™re writing plain C# code that VL then turns into nodes. Here is a step by step guide to get you started, also available as a [vvvvTv episode](https://www.youtube.com/live/LZ-y5FOrdh0?si=76lNgMwPNrN1MgaO).
 
 ## Start from a Template
 
-![](../../images/reference/extending/csharp-wizard.png)
+![Built-in C# Wizard dialog for creating custom node templates](../../images/reference/extending/csharp-wizard.png)
 
 Use the built-in C# Wizard (as of version 5.0)
 - `Quad` -> `New` -> `C# File`
@@ -23,13 +28,11 @@ Use the built-in C# Wizard (as of version 5.0)
 - Press `Create`
   - This will create the file(s) on disk and reference the .csproj file to you current main document
 
-![](../../images/reference/extending/StaticUtils.png)
-<center>The Static Utils template opened in Visual Studio 2022</center>
+![Static Utils C# project template opened in Visual Studio 2022](../../images/reference/extending/StaticUtils.png "The Static Utils template opened in Visual Studio 2022")
 
 The first time a new .csproj file is created, you will see it is automatically referenced to your active document, like so:
 
-![](../../images/reference/extending/csharp-reference.png)
-<center>A .csproj file referenced in a .vl document</center>
+![Referenced .csproj file listed in a VL document](../../images/reference/extending/csharp-reference.png "A .csproj file referenced in a .vl document")
 
 > NOTE
 > Don't use referenced .csproj files when you're working on a library you're going to ship as a Pack! It would force the whole package and all packages that depend on it editable, meaning you'd lose the benefit of a [read-only package](../language/compilation.md#read-only-packages). 
@@ -39,8 +42,7 @@ Open the [NodeBrowser](../../hde/the_nodebrowser.md) and find the methods and cl
 
 The Utils templates' code for example will then translate to the following node in VL:
 
-![](../../images/reference/extending/DemoNode.png)
-<center>Resulting node in VL</center>
+![DemoNode generated in VL from the Static Utils C# template](../../images/reference/extending/DemoNode.png "Resulting node in VL")
 
 ## Compilation and Hotswap
 Everytime you make a change in a .cs file and save it, code compilation will be triggered and the running code immediately "hotswapped". 
@@ -50,7 +52,7 @@ This works flawlessly as long as you're only working with static menthods since 
 
 If there is an error in your C# code, all nodes stemming from the same project will turn red, with the tooltip indicating an error with the project, pointing you to the exact .cs file and line of the first error found.
 
-![](../../images/reference/extending/csharp-error.png)
+![Red node error border and tooltip showing C# compile error file and line](../../images/reference/extending/csharp-error.png)
 
 ### Classes
 If you're dealing with stateful code, it gets a bit more tricky. Here are two typical scenarios:
@@ -86,7 +88,7 @@ The [`ImportAsIs`](https://github.com/vvvv/VL.StandardLibs/blob/main/VL.Core/src
 
 ### Pin Names
 
-For better readability in VL, an operation's arguments are separated at camelCasing. So "firstInput" in C# turns into "First Input" in VL. The default “return” value is called "Output" in VL.
+For better readability in VL, an operation's arguments are separated at camelCasing. So "firstInput" in C# turns into "First Input" in VL. The default â€œreturnâ€ value is called "Output" in VL.
 
 ```csharp
 public static float PinNames(float firstInput, float secondInput)
@@ -95,8 +97,7 @@ public static float PinNames(float firstInput, float secondInput)
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-PinNames.png)
-<center>Tooltip shows pin name</center>
+![Tooltip displaying custom C# parameter pin name in VL](../../images/libraries/vl-libraries-writingNodes-PinNames.png "Tooltip shows pin name")
 
 ### Default Values
 
@@ -109,8 +110,7 @@ public static float Defaults(float firstInput = 44f, float secondInput = 0.44f)
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-Defaults.png)
-<center>Default on Input</center>
+![Input pin showing default value defined in C#](../../images/libraries/vl-libraries-writingNodes-Defaults.png "Default on Input")
 
 ### Multiple Outputs
 
@@ -124,8 +124,7 @@ public static void MultipleOutputs(float firstInput, float secondInput, out floa
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-MultipleOutputs.png)
-<center>A node with multiple outputs</center>
+![C# node with multiple output pins via out parameters](../../images/libraries/vl-libraries-writingNodes-MultipleOutputs.png "A node with multiple outputs")
 
 ### Function Overloading
 
@@ -159,8 +158,7 @@ public static string StaticEnumDemo(DemoEnum e)
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-StaticEnum.png)
-<center>Enum IOBox in VL patch</center>
+![Enum IOBox connected to a C# node with a static enum parameter](../../images/libraries/vl-libraries-writingNodes-StaticEnum.png "Enum IOBox in VL patch")
 
 For an example of a dynamic enum (ie, one whose entries change during runtime), see below.
 
@@ -175,8 +173,7 @@ public static string Generic<T>(T input)
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-Generic.png)
-<center>Generic pin out of node</center>
+![C# node exposing a generic output pin in VL](../../images/libraries/vl-libraries-writingNodes-Generic.png "Generic pin out of node")
 
 ### Operating on Spreads
 
@@ -189,8 +186,7 @@ public static IEnumerable<float> ReverseSequence(IEnumerable<float> input)
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-Spreads.png)
-<center>Spread node</center>
+![C# node with a Spread input pin in VL](../../images/libraries/vl-libraries-writingNodes-Spreads.png "Spread node")
 
 ### Documentation
 
@@ -212,8 +208,7 @@ public static int HTMLDocuTest(int a)
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-Documentation.png)
-<center>Documentation shows up in NodeBrowser and Tooltip</center>
+![XML documentation comments displayed in Node Browser and node tooltip](../../images/libraries/vl-libraries-writingNodes-Documentation.png "Documentation shows up in NodeBrowser and Tooltip")
 
 > [!NOTE]
 > The xml documentation will only be generated if the project has the `GenerateDocumentationFile` property set to `true`. C# projects created by vvvv will have this by default, if you're referencing an existing project you might have to add this on your own!
@@ -229,8 +224,7 @@ public static int RefParams(ref int firstInput)
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-RefParam.png)
-<center>A node with a _ref_ parameter as an Input</center>
+![VL node generated from a C# method with a ref parameter](../../images/libraries/vl-libraries-writingNodes-RefParam.png "A node with a ref parameter as an Input")
 
 ### Datatypes
 
@@ -261,8 +255,7 @@ public class MyDataType
 }
 ```
 
-![](../../images/libraries/vl-libraries-writingNodes-Datatypes.png)
-<center>Corresponding nodes</center>
+![VL nodes generated from C# class constructors and member methods](../../images/libraries/vl-libraries-writingNodes-Datatypes.png "Corresponding nodes")
 
 ### Process nodes
 
@@ -329,15 +322,13 @@ public float AddValue(float value)
 ```
 In VL those events are available as nodes of the same name that return an `Observable<EventPattern<>>`:
 
-![](../../images/libraries/vl-libraries-writingNodes-Observables.png)
-<center>How this looks in VL: a) Member Operations, b) ValueChanged event without any arguments, c) ValueExceeded event with an argument</center>
+![C# class member operations and observable event nodes in VL](../../images/libraries/vl-libraries-writingNodes-Observables.png "How this looks in VL: a) Member Operations, b) ValueChanged event without any arguments, c) ValueExceeded event with an argument")
 
 * In case your event does not have any arguments _(section 'b' on the image above)_, but simply sends a bang when something happens, use the `On Data` output of the HoldLatest [Reactive] node to be informed of the event.
 
 * If your event does have arguments _(section 'c' on the image above)_ you'll receive an `Observable<EventPattern<MyGenericEventArgs<>>>` which you'll have to unpack using the EventArgs [Reactive.EventPattern] node, which is available via the VL.DevLib package. The node then gives you access to the Sender and Value of the EventArgs.
 
-![](../../images/libraries/vl-libraries-writingNodes-Observables-EventArgs.png)
-<center>Unpacking using EventArgs</center>
+![Unpacking EventPattern arguments with the EventArgs node](../../images/libraries/vl-libraries-writingNodes-Observables-EventArgs.png "Unpacking using EventArgs")
 
 For general information on workig with Observables see the chapter about [Reactive Programming](reactive.md).
 

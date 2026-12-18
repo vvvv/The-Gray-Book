@@ -10,7 +10,7 @@ Programming may feel like playing. You are in the middle of creating something! 
 
 For more on patching experience and work flow see "The Development Environment".
 
-#### Meaning?
+## Meaning?
 
 When programming visually with data flow you can link some data from one node to the other. All these nodes are doing their thing and together they form something new, a new functionality. 
 
@@ -18,9 +18,7 @@ At times this is fun, at times this is hard work and needs some thinking. But on
 
 For now of course we'll try to do the job of explaining. Here is an example patch:
 
-<p style="text-align:center">
-<img src="../images/introduction/datatype-color-operation-example.png">
-</br>color-data getting processed with operations</p>
+![Color data flowing through VL operations](../images/introduction/datatype-color-operation-example.png "color-data getting processed with operations")
 
 The color constant in the top-left is a data source and holds our data we want to process. As you can see the output of the color is connected to two inputs. On the left side it is connected down to a node which will compute the comlementary color and on the right side you see it connected to a node which is used to adjust the saturation. Finally the two data-paths get joined again in the Lerp-node which will give you a color in between the two, positioned by the scalar-input. (0.0 - would give you the first color, 1.0 - would give you the secound color)
 

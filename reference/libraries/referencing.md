@@ -1,3 +1,9 @@
+---
+_noindex: true
+deprecated: true
+replaced_by: reference/hde/packman.md
+---
+
 > [!NOTE]
 > For latest docs regarding **vvvv gamma 8.0 and later**, see [Packman](packman.md).
 > Information below applies to **vvvv gamma < 7.x only**!
@@ -24,8 +30,7 @@ A .NET Nuget on the other hand is more generally targetting any .NET language.
 
 You can reference either VL or .NET nugets via the menu by navigating to it and pressing the right mousebutton to toggle its selection:
 
-![](../../images/libraries/vl-Dependencies-Nuget.png)
-<center>Rightclick toggles adding/removing a nuget reference</center>
+![Document Dependencies menu toggling NuGet package references](../../images/libraries/vl-Dependencies-Nuget.png "Rightclick toggles adding/removing a nuget reference")
 
 ### Missing Nugets
 If a nuget that is referenced by a document cannot be found,  it will be listed in red in the Dependencies menu. In such a case a rightclick on a red entry allows you to:
@@ -35,8 +40,7 @@ If a nuget that is referenced by a document cannot be found,  it will be listed 
 
 Note that you can rightlclick to select multiple red entries and then choose to apply either install or remove to all of them at once.
 
-![](../../images/libraries/vl-Dependencies-MissingNuget.png)
-<center>Missing nuget options</center>
+![Missing NuGet dependency options in the Document Dependencies menu](../../images/libraries/vl-Dependencies-MissingNuget.png "Missing nuget options")
 
 ### Unmanaged/Native dependencies
 Some nugets are shipping with or depending on unmanaged/native .dlls which cannot be picked up by vl automatically since there isn't a pattern in the nuget specification as to how those should be handled. So in order to get such unmanaged dependencies of a nuget picked up, for now you'll have to add a search-path for vl via a batch file, like so:
@@ -54,8 +58,7 @@ Here are 3 ways to reference local files:
 * Via `Document > Dependencies > Files > Add Existing...`
 * Via `Document > Dependencies > Files > Add New`
 
-![](../../images/libraries/vl-Dependencies-File.png)
-<center>Add existing File as dependency</center>
+![Adding an existing file dependency via Document Dependencies Files menu](../../images/libraries/vl-Dependencies-File.png "Add existing File as dependency")
 
 #### Missing Files
 Files that are showing up in red cannot be found on disk. You can rightclick to remove or replace their reference. 
@@ -63,14 +66,13 @@ Files that are showing up in red cannot be found on disk. You can rightclick to 
 #### Removing or Replacing Files
 You can rightclick a file reference to remove or replace it. Note that you can also rightclick to select multiple files in a row and then apply "Remove" to all of them at once.
 
-![](../../images/libraries/vl-Dependencies-File-Remove.png)
-<center>Remove files</center>
+![Removing file references from Document Dependencies menu](../../images/libraries/vl-Dependencies-File-Remove.png "Remove files")
 
 #### Duplicate reference warning
 
 When referencing a .dll you may encounter a warning similar to the following warning:
 
-![](../../images/libraries/duplicate-reference-warning.png)
+![Duplicate assembly reference warning when adding a DLL](../../images/libraries/duplicate-reference-warning.png)
 
 The warning pops up because a file with the same name is already loaded by vvvv. 
 
@@ -94,5 +96,4 @@ By default .NET comes with a large number of assemblies that can be referenced. 
 
 In the dialog you need to double-click entries that you want to add as references.
 
-![](../../images/libraries/vl-libraries-using-GACWindow.png)
-<center>Use <span class="keyseq"><kbd>Ctrl</kbd><kbd>F</kbd></span> in this window to find libraries in the GAC</center>
+![GAC Assemblies browser window with search filter](../../images/libraries/vl-libraries-using-GACWindow.png "Use Ctrl+F in this window to find libraries in the GAC")

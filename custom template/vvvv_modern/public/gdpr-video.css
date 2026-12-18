@@ -1,70 +1,64 @@
-/* GDPR Blocker */
+/* GDPR Video Wall */
 
 .video-wall {
-    font-size: 1em;
-    color: #aaa;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid #ddd !important;
-    justify-content: center;
-    background-color: #eee;
-    width: 877px;
-    height: 493px;
-    padding: 1em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 877px;
+  aspect-ratio: 16 / 9;
+  padding: 1.5rem;
+  border: 1px solid var(--docs-border-default);
+  border-radius: 6px;
+  background-color: var(--docs-bg-subtle);
+  color: var(--docs-fg-muted);
+  font-size: calc(0.95 * var(--docs-rem));
 }
 
-.video-wall  label {
-    margin-bottom: 0em;
+.video-wall .video-wall-title {
+  font-size: calc(1.25 * var(--docs-rem));
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--docs-fg-default);
 }
 
-.video-wall .video-link
-{
-    color: #666;      
+.video-wall .text a {
+  white-space: nowrap;
 }
 
-.video-wall .video-link	a {
-    margin-right: 0em;
-}  
-
-.video-wall h1
-{
-    font-size: 1.3em !important;
-    font-weight: bold;
-    margin-top: 0;
-    color: #666;
-    margin-bottom: 1em !important;
+.video-wall .buttons {
+  display: block;
+  color: var(--docs-fg-muted);
 }
 
-.video-wall .text a{
-    white-space: nowrap;
+.video-wall .buttons input {
+  margin: 0 0.5rem 1.25rem 0;
+  accent-color: var(--docs-fg-accent);
 }
 
-.video-wall .buttons
-{
-    display: block;
-    color: #888;
-}
-    
-.video-wall .buttons input{
-    background-color: #fff;
-    margin-bottom: 2em;
-    color: #000;
-    accent-color: #666;
-    margin-right: 0.5em;
+.video-wall label {
+  margin-bottom: 0;
 }
 
-.video-wall .playButton{
-    width: 50px;
-    height: 50px;
-    background-color: #337ab7;
-    mask-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3 18v-12l10 6-10 6z'/%3E%3C/svg%3E" );
-    -webkit-mask-image: url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3 18v-12l10 6-10 6z'/%3E%3C/svg%3E" );
-    background-repeat: no-repeat;
-    background-position:50% 50%;
-    margin: 1em auto;
-    cursor: pointer;
+.video-wall .playButton {
+  width: 50px;
+  height: 50px;
+  margin: 1rem auto;
+  cursor: pointer;
+  background-color: var(--docs-fg-accent);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3 18v-12l10 6-10 6z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-3 18v-12l10 6-10 6z'/%3E%3C/svg%3E");
+  transition: background-color 0.15s ease;
 }
 
-.video-wall .buttons .playButton:hover {
-    background-color: #21527c;
+.video-wall .playButton:hover {
+  background-color: var(--docs-fg-accent-hover);
+}
+
+.video-wall .video-link {
+  color: var(--docs-fg-muted);
+}
+
+.video-wall .video-link a {
+  margin-right: 0;
 }
