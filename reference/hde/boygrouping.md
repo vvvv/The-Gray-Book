@@ -114,6 +114,17 @@ Boygrouping does not automatically sync any assets! As of now, boygrouping reall
 
 No need to reinvent the wheel here, check out [Remoter](https://github.com/vvvv/Remoter) that will help you with this.
 
+### Launching Clients
+Once in a while you'll want to re/start vvvv on all clients simultaneously. Be it because you need to change launch arguments or recover from a crash. 
+
+For those scenarios please have a look at [Remoter](https://github.com/vvvv/Remoter) which allows you to do this for vvvv but also for any other app you may need to manage on a range of clients.
+
+### Splitting Views
+Splitting a single cameras perspective over multiple outputs is often needed in boygrouping scenarios. Have a look at the help patch of the `LookAtRectCamera` node shipping with VL.Stride. With it you can create seamlessly connected off-axis camera frustra for multiple outputs sharing a single perspective.
+
+### Projection Mapping
+Large-scale often means projection-mapping. Since requirements here are rather diverse, vvvv comes with support for [different options](https://vvvv.org/packs/?c=Projection%20Mapping) including auto-calibration systems by [Scalable Display](https://www.scalabledisplay.com/) or [VIOSO](https://vioso.com/).
+
 ### Synchronisation
 If you need frame-perfect sync for applications like LED walls or stereoscopic rendering, first make sure you have a hardware [genlock](https://en.wikipedia.org/wiki/Genlock) in place using e.g. NVIDIA Quadro Sync cards which you can configure with [VL.Nvidia.NvAPI](https://forum.vvvv.org/t/vl-nvidia-nvapi/23968).
 
@@ -122,17 +133,6 @@ As alternative to working with a synced framecounter from NvAPI you can use [PTP
 - [Use a commercial tool](https://www.greyware.com/software/domaintime/)
 
 For synchronizing values, we recommend working with [Public Channels](https://thegraybook.vvvv.org/reference/hde/the_channelbrowser.html) and [Bindings](https://thegraybook.vvvv.org/reference/hde/bindings.html).
-
-### Splitting Views
-Splitting a single cameras perspective over multiple outputs is often needed in boygrouping scenarios. Have a look at the help patch of the `LookAtRectCamera` node shipping with VL.Stride. With it you can create seamlessly connected off-axis camera frustra for multiple outputs sharing a single perspective.
-
-### Launching Clients
-Once in a while you'll want to re/start vvvv on all clients simultaneously. Be it because you need to change launch arguments or recover from a crash. 
-
-For those scenarios please have a look at [Remoter](https://github.com/vvvv/Remoter) which allows you to do this for vvvv but also for any other app you may need to manage on a range of clients.
-
-### Projection Mapping
-Large-scale often means projection-mapping. Since requirements here are rather diverse, vvvv comes with support for [different options](https://vvvv.org/packs/?c=Projection%20Mapping) including auto-calibration systems by [Scalable Display](https://www.scalabledisplay.com/) or [VIOSO](https://vioso.com/).
 
 ### Stereoscopic Rendering
 Assuming you have the required hardware, stereoscopic rendering can easily be activated. Have a look at the help patch of the `StereoSettings` node shipping with VL.Stride to learn more.
