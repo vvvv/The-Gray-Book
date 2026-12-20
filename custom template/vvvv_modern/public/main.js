@@ -1,29 +1,111 @@
-const AFFIX_SCROLL_OFFSET = 150;
+const AFFIX_SCROLL_EXTRA = 36;
 
 /**
- * Sync --docs-header-height to the actual sticky <header> height so sidebars
- * never jump when scrolling begins.
+ * Sync --docs-header-height and --docs-affix-bar-height to actual sticky bar
+ * heights so sidebars, scroll-margin-top, and scroll-spy stay aligned.
  */
-function initHeaderOffset() {
+function initStickyOffsets() {
   const header = document.querySelector('body > header');
-  if (!header) return;
+  const affixCol = document.querySelector('.main-columns > .affix');
+  const collapsedQuery = window.matchMedia('(max-width: 1140px)');
+  const listeners = new Set();
 
-  let lastHeight = -1;
-  const update = (h) => {
-    const rounded = Math.round(h);
-    if (rounded !== lastHeight) {
-      lastHeight = rounded;
-      document.documentElement.style.setProperty('--docs-header-height', `${rounded}px`);
+  let headerHeight = 0;
+  let affixBarHeight = 0;
+  let lastTotal = -1;
+
+  const update = () => {
+    const nextHeader = header ? Math.round(header.getBoundingClientRect().height) : 0;
+    const isCollapsed = collapsedQuery.matches && affixCol && !document.body.matches('[data-layout="landing"]');
+    const nextAffix = isCollapsed ? Math.round(affixCol.getBoundingClientRect().height) : 0;
+
+    if (nextHeader !== headerHeight) {
+      headerHeight = nextHeader;
+      document.documentElement.style.setProperty('--docs-header-height', `${headerHeight}px`);
+    }
+    if (nextAffix !== affixBarHeight) {
+      affixBarHeight = nextAffix;
+      document.documentElement.style.setProperty('--docs-affix-bar-height', `${affixBarHeight}px`);
+    }
+
+    const total = headerHeight + affixBarHeight;
+    if (total !== lastTotal) {
+      lastTotal = total;
+      for (const fn of listeners) fn(total);
     }
   };
 
-  update(header.getBoundingClientRect().height);
+  update();
+
   if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        update(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height);
-      }
-    }).observe(header);
+    const ro = new ResizeObserver(update);
+    if (header) ro.observe(header);
+    if (affixCol) ro.observe(affixCol);
+  }
+  collapsedQuery.addEventListener('change', update);
+
+  return {
+    getTotalOffset: () => headerHeight + affixBarHeight,
+    onChange: (fn) => {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+    refresh: update
+  };
+}
+
+/**
+ * Re-align an initial URL hash anchor once sticky header/affix heights settle,
+ * without fighting user scrolling.
+ */
+function initInitialHashAlignment(stickyOffsets) {
+  const rawHash = window.location.hash;
+  if (!rawHash || rawHash === '#' || rawHash === '#top') return;
+
+  const rawId = rawHash.slice(1);
+  let decodedId = rawId;
+  try {
+    decodedId = decodeURIComponent(rawId);
+  } catch {
+    // Keep raw id on malformed percent-encoding
+  }
+
+  const target = document.getElementById(decodedId) || document.getElementById(rawId);
+  if (!target || !target.closest('article')) return;
+
+  let active = true;
+  const cancel = () => {
+    if (!active) return;
+    active = false;
+    unsubscribe();
+    for (const evt of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.removeEventListener(evt, cancel);
+    }
+  };
+
+  const align = () => {
+    if (!active) return;
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
+
+  const unsubscribe = stickyOffsets.onChange(() => {
+    requestAnimationFrame(align);
+  });
+
+  for (const evt of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+    window.addEventListener(evt, cancel, { passive: true, once: true });
+  }
+
+  requestAnimationFrame(align);
+  if (document.readyState === 'complete') {
+    requestAnimationFrame(cancel);
+  } else {
+    window.addEventListener('load', () => {
+      requestAnimationFrame(() => {
+        align();
+        cancel();
+      });
+    }, { once: true });
   }
 }
 
@@ -148,7 +230,7 @@ function initToc() {
 /**
  * Highlight the current top section in #affix ("IN THIS ARTICLE") while scrolling.
  */
-function initAffix() {
+function initAffix(stickyOffsets) {
   const affix = document.getElementById('affix');
   const affixCol = affix?.closest('.affix');
   if (!affix) return;
@@ -159,6 +241,22 @@ function initAffix() {
   let atBottom = false;
   const passed = new Set();
   const collapsedQuery = window.matchMedia('(max-width: 1140px)');
+
+  const getScrollSpyOffset = () => (stickyOffsets ? stickyOffsets.getTotalOffset() : 113) + AFFIX_SCROLL_EXTRA;
+
+  const ensureHeadingSpan = (heading) => {
+    let span = heading.querySelector(':scope > .affix-heading-text');
+    if (!span) {
+      if (!heading.dataset.defaultTitle) {
+        heading.dataset.defaultTitle = heading.textContent.trim();
+      }
+      span = document.createElement('span');
+      span.className = 'affix-heading-text';
+      span.textContent = heading.dataset.defaultTitle;
+      heading.replaceChildren(span);
+    }
+    return span;
+  };
 
   const updateActive = () => {
     if (items.length === 0) return;
@@ -180,21 +278,49 @@ function initAffix() {
 
     const heading = affix.querySelector('h5, .h5');
     if (heading) {
-      if (!heading.dataset.defaultTitle) {
-        heading.dataset.defaultTitle = heading.textContent.trim();
-      }
+      const span = ensureHeadingSpan(heading);
       const isCollapsedBar = collapsedQuery.matches && !affixCol?.classList.contains('affix-open');
       const nextTitle = isCollapsedBar ? current.link.textContent.trim() : heading.dataset.defaultTitle;
-      if (heading.textContent !== nextTitle) {
-        heading.textContent = nextTitle;
+      if (span.textContent !== nextTitle) {
+        span.textContent = nextTitle;
       }
     }
   };
 
-  const setupObservers = () => {
+  const closeDropdown = () => {
+    if (!affixCol?.classList.contains('affix-open')) return;
+    affixCol.classList.remove('affix-open');
+    updateActive();
+  };
+
+  const setupHeadingObserver = () => {
     headingObserver?.disconnect();
-    endObserver?.disconnect();
     passed.clear();
+
+    if (items.length === 0 || typeof IntersectionObserver === 'undefined') {
+      updateActive();
+      return;
+    }
+
+    const offset = getScrollSpyOffset();
+    headingObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.boundingClientRect.top <= offset) {
+          passed.add(entry.target);
+        } else {
+          passed.delete(entry.target);
+        }
+      }
+      updateActive();
+    }, { rootMargin: `-${offset}px 0px 0px 0px`, threshold: 0 });
+
+    for (const item of items) {
+      headingObserver.observe(item.target);
+    }
+  };
+
+  const setupObservers = () => {
+    endObserver?.disconnect();
     atBottom = false;
 
     items = Array.from(affix.querySelectorAll('a[href^="#"]'))
@@ -205,33 +331,17 @@ function initAffix() {
       })
       .filter(Boolean);
 
-    if (items.length === 0 || typeof IntersectionObserver === 'undefined') {
-      updateActive();
-      return;
-    }
+    setupHeadingObserver();
 
-    headingObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.boundingClientRect.top <= AFFIX_SCROLL_OFFSET) {
-          passed.add(entry.target);
-        } else {
-          passed.delete(entry.target);
-        }
+    if (items.length > 0 && typeof IntersectionObserver !== 'undefined') {
+      const endTarget = document.querySelector('.contribution') || document.querySelector('footer');
+      if (endTarget) {
+        endObserver = new IntersectionObserver((entries) => {
+          atBottom = entries.some((e) => e.isIntersecting);
+          updateActive();
+        }, { threshold: 0.9 });
+        endObserver.observe(endTarget);
       }
-      updateActive();
-    }, { rootMargin: `-${AFFIX_SCROLL_OFFSET}px 0px 0px 0px`, threshold: 0 });
-
-    for (const item of items) {
-      headingObserver.observe(item.target);
-    }
-
-    const endTarget = document.querySelector('.contribution') || document.querySelector('footer');
-    if (endTarget) {
-      endObserver = new IntersectionObserver((entries) => {
-        atBottom = entries.some((e) => e.isIntersecting);
-        updateActive();
-      }, { threshold: 0.9 });
-      endObserver.observe(endTarget);
     }
 
     updateActive();
@@ -243,17 +353,43 @@ function initAffix() {
         affixCol.classList.toggle('affix-open');
         updateActive();
       } else if (event.target.closest('a[href^="#"]')) {
-        affixCol.classList.remove('affix-open');
-        updateActive();
+        closeDropdown();
       }
     });
+
+    document.addEventListener('click', (event) => {
+      if (!affixCol.contains(event.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeDropdown();
+      }
+    });
+
+    const tocOffcanvas = document.getElementById('tocOffcanvas');
+    tocOffcanvas?.addEventListener('show.bs.offcanvas', closeDropdown);
   }
 
-  collapsedQuery.addEventListener('change', updateActive);
+  collapsedQuery.addEventListener('change', () => {
+    if (!collapsedQuery.matches) {
+      affixCol?.classList.remove('affix-open');
+    }
+    updateActive();
+  });
+
+  stickyOffsets?.onChange(() => {
+    if (items.length > 0) {
+      setupHeadingObserver();
+    }
+  });
 
   const affixObserver = new MutationObserver(() => {
     if (affix.querySelector('a[href^="#"]')) {
       affixObserver.disconnect();
+      stickyOffsets?.refresh();
       setupObservers();
     }
   });
@@ -382,10 +518,11 @@ function initFontSizeToggle() {
 function initCustom() {
   initNavbarHydration();
   initFontSizeToggle();
-  initHeaderOffset();
+  const stickyOffsets = initStickyOffsets();
+  initInitialHashAlignment(stickyOffsets);
   initMobileNav();
   initToc();
-  initAffix();
+  initAffix(stickyOffsets);
   initCopyMarkdown();
 }
 

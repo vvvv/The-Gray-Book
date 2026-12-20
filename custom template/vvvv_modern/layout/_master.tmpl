@@ -29,17 +29,16 @@
 
       <div class="main-right">
         <div class="actionbar{{#_disableBreadcrumb}} d-md-none actionbar-landing{{/_disableBreadcrumb}}">
+          {{#_disableBreadcrumb}}
           <button class="btn d-md-none toc-toggle-btn"
               type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas"
-              aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Open navigation and table of contents">
-            <i class="bi bi-list" aria-hidden="true"></i>
+              aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Open navigation menu">
+            Menu
           </button>
+          {{/_disableBreadcrumb}}
           {{^_disableBreadcrumb}}
           <nav id="customBreadcrumb" aria-label="Breadcrumb"></nav>
           <nav id="breadcrumb" hidden aria-hidden="true"></nav>
-          {{/_disableBreadcrumb}}
-          {{#_disableBreadcrumb}}
-          <span class="actionbar-label d-md-none">Menu</span>
           {{/_disableBreadcrumb}}
         </div>
 
@@ -70,6 +69,14 @@
           </div>
 
           <div class="affix">
+            {{^_disableBreadcrumb}}
+            <button class="btn d-md-none toc-toggle-btn"
+                type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas"
+                aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Open table of contents and navigation">
+              TOC
+            </button>
+            <span class="affix-mobile-sep d-md-none" aria-hidden="true"></span>
+            {{/_disableBreadcrumb}}
             <nav id="affix"></nav>
           </div>
         </div>
