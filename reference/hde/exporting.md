@@ -113,7 +113,7 @@ Next to the application directory you'll also find a `\src` directory. This is a
 ## Dependencies
 By default (since vvvv 8.0), apps are exported with the "Self-contained" option, meaning they contain the required .NET Runtime.
 
-If you choose to export without the "Self-contained" option, in order to run an app on any PC it, the following .NET Runtime version is required to be installed:
+If you choose to export without the "Self-contained" option, in order to run an app on any PC, the following .NET Runtime version is required to be installed:
 - vvvv 8.x: [.NET10 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 - vvvv 6.x and 7.x: [.NET8 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 - vvvv 5.x: [.NET6 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
