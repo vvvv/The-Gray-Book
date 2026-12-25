@@ -25,7 +25,7 @@ And it will publish its output artefacts to the default export directory:
     %UserProfile%\Documents\vvvv\gamma\Exports\MyApp
 
 > [!NOTE]
-> You need to make sure that the compiler has access to all NuGets your patch references! For now this means that you'll have to install them manually or point the compiler to them using the `--nuget-path`, `--package-repositories` or `--export-package-sources` [commandline arguments](commandline-arguments.md).
+> The compiler restores the packs your patch references like vvvv does, from the same sources: nuget.org, the [nuget.config](../best-practice/project-setup.md#package-sources) files next to your documents and the folders given via `--package-repositories`. See [Local packs during development](../best-practice/project-setup.md#local-packs-during-development).
 
 ### Compiler arguments
 See [commandline arguments](commandline-arguments.md#vvvvexe-and-vvvvcexe) and the options of the UI below for a full listing of the arguments the compiler takes.
@@ -113,7 +113,7 @@ Next to the application directory you'll also find a `\src` directory. This is a
 ## Dependencies
 By default (since vvvv 8.0), apps are exported with the "Self-contained" option, meaning they contain the required .NET Runtime.
 
-If you choose to export without the "Self-contained" option, in order to run an app on any PC it, the following .NET Runtime version is required to be installed:
+If you choose to export without the "Self-contained" option, in order to run an app on any PC, the following .NET Runtime version is required to be installed:
 - vvvv 8.x: [.NET10 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 - vvvv 6.x and 7.x: [.NET8 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 - vvvv 5.x: [.NET6 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)

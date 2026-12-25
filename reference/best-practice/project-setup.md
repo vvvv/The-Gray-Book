@@ -36,6 +36,32 @@ For example, to access a private feed hosted on github, a config like this is ca
 
 For alternatives to using "ClearTextPassword", see the [docs for packageSourceCredentials](https://learn.microsoft.com/en-us/nuget/reference/nuget-config-file#packagesourcecredentials)!
 
+## Local packs during development
+
+When you work on packs, you can make vvvv use them via the `--package-repositories` [commandline argument](../hde/commandline-arguments.md). It takes a semicolon-separated list of paths, each being one of:
+
+- the folder of a single source package, e.g. `C:\dev\VL.MyLib` containing `VL.MyLib.vl`
+- a folder with several source packages in its subfolders, e.g. a clone of [VL.StandardLibs](https://github.com/vvvv/VL.StandardLibs)
+- a folder containing `.nupkg` files
+
+### Working on sources
+A source package found this way is used instead of an installed pack of the same name, whatever version a document references. See [Contributing to existing libraries](../extending/contributing.md#source-package-repositories) for how to set this up and how to make such packages editable.
+
+### Testing locally built .nupkg files
+A folder with `.nupkg` files acts as an additional package source, next to nuget.org. vvvv restores your packs from it just like it would from an online feed, so you see exactly what a user installing them gets:
+
+    vvvv.exe --package-repositories C:\dev\nupkgs
+
+This has the same effect as adding the folder as a local feed in a [nuget.config](#package-sources), but needs no file next to your documents.
+
+Like any other pack, they get extracted into the global NuGet packages folder (`%UserProfile%\.nuget\packages`), or into the folder given via `--nuget-path`. Exporting an application uses the same folder.
+
+> [!WARNING]
+> NuGet doesn't extract a pack again if that version is already in the packages folder. If you rebuild a pack without changing its version, delete its folder there (`<packages folder>\<pack id in lowercase>\<version>`) before restarting vvvv. Otherwise vvvv keeps using the previous build. Alternatively point `--nuget-path` to a separate folder you can simply delete.
+
+### Exporting
+When [exporting](../hde/exporting.md) an application, the package sources vvvv uses, including these folders, are written to the `NuGet.config` of the generated project. No extra argument is needed. Only these sources are used: sources from your user-wide NuGet configuration (`%AppData%\NuGet\NuGet.Config`) or from nuget.config files above the export folder don't count.
+
 ## Central pack versioning
 If for a project you want to centrally control the versions of used packs, use a [Directory.Packages.props](https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management) file next to the main .vl document or in one of its parent folders.
 
