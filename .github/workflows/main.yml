@@ -58,3 +58,12 @@ jobs:
         remote_path: thegraybook.vvvv.org # default is /
         # sftp args
         # args: # optional
+
+    - name: SFTP Deploy (.well-known)
+      uses: wlixcc/SFTP-Deploy-Action@v1.0
+      with:
+        username: vvvv
+        server: 116.203.112.144
+        ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
+        local_path: ./_site/.well-known/*
+        remote_path: thegraybook.vvvv.org/.well-known
