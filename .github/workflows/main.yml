@@ -65,5 +65,5 @@ jobs:
         username: vvvv
         server: 116.203.112.144
         ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
-        local_path: ./_site/.well-known/*
-        remote_path: thegraybook.vvvv.org/.well-known
+        local_path: ./_site/.well-known
+        remote_path: thegraybook.vvvv.org
