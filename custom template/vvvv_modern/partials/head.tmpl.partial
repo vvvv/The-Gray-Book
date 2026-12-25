@@ -10,6 +10,7 @@
       {{#_canonicalUrl}}<link rel="canonical" href="{{_canonicalUrl}}">{{/_canonicalUrl}}
       {{#_markdownUrl}}<link rel="alternate" type="text/markdown" href="{{_markdownUrl}}">{{/_markdownUrl}}
       {{#_siteBaseUrl}}<link rel="alternate" type="text/plain" title="llms.txt" href="{{_siteBaseUrl}}/llms.txt">{{/_siteBaseUrl}}
+      {{#_siteBaseUrl}}<link rel="ard" href="{{_siteBaseUrl}}/ard.json">{{/_siteBaseUrl}}
       {{#_noindex}}<meta name="robots" content="noindex, follow">{{/_noindex}}
 
       <meta property="og:type" content="{{_ogType}}">

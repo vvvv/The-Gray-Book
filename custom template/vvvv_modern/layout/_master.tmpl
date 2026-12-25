@@ -43,31 +43,7 @@
         </div>
 
         <div class="main-columns">
-          <div class="content">
-            <article data-uid="{{uid}}">
-              {{!body}}
-            </article>
-
-            {{^_disableNextArticle}}
-            <div class="next-article d-print-none border-top" id="nextArticle"></div>
-            {{/_disableNextArticle}}
-
-            <div class="contribution d-print-none">
-              {{^_disableContribution}}
-              {{#sourceurl}}
-              <a href="{{sourceurl}}" class="edit-link">{{_improveThisDoc}}</a>
-              {{/sourceurl}}
-              {{^sourceurl}}{{#docurl}}
-              <a href="{{docurl}}" class="edit-link">{{_improveThisDoc}}</a>
-              {{/docurl}}{{/sourceurl}}
-              {{/_disableContribution}}
-              {{#_markdownRelUrl}}
-              <a href="{{_markdownRelUrl}}" class="contribution-action markdown-link">View Markdown</a>
-              <button type="button" class="contribution-action copy-md-btn" data-md-url="{{_markdownRelUrl}}">Copy Markdown</button>
-              {{/_markdownRelUrl}}
-            </div>
-          </div>
-
+          {{^_disableAffix}}
           <div class="affix">
             {{^_disableBreadcrumb}}
             <button class="btn d-md-none toc-toggle-btn"
@@ -78,6 +54,22 @@
             <span class="affix-mobile-sep d-md-none" aria-hidden="true"></span>
             {{/_disableBreadcrumb}}
             <nav id="affix"></nav>
+            {{>partials/affixActions}}
+          </div>
+          {{/_disableAffix}}
+
+          <div class="content">
+            <article data-uid="{{uid}}">
+              {{!body}}
+            </article>
+
+            {{^_disableNextArticle}}
+            <div class="next-article d-print-none border-top" id="nextArticle"></div>
+            {{/_disableNextArticle}}
+
+            {{#_disableAffix}}
+            {{>partials/affixActions}}
+            {{/_disableAffix}}
           </div>
         </div>
       </div>

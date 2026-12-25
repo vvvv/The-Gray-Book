@@ -865,7 +865,7 @@ function collectTreePages(items, pageByHtml, outList) {
 
 function generateLlmsTxt(tocTrees, pageByHtml, pages, baseUrl) {
   const lines = [
-    '# The Gray Book — vvvv gamma Documentation',
+    '# The Gray Book - vvvv gamma Documentation',
     '',
     '> Official documentation for vvvv gamma (currently targeting vvvv gamma 8.x) and the VL visual live-programming language for .NET, covering the development environment, core language concepts, libraries (Stride 3D, Skia 2D, Reactive, IO), C#/.NET extensibility, and best practices.',
     '',
@@ -876,6 +876,9 @@ function generateLlmsTxt(tocTrees, pageByHtml, pages, baseUrl) {
     `- [3D Graphics & Stride Bundle (llms-3d.txt)](${baseUrl}/llms-3d.txt): Rendering, shaders, TextureFX, models, projection mapping, VR, and GPU debugging.`,
     `- [Extending vvvv Bundle (llms-extending.txt)](${baseUrl}/llms-extending.txt): Writing C# nodes, forwarding .NET libraries, custom regions, node factories, and publishing packs.`,
     `- [Documentation Catalog JSON (docs-index.json)](${baseUrl}/docs-index.json): Structured page index with titles, descriptions, headings, breadcrumbs, and Markdown URLs.`,
+    `- [Agentic Resource Discovery Manifest (ard.json)](${baseUrl}/ard.json): ARD catalog of machine-readable agent skills and resources for The Gray Book.`,
+    `- [Agent Skills Index (agent-skills/index.json)](${baseUrl}/agent-skills/index.json): Discoverable Agent Skill for querying The Gray Book documentation and using vvvv-cli.`,
+    `- [vvvv CLI (vvvv-cli)](https://vvvv.org/cli/): Official command-line tool for working with vvvv gamma patches on Windows (\`irm https://vvvv.org/cli/install.ps1 | iex\`).`,
     `- [Home Page](${baseUrl}/index.md): Overview, courses, video tutorials, community examples, and documentation entry points.`,
     '',
   ];
@@ -936,6 +939,86 @@ function generateLlmsTxt(tocTrees, pageByHtml, pages, baseUrl) {
   }
 
   return lines.join('\n');
+}
+
+function generateGrayBookSkillMd(baseUrl) {
+  return [
+    '---',
+    'name: the-gray-book',
+    'description: Query official vvvv gamma and VL documentation (The Gray Book) via Markdown endpoints and work with vvvv patches using vvvv-cli. Use when answering vvvv gamma, VL, Stride 3D, Skia 2D, Packman, or C# extension questions, or when automating vvvv patches from the command line.',
+    'metadata:',
+    '  author: vvvv',
+    '  version: "1.0.0"',
+    `  homepage: ${baseUrl}/`,
+    '---',
+    '',
+    '# The Gray Book - vvvv gamma Documentation & CLI',
+    '',
+    '## Finding documentation',
+    '',
+    'Use the machine-readable Markdown and JSON endpoints instead of scraping HTML:',
+    '',
+    `- Index: \`${baseUrl}/llms.txt\` - structured overview with links to active vvvv gamma 8.x docs.`,
+    `- Structured catalog: \`${baseUrl}/docs-index.json\` - page titles, descriptions, headings, breadcrumbs, and Markdown URLs.`,
+    `- Per-page Markdown: append \`.md\` in place of \`.html\` on any documentation URL (also advertised via \`<link rel="alternate" type="text/markdown">\`).`,
+    `- Focused bundles:`,
+    `  - \`${baseUrl}/llms-reference.txt\` - Getting Started, Development Environment, VL Language, Libraries, Extending, and Best Practice.`,
+    `  - \`${baseUrl}/llms-3d.txt\` - Stride 3D rendering, shaders, TextureFX, models, projection mapping, VR, and GPU debugging.`,
+    `  - \`${baseUrl}/llms-extending.txt\` - Writing C# nodes, forwarding .NET libraries, custom regions, node factories, and publishing packs.`,
+    `  - \`${baseUrl}/llms-full.txt\` - Complete active documentation corpus in TOC order.`,
+    '',
+    '## Working with vvvv patches from the CLI (`vvvv-cli`)',
+    '',
+    'The official command-line tool for working with vvvv gamma patches on Windows (x64 / arm64) is `vvvv-cli` (https://vvvv.org/cli/).',
+    '',
+    'Install via Windows PowerShell:',
+    '',
+    '```powershell',
+    'irm https://vvvv.org/cli/install.ps1 | iex',
+    '```',
+    '',
+    'Refer to https://vvvv.org/cli/ and the `vvvv-cli` help output (`vvvv-cli --help`) for available commands and options.',
+    '',
+  ].join('\n');
+}
+
+function generateAgentSkillsIndex(baseUrl, skillMd, skillRelPath) {
+  const sha256 = crypto.createHash('sha256').update(skillMd, 'utf8').digest('hex');
+  const index = {
+    $schema: 'https://schemas.agentskills.io/discovery/0.2.0/schema.json',
+    skills: [
+      {
+        name: 'the-gray-book',
+        type: 'skill-md',
+        description: 'Query official vvvv gamma and VL documentation (The Gray Book) via Markdown endpoints and work with vvvv patches using vvvv-cli.',
+        url: `${baseUrl}/${skillRelPath}`,
+        digest: `sha256:${sha256}`,
+      },
+    ],
+  };
+  return JSON.stringify(index, null, 2) + '\n';
+}
+
+function generateArdManifest(baseUrl, skillsIndexRelPath) {
+  const publisher = new URL(baseUrl).hostname;
+  const manifest = {
+    entries: [
+      {
+        identifier: `urn:air:${publisher}:skill:the-gray-book`,
+        displayName: 'The Gray Book - vvvv gamma Documentation & CLI Skill',
+        type: 'application/agent-skills+json',
+        url: `${baseUrl}/${skillsIndexRelPath}`,
+        description: 'Agent skill for navigating the official vvvv gamma and VL documentation (The Gray Book) via Markdown endpoints and working with vvvv patches using vvvv-cli (https://vvvv.org/cli/).',
+        representativeQueries: [
+          'How do I create a custom C# node or forward a .NET library in vvvv gamma?',
+          'How do regions, process nodes, and pads work in VL?',
+          'How do I render 3D scenes, materials, and shaders with Stride in vvvv gamma?',
+          'How do I install and use vvvv-cli to work with vvvv patches from the command line?',
+        ],
+      },
+    ],
+  };
+  return JSON.stringify(manifest, null, 2) + '\n';
 }
 
 function generateBundleText(title, intro, selectedPages, mdContentsMap) {
@@ -1070,7 +1153,7 @@ function buildPostBuildArtifacts(siteDir, baseUrl) {
   fs.writeFileSync(
     path.join(siteDir, 'llms-full.txt'),
     generateBundleText(
-      'The Gray Book — Full Active Documentation',
+      'The Gray Book - Full Active Documentation',
       'Concatenated active vvvv gamma 8.x documentation (Home, Reference, Explanations, Roadmap, and 8.x Changelog).',
       orderedCorePages,
       mdContentsMap
@@ -1087,7 +1170,7 @@ function buildPostBuildArtifacts(siteDir, baseUrl) {
   fs.writeFileSync(
     path.join(siteDir, 'llms-reference.txt'),
     generateBundleText(
-      'The Gray Book — Reference Manual',
+      'The Gray Book - Reference Manual',
       'Getting Started, Development Environment, VL Language, Libraries, Extending vvvv, and Best Practice.',
       refPages,
       mdContentsMap
@@ -1097,7 +1180,7 @@ function buildPostBuildArtifacts(siteDir, baseUrl) {
   fs.writeFileSync(
     path.join(siteDir, 'llms-extending.txt'),
     generateBundleText(
-      'The Gray Book — Extending vvvv',
+      'The Gray Book - Extending vvvv',
       'Writing C# nodes, forwarding .NET libraries, custom regions, node factories, and publishing NuGet packs.',
       extendingPages,
       mdContentsMap
@@ -1107,7 +1190,7 @@ function buildPostBuildArtifacts(siteDir, baseUrl) {
   fs.writeFileSync(
     path.join(siteDir, 'llms-3d.txt'),
     generateBundleText(
-      'The Gray Book — 3D Graphics & Stride',
+      'The Gray Book - 3D Graphics & Stride',
       'Stride 3D rendering, meshes, materials, shaders, TextureFX, VR, and GPU debugging in vvvv gamma.',
       graphics3dPages,
       mdContentsMap
@@ -1139,10 +1222,29 @@ function buildPostBuildArtifacts(siteDir, baseUrl) {
   };
   fs.writeFileSync(path.join(siteDir, 'docs-index.json'), JSON.stringify(catalog, null, 2) + '\n', 'utf8');
 
+  // Write Agent Skill & ARD manifest (primary non-dot paths + .well-known mirrors)
+  const skillMd = generateGrayBookSkillMd(baseUrl);
+  const skillRelPrimary = 'agent-skills/the-gray-book/SKILL.md';
+  const skillsIndexRelPrimary = 'agent-skills/index.json';
+  const skillRelWellKnown = '.well-known/agent-skills/the-gray-book/SKILL.md';
+  const skillsIndexRelWellKnown = '.well-known/agent-skills/index.json';
+
+  for (const rel of [skillRelPrimary, skillRelWellKnown]) {
+    const outPath = path.join(siteDir, rel);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, skillMd, 'utf8');
+  }
+  fs.writeFileSync(path.join(siteDir, skillsIndexRelPrimary), generateAgentSkillsIndex(baseUrl, skillMd, skillRelPrimary), 'utf8');
+  fs.writeFileSync(path.join(siteDir, skillsIndexRelWellKnown), generateAgentSkillsIndex(baseUrl, skillMd, skillRelWellKnown), 'utf8');
+
+  const ardJson = generateArdManifest(baseUrl, skillsIndexRelPrimary);
+  fs.writeFileSync(path.join(siteDir, 'ard.json'), ardJson, 'utf8');
+  fs.writeFileSync(path.join(siteDir, '.well-known/ard.json'), ardJson, 'utf8');
+
   minifyCustomCssAssets(siteDir);
 
   console.log(
-    `[postbuild] Processed ${pages.length} pages -> sitemap.xml, robots.txt, llms.txt, llms-full.txt, 3 section bundles, docs-index.json, and .md mirrors.`
+    `[postbuild] Processed ${pages.length} pages -> sitemap.xml, robots.txt, llms.txt, llms-full.txt, 3 section bundles, docs-index.json, ard.json, agent-skills, and .md mirrors.`
   );
   return { tocData };
 }
@@ -1188,6 +1290,12 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
     'llms.txt',
     'llms-full.txt',
     'docs-index.json',
+    'ard.json',
+    'agent-skills/index.json',
+    'agent-skills/the-gray-book/SKILL.md',
+    '.well-known/ard.json',
+    '.well-known/agent-skills/index.json',
+    '.well-known/agent-skills/the-gray-book/SKILL.md',
     'public/main.css',
     'public/landing.css',
     'public/main.js',
@@ -1238,6 +1346,82 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
       if (!fs.existsSync(path.join(siteDir, rel))) {
         errors.push(`llms.txt link points to missing file: ${rel}`);
       }
+    }
+  }
+
+  for (const ardRel of ['ard.json', '.well-known/ard.json']) {
+    const ardPath = path.join(siteDir, ardRel);
+    if (!fs.existsSync(ardPath)) continue;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(ardPath, 'utf8'));
+      if (!Array.isArray(parsed.entries) || parsed.entries.length === 0) {
+        errors.push(`${ardRel}: must contain a non-empty entries array.`);
+        continue;
+      }
+      for (const [i, entry] of parsed.entries.entries()) {
+        if (typeof entry.identifier !== 'string' || !/^urn:air:[a-z0-9.-]+:[a-z0-9._-]+:[a-z0-9._-]+$/i.test(entry.identifier)) {
+          errors.push(`${ardRel}: entries[${i}].identifier must match urn:air:<publisher>:<namespace>:<name>.`);
+        }
+        if (typeof entry.displayName !== 'string' || !entry.displayName.trim()) {
+          errors.push(`${ardRel}: entries[${i}].displayName is required.`);
+        }
+        if (typeof entry.type !== 'string' || !/^[a-z0-9.+-]+\/[a-z0-9.+-]+$/i.test(entry.type)) {
+          errors.push(`${ardRel}: entries[${i}].type must be a valid media type.`);
+        }
+        const hasUrl = typeof entry.url === 'string' && entry.url.trim().length > 0;
+        const hasData = entry.data !== undefined && entry.data !== null;
+        if (hasUrl === hasData) {
+          errors.push(`${ardRel}: entries[${i}] must define exactly one of url or data.`);
+        } else if (hasUrl && entry.url.startsWith(baseUrl)) {
+          const targetRel = entry.url.slice(baseUrl.length).replace(/^\/+/, '');
+          if (!targetRel || !fs.existsSync(path.join(siteDir, targetRel))) {
+            errors.push(`${ardRel}: entries[${i}].url points to missing file: ${targetRel}`);
+          }
+        }
+        if (
+          !Array.isArray(entry.representativeQueries) ||
+          entry.representativeQueries.length < 2 ||
+          entry.representativeQueries.length > 5 ||
+          entry.representativeQueries.some((q) => typeof q !== 'string' || !q.trim())
+        ) {
+          errors.push(`${ardRel}: entries[${i}].representativeQueries must be an array of 2-5 non-empty strings.`);
+        }
+      }
+    } catch (err) {
+      errors.push(`${ardRel} failed JSON.parse: ${err.message}`);
+    }
+  }
+
+  for (const idxRel of ['agent-skills/index.json', '.well-known/agent-skills/index.json']) {
+    const idxPath = path.join(siteDir, idxRel);
+    if (!fs.existsSync(idxPath)) continue;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
+      if (!Array.isArray(parsed.skills) || parsed.skills.length === 0) {
+        errors.push(`${idxRel}: must contain a non-empty skills array.`);
+        continue;
+      }
+      for (const [i, skill] of parsed.skills.entries()) {
+        for (const field of ['name', 'type', 'description', 'url', 'digest']) {
+          if (typeof skill[field] !== 'string' || !skill[field].trim()) {
+            errors.push(`${idxRel}: skills[${i}].${field} is required.`);
+          }
+        }
+        if (typeof skill.url === 'string' && skill.url.startsWith(baseUrl)) {
+          const targetRel = skill.url.slice(baseUrl.length).replace(/^\/+/, '');
+          const targetPath = path.join(siteDir, targetRel);
+          if (!targetRel || !fs.existsSync(targetPath)) {
+            errors.push(`${idxRel}: skills[${i}].url points to missing file: ${targetRel}`);
+          } else if (typeof skill.digest === 'string') {
+            const actualDigest = `sha256:${crypto.createHash('sha256').update(fs.readFileSync(targetPath)).digest('hex')}`;
+            if (skill.digest !== actualDigest) {
+              errors.push(`${idxRel}: skills[${i}].digest mismatch (expected ${actualDigest}, got ${skill.digest}).`);
+            }
+          }
+        }
+      }
+    } catch (err) {
+      errors.push(`${idxRel} failed JSON.parse: ${err.message}`);
     }
   }
 
@@ -1311,6 +1495,15 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
       const mdRel = mdAlt[1].startsWith(baseUrl) ? mdAlt[1].slice(baseUrl.length).replace(/^\/+/, '') : '';
       if (!mdRel || !fs.existsSync(path.join(siteDir, mdRel))) {
         errors.push(`${htmlRel}: alternate markdown target missing (${mdAlt[1]})`);
+      }
+    }
+    const ardLink = html.match(/<link\s+rel=["']ard["']\s+href=["']([^"']+)["']/i);
+    if (!ardLink) {
+      errors.push(`${htmlRel}: missing <link rel="ard">`);
+    } else {
+      const ardRel = ardLink[1].startsWith(baseUrl) ? ardLink[1].slice(baseUrl.length).replace(/^\/+/, '') : '';
+      if (!ardRel || !fs.existsSync(path.join(siteDir, ardRel))) {
+        errors.push(`${htmlRel}: ard target missing (${ardLink[1]})`);
       }
     }
 

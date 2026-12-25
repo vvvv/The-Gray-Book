@@ -228,7 +228,7 @@ function initToc() {
 }
 
 /**
- * Highlight the current top section in #affix ("IN THIS ARTICLE") while scrolling.
+ * Highlight the current top section in #affix ("In this article") while scrolling.
  */
 function initAffix(stickyOffsets) {
   const affix = document.getElementById('affix');
@@ -334,12 +334,12 @@ function initAffix(stickyOffsets) {
     setupHeadingObserver();
 
     if (items.length > 0 && typeof IntersectionObserver !== 'undefined') {
-      const endTarget = document.querySelector('.contribution') || document.querySelector('footer');
+      const endTarget = document.querySelector('footer');
       if (endTarget) {
         endObserver = new IntersectionObserver((entries) => {
-          atBottom = entries.some((e) => e.isIntersecting);
+          atBottom = entries.some((e) => e.isIntersecting) && window.scrollY > 0;
           updateActive();
-        }, { threshold: 0.9 });
+        }, { threshold: 0.5 });
         endObserver.observe(endTarget);
       }
     }
@@ -515,6 +515,29 @@ function initFontSizeToggle() {
   });
 }
 
+/**
+ * Move .affix-actions to the bottom of .content when the right rail collapses
+ * into the top sticky bar (<= 1140px), and restore it to .affix on desktop.
+ */
+function initResponsiveAffixActions() {
+  const affixCol = document.querySelector('.main-columns > .affix');
+  const contentCol = document.querySelector('.main-columns > .content');
+  const actions = affixCol?.querySelector(':scope > .affix-actions');
+  if (!affixCol || !contentCol || !actions) return;
+
+  const collapsedQuery = window.matchMedia('(max-width: 1140px)');
+  const sync = () => {
+    if (collapsedQuery.matches) {
+      contentCol.append(actions);
+    } else {
+      affixCol.append(actions);
+    }
+  };
+
+  sync();
+  collapsedQuery.addEventListener('change', sync);
+}
+
 function initCustom() {
   initNavbarHydration();
   initFontSizeToggle();
@@ -523,6 +546,7 @@ function initCustom() {
   initMobileNav();
   initToc();
   initAffix(stickyOffsets);
+  initResponsiveAffixActions();
   initCopyMarkdown();
 }
 

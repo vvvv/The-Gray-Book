@@ -1,0 +1,15 @@
+<div class="affix-actions d-print-none">
+  {{^_disableContribution}}
+  {{#sourceurl}}
+  <a href="{{sourceurl}}" class="affix-action edit-link">{{_improveThisDoc}}</a>
+  {{/sourceurl}}
+  {{^sourceurl}}{{#docurl}}
+  <a href="{{docurl}}" class="affix-action edit-link">{{_improveThisDoc}}</a>
+  {{/docurl}}{{/sourceurl}}
+  {{/_disableContribution}}
+  {{#_markdownRelUrl}}
+  <a href="{{_markdownRelUrl}}" class="affix-action markdown-link">View Markdown</a>
+  <button type="button" class="affix-action copy-md-btn" data-md-url="{{_markdownRelUrl}}">Copy Markdown</button>
+  {{/_markdownRelUrl}}
+  <a href="{{_rel}}llms.txt" class="affix-action llms-link">llms.txt</a>
+</div>
