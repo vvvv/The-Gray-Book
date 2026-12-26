@@ -664,7 +664,7 @@ function minifyCss(css) {
 
 function minifyCustomCssAssets(siteDir) {
   const publicDir = path.join(siteDir, 'public');
-  for (const name of ['main.css', 'landing.css']) {
+  for (const name of ['main.css', 'landing.css', 'slop.css']) {
     const p = path.join(publicDir, name);
     if (fs.existsSync(p)) {
       fs.writeFileSync(p, minifyCss(fs.readFileSync(p, 'utf8')), 'utf8');
@@ -713,10 +713,20 @@ function buildJsonLd(pageMeta, baseUrl) {
     }
     graph.push(article);
 
-    if (pageMeta.breadcrumb.length >= 2) {
+    const rawCrumbs = pageMeta.breadcrumb.filter(
+      (entry, idx, arr) => Boolean(entry.href) || idx === arr.length - 1
+    );
+    const jsonLdCrumbs = [];
+    for (const entry of rawCrumbs) {
+      const prev = jsonLdCrumbs[jsonLdCrumbs.length - 1];
+      if (prev?.href && entry.href && prev.href === entry.href) continue;
+      jsonLdCrumbs.push(entry);
+    }
+
+    if (jsonLdCrumbs.length >= 2) {
       graph.push({
         '@type': 'BreadcrumbList',
-        itemListElement: pageMeta.breadcrumb.map((entry, i) => {
+        itemListElement: jsonLdCrumbs.map((entry, i) => {
           const item = {
             '@type': 'ListItem',
             position: i + 1,
@@ -724,6 +734,8 @@ function buildJsonLd(pageMeta, baseUrl) {
           };
           if (entry.href) {
             item.item = entry.href === 'index.html' ? `${baseUrl}/` : `${baseUrl}/${entry.href}`;
+          } else if (i === jsonLdCrumbs.length - 1 && pageMeta.canonicalUrl) {
+            item.item = pageMeta.canonicalUrl;
           }
           return item;
         }),
@@ -1298,6 +1310,8 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
     '.well-known/agent-skills/the-gray-book/SKILL.md',
     'public/main.css',
     'public/landing.css',
+    'public/slop.css',
+    'public/slop.js',
     'public/main.js',
     'public/customDocSearch.css',
     'public/docfx.min.css',
@@ -1512,7 +1526,23 @@ function runChecks(siteDir, baseUrl, brokenTocLinksFromBuild) {
       errors.push(`${htmlRel}: missing JSON-LD structured data`);
     } else {
       try {
-        JSON.parse(jsonLdMatch[1].replace(/<\\\//g, '</'));
+        const parsed = JSON.parse(jsonLdMatch[1].replace(/<\\\//g, '</'));
+        const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const node of nodes) {
+          if (node?.['@type'] === 'BreadcrumbList' && Array.isArray(node.itemListElement)) {
+            node.itemListElement.forEach((el, idx, arr) => {
+              if (!el.name) {
+                errors.push(`${htmlRel}: BreadcrumbList item ${idx + 1} missing "name"`);
+              }
+              if (el.position !== idx + 1) {
+                errors.push(`${htmlRel}: BreadcrumbList item ${idx + 1} has unexpected position ${el.position}`);
+              }
+              if (idx < arr.length - 1 && !el.item) {
+                errors.push(`${htmlRel}: BreadcrumbList non-final item ${idx + 1} ("${el.name}") missing "item"`);
+              }
+            });
+          }
+        }
       } catch (err) {
         errors.push(`${htmlRel}: invalid JSON-LD (${err.message})`);
       }

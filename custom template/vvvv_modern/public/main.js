@@ -557,6 +557,7 @@ if (document.readyState === 'loading') {
 }
 
 export default {
+  defaultTheme: 'auto',
   iconLinks: [],
   configureHljs(hljs) {
     hljs.registerLanguage('plain', () => ({

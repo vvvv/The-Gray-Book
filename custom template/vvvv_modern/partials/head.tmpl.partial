@@ -66,9 +66,22 @@
       <script defer data-domain="thegraybook.vvvv.org" src="https://plausible.io/js/script.js"></script>
 
       <script>
-        const theme = localStorage.getItem('theme') || 'auto'
+        window.__SLOP_THEME_ENABLED = false
+        let theme = localStorage.getItem('theme') || 'auto'
+        if (!window.__SLOP_THEME_ENABLED && theme === 'slop') {
+          theme = 'auto'
+          try { localStorage.setItem('theme', theme) } catch {}
+        }
         document.documentElement.setAttribute('data-theme-pref', theme)
-        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : (theme === 'slop' ? 'dark' : theme))
+        if (window.__SLOP_THEME_ENABLED && theme === 'slop') {
+          document.documentElement.setAttribute('data-slop-level', '3')
+          const link = document.createElement('link')
+          link.rel = 'stylesheet'
+          link.href = '{{_rel}}public/slop.css'
+          link.dataset.slopStylesheet = 'true'
+          document.head.appendChild(link)
+        }
         const fontSize = localStorage.getItem('font-size') || 'large'
         document.documentElement.setAttribute('data-font-size', fontSize)
       </script>
@@ -77,6 +90,29 @@
         import options from './{{_rel}}public/main.js'
         import { init } from './{{_rel}}public/docfx.min.js'
         init(options)
+        if (window.__SLOP_THEME_ENABLED) {
+          let slopPromise
+          const loadSlop = () => {
+            if (!slopPromise) {
+              slopPromise = import('./{{_rel}}public/slop.js').then((m) => m.initSlopTheme())
+            }
+            return slopPromise
+          }
+          if (document.documentElement.getAttribute('data-theme-pref') === 'slop') {
+            loadSlop()
+          } else {
+            const onThemeTrigger = (e) => {
+              if (!e.target?.closest?.('#navbar form.icons .dropdown-toggle')) return
+              document.removeEventListener('pointerover', onThemeTrigger)
+              document.removeEventListener('focusin', onThemeTrigger)
+              document.removeEventListener('click', onThemeTrigger)
+              loadSlop()
+            }
+            document.addEventListener('pointerover', onThemeTrigger)
+            document.addEventListener('focusin', onThemeTrigger)
+            document.addEventListener('click', onThemeTrigger)
+          }
+        }
       </script>
     {{/redirect_url}}
   </head>

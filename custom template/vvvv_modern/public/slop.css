@@ -1,0 +1,1595 @@
+/* ==========================================================================
+   Slopstrap Theme for The Gray Book (vvvv_modern)
+   Scoped strictly to [data-theme-pref="slop"] so Light, Dark, and Auto stay
+   100% untouched. Incorporates all 14 points from slopstrap.mikelacher.com.
+   Note: Uses local/system serif fallback (no Google Fonts) to satisfy
+   scripts/postbuild-seo-llm.mjs checks.
+   ========================================================================== */
+
+@property --slop-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes slop-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%, 100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes slop-float-orb {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -30px, 0) scale(1.08); }
+  100% { transform: translate3d(-30px, 35px, 0) scale(0.95); }
+}
+
+@keyframes slop-shimmer {
+  0% { transform: translateX(-120%); }
+  60% { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes slop-gradient-shift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 260% 50%; }
+}
+
+@keyframes slop-vertical-rainbow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 300%; }
+}
+
+@keyframes slop-rotate-beam {
+  to { --slop-angle: 360deg; }
+}
+
+@keyframes slop-marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes slop-hue-spin {
+  to { filter: hue-rotate(360deg); }
+}
+
+@keyframes slop-sparkle-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.7) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(1.35) rotate(var(--rot, 90deg));
+  }
+}
+
+@keyframes slop-underline-draw {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ==========================================================================
+   Design Tokens & Dark Void Shell
+   ========================================================================== */
+
+[data-theme-pref="slop"] form.icons[data-static-nav] .bi::before {
+  content: "\f589";
+}
+
+:root[data-theme-pref="slop"] {
+  --slop-bg: #030712;
+  --slop-bg-elevated: #0b1120;
+  --slop-surface: rgba(15, 23, 42, 0.68);
+  --slop-surface-hover: rgba(30, 41, 59, 0.78);
+  --slop-glass: rgba(255, 255, 255, 0.045);
+  --slop-glass-strong: rgba(255, 255, 255, 0.08);
+  --slop-border: rgba(255, 255, 255, 0.1);
+  --slop-border-bright: rgba(168, 85, 247, 0.45);
+
+  --slop-text: #f8fafc;
+  --slop-text-muted: #94a3b8;
+  --slop-text-dim: #64748b;
+
+  --slop-indigo: #6366f1;
+  --slop-purple: #a855f7;
+  --slop-violet: #8b5cf6;
+  --slop-cyan: #06b6d4;
+  --slop-pink: #ec4899;
+  --slop-emerald: #10b981;
+  --slop-amber: #f59e0b;
+  --slop-rose: #f43f5e;
+  --slop-blue: #3b82f6;
+
+  --slop-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
+  --slop-gradient-hot: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #6366f1 100%);
+  --slop-gradient-cyber: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #6366f1 100%);
+  --slop-gradient-rainbow: linear-gradient(90deg, #6366f1, #a855f7, #ec4899, #f59e0b, #10b981, #06b6d4, #6366f1);
+
+  --slop-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --slop-font-serif: "Instrument Serif", "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --slop-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --slop-radius-sm: 0.5rem;
+  --slop-radius-md: 0.875rem;
+  --slop-radius-lg: 1.25rem;
+  --slop-radius-xl: 1.75rem;
+  --slop-radius-pill: 9999px;
+
+  --slop-glow-strength: 1.2;
+  --slop-orb-opacity: 0.34;
+  --slop-blur: 16px;
+  --slop-ping-speed: 1.35s;
+  --slop-border-width: 4px;
+
+  /* Map Gray Book & Bootstrap design tokens */
+  --docs-bg-canvas: var(--slop-bg);
+  --docs-bg-subtle: var(--slop-surface);
+  --docs-bg-muted: var(--slop-surface-hover);
+  --docs-pill-bg: rgba(139, 92, 246, 0.2);
+  --docs-nav-active-bg: var(--slop-purple);
+  --docs-nav-active-fg: #ffffff;
+
+  --docs-fg-default: var(--slop-text);
+  --docs-fg-muted: var(--slop-text-muted);
+  --docs-fg-subtle: var(--slop-text-dim);
+  --docs-fg-accent: #c084fc;
+  --docs-fg-accent-hover: #38bdf8;
+
+  --docs-border-default: var(--slop-border);
+  --docs-border-muted: rgba(255, 255, 255, 0.08);
+  --docs-code-inline-bg: rgba(139, 92, 246, 0.16);
+
+  --docs-alert-note: #06b6d4;
+  --docs-alert-tip: #10b981;
+  --docs-alert-important: #a855f7;
+  --docs-alert-warning: #f59e0b;
+  --docs-alert-caution: #f43f5e;
+
+  --vvvv-link-color: #c084fc;
+  --vvvv-link-underline: rgba(168, 85, 247, 0.55);
+  --vvvv-link-hover: #38bdf8;
+
+  --bs-body-bg: var(--slop-bg);
+  --bs-body-color: var(--slop-text);
+  --bs-heading-color: var(--slop-text);
+  --bs-secondary-color: var(--slop-text-muted);
+  --bs-secondary-bg: var(--slop-bg-elevated);
+  --bs-tertiary-bg: var(--slop-surface-hover);
+  --bs-border-color: var(--slop-border);
+  --bs-link-color: #c084fc;
+  --bs-link-color-rgb: 192, 132, 252;
+  --bs-link-hover-color: #38bdf8;
+  --bs-link-hover-color-rgb: 56, 189, 248;
+
+  --docsearch-primary-color: #a855f7;
+  --docsearch-logo-color: var(--slop-text-muted);
+  --docsearch-container-background: rgba(2, 6, 23, 0.72);
+  --docsearch-modal-background: var(--slop-bg-elevated);
+  --docsearch-modal-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), 0 0 36px rgba(168, 85, 247, 0.28);
+  --docsearch-searchbox-background: rgba(15, 23, 42, 0.9);
+  --docsearch-searchbox-focus-background: #020617;
+  --docsearch-searchbox-shadow: inset 0 0 0 2px #a855f7;
+  --docsearch-hit-background: rgba(15, 23, 42, 0.75);
+  --docsearch-hit-color: var(--slop-text);
+  --docsearch-hit-active-color: #ffffff;
+  --docsearch-muted-color: var(--slop-text-muted);
+  --docsearch-footer-background: rgba(2, 6, 23, 0.92);
+  --docsearch-text-color: var(--slop-text);
+  --docsearch-key-gradient: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25));
+  --docsearch-key-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+  --docsearch-footer-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08);
+  --bs-font-monospace: var(--slop-font-mono);
+  color-scheme: dark;
+}
+
+:root[data-theme-pref="slop"][data-slop-level="1"] {
+  --slop-glow-strength: 0.45;
+  --slop-orb-opacity: 0.14;
+  --slop-ping-speed: 2.6s;
+  --slop-border-width: 3px;
+}
+
+:root[data-theme-pref="slop"][data-slop-level="2"] {
+  --slop-glow-strength: 0.85;
+  --slop-orb-opacity: 0.25;
+  --slop-ping-speed: 1.8s;
+  --slop-border-width: 4px;
+}
+
+:root[data-theme-pref="slop"][data-slop-level="4"] {
+  --slop-glow-strength: 1.8;
+  --slop-orb-opacity: 0.52;
+  --slop-ping-speed: 0.75s;
+  --slop-border-width: 6px;
+}
+
+/* Body 48px CSS grid overlay */
+:root[data-theme-pref="slop"] body {
+  background-color: var(--slop-bg);
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+  color: var(--slop-text);
+  position: relative;
+}
+
+/* Layering above fixed ambient orbs */
+:root[data-theme-pref="slop"] body > header {
+  z-index: 1030;
+}
+
+:root[data-theme-pref="slop"] body > main,
+:root[data-theme-pref="slop"] body > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ambient Floating Glowing Orbs */
+.slop-orb-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.slop-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: var(--slop-orb-opacity, 0.34);
+  pointer-events: none;
+  animation: slop-float-orb 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.slop-orb-purple {
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, #a855f7 0%, #6366f1 60%, transparent 100%);
+  top: -120px;
+  left: -80px;
+}
+
+.slop-orb-cyan {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, #06b6d4 0%, #3b82f6 65%, transparent 100%);
+  top: 22%;
+  right: -120px;
+  animation-delay: -5s;
+}
+
+.slop-orb-pink {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, #ec4899 0%, #8b5cf6 60%, transparent 100%);
+  bottom: -140px;
+  left: 30%;
+  animation-delay: -9s;
+}
+
+.slop-orb-emerald {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #10b981 0%, #06b6d4 70%, transparent 100%);
+  top: 58%;
+  left: -80px;
+  animation-delay: -12s;
+}
+
+/* Sticky Frosted Glass Header, Nav, Dropdowns, Offcanvas & Footer */
+:root[data-theme-pref="slop"] #vvvv-navbar {
+  background-color: rgba(3, 7, 18, 0.86) !important;
+  backdrop-filter: blur(var(--slop-blur));
+  -webkit-backdrop-filter: blur(var(--slop-blur));
+  border-bottom: 1px solid var(--slop-border);
+}
+
+:root[data-theme-pref="slop"] .docs-header {
+  background-color: rgba(3, 7, 18, 0.72);
+  backdrop-filter: blur(var(--slop-blur));
+  -webkit-backdrop-filter: blur(var(--slop-blur));
+  border-bottom: 1px solid var(--slop-border) !important;
+}
+
+:root[data-theme-pref="slop"] #navbar .nav-link {
+  color: var(--slop-text-muted);
+  border-radius: var(--slop-radius-pill);
+}
+
+:root[data-theme-pref="slop"] #navbar .nav-link:hover {
+  background-color: var(--slop-glass-strong);
+  color: var(--slop-text);
+}
+
+:root[data-theme-pref="slop"] #navbar .nav-link.active {
+  background: var(--slop-gradient);
+  color: #ffffff;
+  box-shadow: 0 0 calc(20px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+:root[data-theme-pref="slop"] #navbar .dropdown-toggle,
+:root[data-theme-pref="slop"] .font-size-toggle,
+:root[data-theme-pref="slop"] .toc-toggle-btn {
+  background: var(--slop-glass);
+  border: 1px solid var(--slop-border);
+  border-radius: var(--slop-radius-sm);
+  color: var(--slop-text);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+:root[data-theme-pref="slop"] #navbar .dropdown-toggle:hover,
+:root[data-theme-pref="slop"] #navbar .dropdown-toggle:focus,
+:root[data-theme-pref="slop"] .font-size-toggle:hover,
+:root[data-theme-pref="slop"] .font-size-toggle:focus-visible,
+:root[data-theme-pref="slop"] .toc-toggle-btn:hover,
+:root[data-theme-pref="slop"] .toc-toggle-btn:focus-visible {
+  background: var(--slop-glass-strong);
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+  color: #ffffff;
+}
+
+:root[data-theme-pref="slop"] #navbar .dropdown-menu {
+  background: rgba(11, 17, 32, 0.94);
+  backdrop-filter: blur(var(--slop-blur));
+  -webkit-backdrop-filter: blur(var(--slop-blur));
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: var(--slop-radius-md);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 24px rgba(139, 92, 246, 0.2);
+}
+
+:root[data-theme-pref="slop"] #navbar .dropdown-item {
+  color: var(--slop-text);
+  border-radius: var(--slop-radius-sm);
+}
+
+:root[data-theme-pref="slop"] #navbar .dropdown-item:hover,
+:root[data-theme-pref="slop"] #navbar .dropdown-item:focus {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.28));
+  color: #ffffff;
+}
+
+:root[data-theme-pref="slop"] .docs-footer {
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(var(--slop-blur));
+  border-top: 1px solid var(--slop-border) !important;
+}
+
+:root[data-theme-pref="slop"] .slop-footer-slop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+:root[data-theme-pref="slop"] .DocSearch-Button {
+  background: var(--slop-glass);
+  border: 1px solid var(--slop-border);
+  border-radius: var(--slop-radius-sm);
+  color: var(--slop-text-muted);
+  backdrop-filter: blur(12px);
+}
+
+:root[data-theme-pref="slop"] .DocSearch-Button:hover {
+  background: var(--slop-glass-strong);
+  border-color: rgba(168, 85, 247, 0.6);
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.28);
+}
+
+:root[data-theme-pref="slop"] .DocSearch-Modal {
+  background:
+    linear-gradient(rgba(11, 17, 32, 0.96), rgba(11, 17, 32, 0.96)) padding-box,
+    conic-gradient(from var(--slop-angle), transparent 12%, #6366f1 32%, #a855f7 50%, #ec4899 64%, #06b6d4 78%, transparent 92%) border-box;
+  border: 2px solid transparent;
+  border-radius: var(--slop-radius-lg);
+  animation: slop-rotate-beam 4s linear infinite;
+}
+
+@media (width < 768px) {
+  :root[data-theme-pref="slop"] #tocOffcanvas {
+    background: rgba(3, 7, 18, 0.96);
+    border-right: 1px solid rgba(168, 85, 247, 0.3);
+  }
+
+  :root[data-theme-pref="slop"] .main-columns > .affix {
+    background: rgba(3, 7, 18, 0.95);
+    border-bottom: 1px solid var(--slop-border);
+  }
+
+  :root[data-theme-pref="slop"] .main-columns > .affix #affix ul {
+    background: rgba(11, 17, 32, 0.97);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+  }
+}
+
+@media (width <= 1140px) {
+  :root[data-theme-pref="slop"] .main-columns > .affix {
+    background: rgba(3, 7, 18, 0.92);
+    backdrop-filter: blur(var(--slop-blur));
+  }
+
+  :root[data-theme-pref="slop"] .main-columns > .affix #affix ul {
+    background: rgba(11, 17, 32, 0.96);
+  }
+}
+
+/* ==========================================================================
+   01. Blinking Status Indicators
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .slop-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--slop-radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--slop-font-mono);
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--slop-border);
+  color: var(--slop-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+:root[data-theme-pref="slop"] .slop-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--slop-dot-color, var(--slop-emerald));
+  box-shadow: 0 0 10px var(--slop-dot-color, var(--slop-emerald));
+  flex-shrink: 0;
+}
+
+:root[data-theme-pref="slop"] .slop-dot::before,
+:root[data-theme-pref="slop"] .slop-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--slop-dot-color, var(--slop-emerald));
+  animation: slop-ping var(--slop-ping-speed) cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+:root[data-theme-pref="slop"] .slop-dot::after {
+  animation-delay: calc(var(--slop-ping-speed) * 0.45);
+}
+
+:root[data-theme-pref="slop"] .slop-dot-green { --slop-dot-color: #10b981; }
+:root[data-theme-pref="slop"] .slop-dot-purple { --slop-dot-color: #a855f7; }
+:root[data-theme-pref="slop"] .slop-dot-cyan { --slop-dot-color: #06b6d4; }
+:root[data-theme-pref="slop"] .slop-dot-amber { --slop-dot-color: #f59e0b; }
+:root[data-theme-pref="slop"] .slop-dot-pink { --slop-dot-color: #ec4899; }
+:root[data-theme-pref="slop"] .slop-dot-red { --slop-dot-color: #f43f5e; }
+:root[data-theme-pref="slop"] .slop-dot-indigo { --slop-dot-color: #6366f1; }
+
+:root[data-theme-pref="slop"] .slop-dot-rainbow {
+  --slop-dot-color: #a855f7;
+  animation: slop-hue-spin 2s linear infinite;
+}
+
+:root[data-theme-pref="slop"] .docs-header #navpanel > .slop-status {
+  margin-left: auto;
+  margin-right: 0.45rem;
+}
+
+:root[data-theme-pref="slop"] .docs-header #navpanel > .ds-search {
+  margin-left: 0.35rem;
+}
+
+@media (max-width: 1080px) {
+  :root[data-theme-pref="slop"] .docs-header .slop-status {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   02. Fat Multicolored Left Borders
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .slop-border-l-purple { border-left: var(--slop-border-width) solid #a855f7 !important; }
+:root[data-theme-pref="slop"] .slop-border-l-indigo { border-left: var(--slop-border-width) solid #6366f1 !important; }
+:root[data-theme-pref="slop"] .slop-border-l-cyan { border-left: var(--slop-border-width) solid #06b6d4 !important; }
+:root[data-theme-pref="slop"] .slop-border-l-emerald { border-left: var(--slop-border-width) solid #10b981 !important; }
+:root[data-theme-pref="slop"] .slop-border-l-amber { border-left: var(--slop-border-width) solid #f59e0b !important; }
+:root[data-theme-pref="slop"] .slop-border-l-pink { border-left: var(--slop-border-width) solid #ec4899 !important; }
+:root[data-theme-pref="slop"] .slop-border-l-rose { border-left: var(--slop-border-width) solid #f43f5e !important; }
+
+:root[data-theme-pref="slop"] .slop-border-l-gradient,
+:root[data-theme-pref="slop"] .slop-border-l-rainbow {
+  position: relative;
+  padding-left: calc(1.5rem + 4px);
+}
+
+:root[data-theme-pref="slop"] .slop-border-l-gradient::after,
+:root[data-theme-pref="slop"] .slop-border-l-rainbow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--slop-border-width);
+  background: linear-gradient(180deg, #6366f1, #a855f7, #06b6d4);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+}
+
+:root[data-theme-pref="slop"] .slop-border-l-rainbow::after {
+  background: linear-gradient(180deg, #ec4899, #a855f7, #6366f1, #06b6d4, #10b981, #f59e0b, #ec4899);
+  background-size: 100% 300%;
+  animation: slop-vertical-rainbow 3s linear infinite;
+}
+
+/* Active TOC / Affix links get a glowing left bar */
+:root[data-theme-pref="slop"] .toc li.active:not(:has(li.active)) > a,
+:root[data-theme-pref="slop"] .toc li > a.active,
+:root[data-theme-pref="slop"] .affix ul li a.active {
+  background: linear-gradient(90deg, rgba(168, 85, 247, 0.22), rgba(6, 182, 212, 0.08));
+  border-left: 3px solid #a855f7;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   03. Shiny Buttons (Glow, Shimmer & Conic Rainbow Beam)
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .slop-btn,
+:root[data-theme-pref="slop"] .landing-btn-primary,
+:root[data-theme-pref="slop"] .landing-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--slop-radius-md);
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+:root[data-theme-pref="slop"] .slop-btn-primary,
+:root[data-theme-pref="slop"] .landing-btn-primary {
+  padding: 0.65rem 1.35rem;
+  background: var(--slop-gradient);
+  color: #ffffff !important;
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 calc(26px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+:root[data-theme-pref="slop"] .slop-btn-primary::after,
+:root[data-theme-pref="slop"] .landing-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.3) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+:root[data-theme-pref="slop"] .slop-btn-primary:hover,
+:root[data-theme-pref="slop"] .landing-btn-primary:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+  text-decoration: none;
+  box-shadow:
+    0 0 calc(38px * var(--slop-glow-strength)) rgba(168, 85, 247, 0.72),
+    0 10px 24px -6px rgba(6, 182, 212, 0.4);
+}
+
+:root[data-theme-pref="slop"] .slop-btn-primary:hover::after,
+:root[data-theme-pref="slop"] .landing-btn-primary:hover::after {
+  transform: translateX(110%);
+}
+
+:root[data-theme-pref="slop"] .slop-btn-rainbow,
+:root[data-theme-pref="slop"] .landing-btn-secondary {
+  padding: 0.55rem 1.1rem;
+  background:
+    linear-gradient(#0f172a, #0f172a) padding-box,
+    conic-gradient(from var(--slop-angle), #6366f1, #a855f7, #ec4899, #f59e0b, #10b981, #06b6d4, #6366f1) border-box;
+  border: 2px solid transparent;
+  color: #ffffff !important;
+  animation: slop-rotate-beam 3.5s linear infinite;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.35);
+}
+
+:root[data-theme-pref="slop"] .slop-btn-rainbow:hover,
+:root[data-theme-pref="slop"] .landing-btn-secondary:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+  box-shadow: 0 0 36px rgba(236, 72, 153, 0.55);
+}
+
+:root[data-theme-pref="slop"] .affix-action {
+  color: var(--slop-text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--slop-radius-sm);
+}
+
+:root[data-theme-pref="slop"] .affix-action:hover,
+:root[data-theme-pref="slop"] .affix-action:focus-visible {
+  background: var(--slop-glass-strong);
+  border-color: rgba(168, 85, 247, 0.45);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   04. Eyebrow Pills & Micro-Badges
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .slop-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--slop-radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e9d5ff;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.2);
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+:root[data-theme-pref="slop"] .slop-pill-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: slop-shimmer 3s infinite;
+  pointer-events: none;
+}
+
+:root[data-theme-pref="slop"] .slop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--slop-radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--slop-text);
+  white-space: nowrap;
+}
+
+:root[data-theme-pref="slop"] .slop-badge-ai {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.28));
+  border-color: rgba(192, 132, 252, 0.55);
+  color: #f3e8ff;
+}
+
+:root[data-theme-pref="slop"] .slop-badge-emerald {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+:root[data-theme-pref="slop"] .slop-badge-cyan {
+  background: rgba(6, 182, 212, 0.16);
+  border-color: rgba(6, 182, 212, 0.45);
+  color: #67e8f9;
+}
+
+:root[data-theme-pref="slop"] .slop-badge-amber {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}
+
+:root[data-theme-pref="slop"] .slop-badge-pink {
+  background: rgba(236, 72, 153, 0.16);
+  border-color: rgba(236, 72, 153, 0.45);
+  color: #f9a8d4;
+}
+
+:root[data-theme-pref="slop"] .slop-badge-popular,
+:root[data-theme-pref="slop"] .landing-band-subtitle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.72rem;
+  border-radius: var(--slop-radius-pill);
+  background: var(--slop-gradient-hot);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: none;
+  box-shadow: 0 4px 18px rgba(236, 72, 153, 0.45);
+}
+
+:root[data-theme-pref="slop"] .landing-course-token {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--slop-radius-pill);
+  font-family: var(--slop-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.16);
+  color: #e9d5ff;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+2) .landing-course-token {
+  border-color: rgba(6, 182, 212, 0.45);
+  background: rgba(6, 182, 212, 0.16);
+  color: #67e8f9;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+3) .landing-course-token {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+4) .landing-course-token {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+5) .landing-course-token {
+  border-color: rgba(236, 72, 153, 0.45);
+  background: rgba(236, 72, 153, 0.16);
+  color: #f9a8d4;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+6) .landing-course-token {
+  border-color: rgba(99, 102, 241, 0.45);
+  background: rgba(99, 102, 241, 0.18);
+  color: #c7d2fe;
+}
+
+:root[data-theme-pref="slop"] kbd {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: var(--slop-radius-sm);
+  box-shadow: inset 0 -1px 0 rgba(168, 85, 247, 0.35), 0 0 10px rgba(168, 85, 247, 0.16);
+  color: #e9d5ff;
+}
+
+/* ==========================================================================
+   05. Gradient Typography & 06. One Arbitrary Italic Serif Word
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .content article h1,
+:root[data-theme-pref="slop"] .content article .landing-hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  background: linear-gradient(135deg, #ffffff 0%, #c084fc 45%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme-pref="slop"] .content article .landing-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.08;
+}
+
+:root[data-theme-pref="slop"] .content article h2,
+:root[data-theme-pref="slop"] .content article .landing-band-header h2,
+:root[data-theme-pref="slop"] .content article .landing-dir-col-header h2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 0%, #c084fc 52%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme-pref="slop"] .content article :is(h1, h2, h3, h4, h5, h6) a.anchorjs-link {
+  color: rgba(192, 132, 252, 0.55);
+  -webkit-text-fill-color: rgba(192, 132, 252, 0.55);
+}
+
+:root[data-theme-pref="slop"] .content article :is(h1, h2, h3, h4, h5, h6) a.anchorjs-link:hover {
+  color: #38bdf8;
+  -webkit-text-fill-color: #38bdf8;
+}
+
+:root[data-theme-pref="slop"] .slop-serif-emphasis {
+  font-family: var(--slop-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 1.12em;
+  padding-right: 0.06em;
+  background: linear-gradient(135deg, #f472b6 0%, #a855f7 50%, #6366f1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+:root[data-theme-pref="slop"] .content article p,
+:root[data-theme-pref="slop"] .content article li,
+:root[data-theme-pref="slop"] .content article .landing-hero-lead,
+:root[data-theme-pref="slop"] .content article .landing-hero-sub,
+:root[data-theme-pref="slop"] .content article .landing-card-desc,
+:root[data-theme-pref="slop"] .content article .landing-dir-meta {
+  color: var(--slop-text-muted);
+}
+
+:root[data-theme-pref="slop"] .content article strong {
+  color: var(--slop-text);
+}
+
+/* ==========================================================================
+   07. Handwritten Marker Underlines
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .slop-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+:root[data-theme-pref="slop"] .slop-underline::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -0.26em;
+  height: 0.36em;
+  background: var(--slop-underline-bg, linear-gradient(90deg, #6366f1 0%, #a855f7 52%, #ec4899 100%));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 48 4, 138 2, 197 11' fill='none' stroke='black' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 48 4, 138 2, 197 11' fill='none' stroke='black' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  filter: drop-shadow(0 0 8px var(--slop-underline-glow, rgba(168, 85, 247, 0.75)));
+  pointer-events: none;
+}
+
+:root[data-theme-pref="slop"] .slop-underline-double::after {
+  bottom: -0.34em;
+  height: 0.44em;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 52 3, 142 3, 196 10' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M16 18 C 68 12, 136 13, 186 17' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M4 11 C 52 3, 142 3, 196 10' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M16 18 C 68 12, 136 13, 186 17' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+:root[data-theme-pref="slop"] .slop-underline-squiggle::after {
+  bottom: -0.3em;
+  height: 0.38em;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' preserveAspectRatio='none'%3E%3Cpath d='M3 11 Q 22 3, 42 11 T 82 11 T 122 11 T 162 11 T 197 9' fill='none' stroke='black' stroke-width='4.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 18' preserveAspectRatio='none'%3E%3Cpath d='M3 11 Q 22 3, 42 11 T 82 11 T 122 11 T 162 11 T 197 9' fill='none' stroke='black' stroke-width='4.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+:root[data-theme-pref="slop"] .slop-underline-cyan {
+  --slop-underline-bg: linear-gradient(90deg, #06b6d4, #38bdf8, #818cf8);
+  --slop-underline-glow: rgba(6, 182, 212, 0.75);
+}
+
+:root[data-theme-pref="slop"] .slop-underline-amber {
+  --slop-underline-bg: linear-gradient(90deg, #f59e0b, #fbbf24, #f97316);
+  --slop-underline-glow: rgba(245, 158, 11, 0.7);
+}
+
+:root[data-theme-pref="slop"] .slop-underline-emerald {
+  --slop-underline-bg: linear-gradient(90deg, #10b981, #34d399, #06b6d4);
+  --slop-underline-glow: rgba(16, 185, 129, 0.7);
+}
+
+:root[data-theme-pref="slop"] .slop-underline-pink {
+  --slop-underline-bg: linear-gradient(90deg, #ec4899, #f472b6, #a855f7);
+  --slop-underline-glow: rgba(236, 72, 153, 0.75);
+}
+
+:root[data-theme-pref="slop"] .slop-underline-rainbow::after {
+  background: var(--slop-gradient-rainbow);
+  background-size: 260% 100%;
+  animation: slop-gradient-shift 3s linear infinite;
+}
+
+:root[data-theme-pref="slop"] .slop-underline-animated::after {
+  clip-path: inset(0 100% 0 0);
+  animation: slop-underline-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+/* Sketchy swooping SVG marker underline on multiline inline article links */
+:root[data-theme-pref="slop"] body:not([data-layout="landing"]) .content article a:not(:has(img), .btn, .nav-link, .anchorjs-link, [role="tab"]) {
+  color: #c084fc;
+  text-decoration: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 52 2, 142 1, 198 7' fill='none' stroke='%23a855f7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0.28em;
+  padding-bottom: 0.1em;
+  transition: color 0.2s ease, background-image 0.2s ease;
+}
+
+:root[data-theme-pref="slop"] body:not([data-layout="landing"]) .content article a:not(:has(img), .btn, .nav-link, .anchorjs-link, [role="tab"]):hover {
+  color: #38bdf8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 52 2, 142 1, 198 7' fill='none' stroke='%2338bdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   08. Frosted Glass Cards, Nested Cards, Icon Squircles, Beams & Terminals
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .slop-card,
+:root[data-theme-pref="slop"] .landing-card,
+:root[data-theme-pref="slop"] .landing-course-card,
+:root[data-theme-pref="slop"] .landing-dir-col,
+:root[data-theme-pref="slop"] .next-article > div,
+:root[data-theme-pref="slop"] .video-wall {
+  position: relative;
+  background: var(--slop-surface);
+  backdrop-filter: blur(var(--slop-blur));
+  -webkit-backdrop-filter: blur(var(--slop-blur));
+  border: 1px solid var(--slop-border);
+  border-radius: var(--slop-radius-lg);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Cursor-following radial spotlight glow */
+:root[data-theme-pref="slop"] :is(.slop-card, .landing-card, .landing-course-card, .landing-dir-col, .next-article > div)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+    rgba(168, 85, 247, 0.18),
+    rgba(6, 182, 212, 0.06) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+:root[data-theme-pref="slop"] :is(.slop-card, .landing-card, .landing-course-card, .landing-dir-col, .next-article > div):hover::before {
+  opacity: 1;
+}
+
+:root[data-theme-pref="slop"] :is(.slop-card, .landing-card, .landing-course-card, .next-article > div):hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.45);
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.65),
+    0 0 calc(28px * var(--slop-glow-strength)) rgba(139, 92, 246, 0.22);
+}
+
+:root[data-theme-pref="slop"] .slop-card {
+  padding: 1.5rem;
+}
+
+:root[data-theme-pref="slop"] .slop-card-beam,
+:root[data-theme-pref="slop"] .landing-hero {
+  background:
+    linear-gradient(rgba(11, 17, 32, 0.92), rgba(11, 17, 32, 0.92)) padding-box,
+    conic-gradient(from var(--slop-angle), transparent 15%, #6366f1 35%, #a855f7 50%, #ec4899 60%, #06b6d4 72%, transparent 88%) border-box;
+  border: 2px solid transparent;
+  border-radius: var(--slop-radius-xl);
+  animation: slop-rotate-beam 4s linear infinite;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 calc(32px * var(--slop-glow-strength)) rgba(168, 85, 247, 0.24);
+}
+
+:root[data-theme-pref="slop"] .landing-hero {
+  padding: 2.25rem 2.25rem 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  :root[data-theme-pref="slop"] .landing-hero {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+}
+
+/* Nested cards: Tutorials & Examples columns */
+:root[data-theme-pref="slop"] .landing-dir-col {
+  padding: 1.5rem;
+}
+
+:root[data-theme-pref="slop"] .landing-dir-col-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 0.75rem;
+}
+
+:root[data-theme-pref="slop"] .landing-dir-item {
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--slop-radius-md);
+  margin: 0 0 0.65rem;
+  padding: 0.75rem 0.9rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+:root[data-theme-pref="slop"] .landing-dir-item:last-child {
+  margin-bottom: 0;
+}
+
+:root[data-theme-pref="slop"] .landing-dir-item:hover {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(168, 85, 247, 0.45);
+  transform: translateX(3px);
+}
+
+/* Cycling fat left borders on cards, directory items & pagination */
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+1),
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+1),
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+1),
+:root[data-theme-pref="slop"] .next-article > div.prev {
+  border-left: var(--slop-border-width) solid #a855f7;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+2),
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+2),
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+2),
+:root[data-theme-pref="slop"] .next-article > div.next {
+  border-left: var(--slop-border-width) solid #06b6d4;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+3),
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+3),
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+3) {
+  border-left: var(--slop-border-width) solid #10b981;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+4),
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+4),
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+4) {
+  border-left: var(--slop-border-width) solid #f59e0b;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+5),
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+5),
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+5) {
+  border-left: var(--slop-border-width) solid #ec4899;
+}
+
+:root[data-theme-pref="slop"] .landing-course-card:nth-child(6n+6),
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+6) {
+  border-left: var(--slop-border-width) solid #6366f1;
+}
+
+/* First landing documentation card gets rotating conic beam */
+:root[data-theme-pref="slop"] .landing-card:first-child {
+  background:
+    linear-gradient(rgba(11, 17, 32, 0.94), rgba(11, 17, 32, 0.94)) padding-box,
+    conic-gradient(from var(--slop-angle), transparent 15%, #6366f1 35%, #a855f7 50%, #06b6d4 65%, transparent 85%) border-box;
+  border: 2px solid transparent;
+  animation: slop-rotate-beam 4s linear infinite;
+}
+
+/* Tinted Glowing Icon Squircles */
+:root[data-theme-pref="slop"] .landing-card-icon,
+:root[data-theme-pref="slop"] .landing-dir-icon {
+  border-radius: 0.75rem;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  color: #e9d5ff;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
+}
+
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+2) .landing-card-icon,
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+2) .landing-dir-icon {
+  background: rgba(6, 182, 212, 0.16);
+  border-color: rgba(6, 182, 212, 0.42);
+  color: #67e8f9;
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.26);
+}
+
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+3) .landing-card-icon,
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+3) .landing-dir-icon {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.42);
+  color: #6ee7b7;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.26);
+}
+
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+4) .landing-card-icon,
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+4) .landing-dir-icon {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #fcd34d;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.26);
+}
+
+:root[data-theme-pref="slop"] .landing-card:nth-child(5n+5) .landing-card-icon,
+:root[data-theme-pref="slop"] .landing-dir-item:nth-child(6n+5) .landing-dir-icon {
+  background: rgba(236, 72, 153, 0.16);
+  border-color: rgba(236, 72, 153, 0.42);
+  color: #f9a8d4;
+  box-shadow: 0 0 18px rgba(236, 72, 153, 0.26);
+}
+
+/* Fake macOS Terminal Code Blocks (pure CSS, preserves copy button) */
+:root[data-theme-pref="slop"] .content article pre {
+  position: relative;
+  background: rgba(2, 6, 23, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: var(--slop-radius-lg);
+  padding: 2.95rem 1.25rem 1.15rem;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 28px rgba(99, 102, 241, 0.18);
+  scrollbar-color: rgba(168, 85, 247, 0.4) transparent;
+  scrollbar-width: thin;
+}
+
+:root[data-theme-pref="slop"] .content article pre::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.25rem;
+  background:
+    radial-gradient(circle at 1.15rem 50%, #ef4444 0 0.34rem, transparent 0.36rem),
+    radial-gradient(circle at 2.25rem 50%, #f59e0b 0 0.34rem, transparent 0.36rem),
+    radial-gradient(circle at 3.35rem 50%, #10b981 0 0.34rem, transparent 0.36rem),
+    rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+:root[data-theme-pref="slop"] .content article pre > .code-action {
+  top: 0.32rem;
+  right: 0.5rem;
+  z-index: 2;
+}
+
+/* Tables, Dividers, Blockquotes & Pill Tabs */
+:root[data-theme-pref="slop"] .content article table {
+  border-radius: var(--slop-radius-md);
+  border: 1px solid var(--slop-border);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+:root[data-theme-pref="slop"] .content article table thead th {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(168, 85, 247, 0.2));
+  color: var(--slop-text);
+}
+
+:root[data-theme-pref="slop"] .content article table tbody tr:nth-child(2n) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+:root[data-theme-pref="slop"] .content article hr {
+  height: 1px;
+  border: 0;
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.6), rgba(6, 182, 212, 0.6), transparent);
+  margin: 2.25rem 0;
+}
+
+:root[data-theme-pref="slop"] .content article blockquote:not(.alert) {
+  position: relative;
+  background: var(--slop-surface);
+  border: 1px solid var(--slop-border);
+  border-left: var(--slop-border-width) solid #a855f7;
+  border-radius: var(--slop-radius-md);
+  padding: 0.9rem 1.25rem;
+  color: var(--slop-text-muted);
+}
+
+:root[data-theme-pref="slop"] .content article .nav-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: var(--slop-radius-md);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--slop-border);
+  margin-bottom: 0.75rem;
+}
+
+:root[data-theme-pref="slop"] .content article .nav-tabs .nav-link {
+  border: none;
+  border-radius: 0.6rem;
+  color: var(--slop-text-muted);
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+}
+
+:root[data-theme-pref="slop"] .content article .nav-tabs .nav-link:hover {
+  color: #ffffff;
+  background: rgba(168, 85, 247, 0.2);
+}
+
+:root[data-theme-pref="slop"] .content article .nav-tabs .nav-link.active {
+  color: #ffffff;
+  background: var(--slop-gradient);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+}
+
+/* ==========================================================================
+   09. Alerts & Callouts (Dark Frosted + Fat Left Stripe + Pulsing Dot)
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .content article .alert {
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(var(--slop-blur));
+  -webkit-backdrop-filter: blur(var(--slop-blur));
+  border: 1px solid var(--slop-border);
+  border-left: var(--slop-border-width) solid var(--alert-color, var(--slop-purple));
+  border-radius: var(--slop-radius-md);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme-pref="slop"] .content article .alert > h5::before,
+:root[data-theme-pref="slop"] .content article .alert > .alert-heading::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--alert-color, var(--slop-purple));
+  box-shadow: 0 0 10px var(--alert-color, var(--slop-purple));
+  animation: slop-ping var(--slop-ping-speed) ease-in-out infinite;
+  margin-right: 0.2rem;
+}
+
+/* ==========================================================================
+   10. Asymmetrical 12-Column Bento Grids on Landing Page
+   ========================================================================== */
+
+@media (min-width: 992px) {
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-card {
+    border-top: 1px solid var(--slop-border);
+    border-right: 1px solid var(--slop-border);
+    border-bottom: 1px solid var(--slop-border);
+    padding: 1.15rem 1.25rem;
+  }
+
+  /* 7 items -> rows sum to 12: (7+5), (4+4+4), (6+6) */
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-card:nth-child(1) { grid-column: span 7; }
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-card:nth-child(2) { grid-column: span 5; }
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-card:nth-child(3),
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-card:nth-child(4),
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-card:nth-child(5) { grid-column: span 4; }
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-card:nth-child(n+6) { grid-column: span 6; }
+
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-card-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* 5 items -> rows sum to 12: (7+5), (4+4+4) */
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-card:nth-child(1) { grid-column: span 7; }
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-card:nth-child(2) { grid-column: span 5; }
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-card:nth-child(n+3) { grid-column: span 4; }
+}
+
+@media (max-width: 991px) {
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-course-grid,
+  :root[data-theme-pref="slop"] body[data-layout="landing"] .landing-card-grid {
+    gap: 1rem;
+  }
+}
+
+/* ==========================================================================
+   11–14. Landing Showcase Bands (Stats, Marquee, Testimonials, Prose)
+   ========================================================================== */
+
+:root[data-theme-pref="slop"] .slop-showcase-band {
+  margin-top: 3.5rem;
+}
+
+:root[data-theme-pref="slop"] .slop-showcase-label {
+  font-family: var(--slop-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slop-text-dim);
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+:root[data-theme-pref="slop"] .slop-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+:root[data-theme-pref="slop"] .slop-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  :root[data-theme-pref="slop"] .slop-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-theme-pref="slop"] .slop-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-theme-pref="slop"] .slop-grid-4,
+  :root[data-theme-pref="slop"] .slop-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 11. Stat Counters */
+:root[data-theme-pref="slop"] .slop-stat-card {
+  text-align: center;
+  padding: 1.4rem 1.1rem;
+}
+
+:root[data-theme-pref="slop"] .slop-stat-value {
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 0%, #c084fc 55%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme-pref="slop"] .slop-stat-label {
+  margin-top: 0.4rem;
+  color: var(--slop-text-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+:root[data-theme-pref="slop"] .slop-stat-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  font-family: var(--slop-font-mono);
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--slop-radius-pill);
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* 12. Startup Logo Marquee */
+:root[data-theme-pref="slop"] .slop-marquee-wrap {
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--slop-border);
+  border-bottom: 1px solid var(--slop-border);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+:root[data-theme-pref="slop"] .slop-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.5rem 0;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+:root[data-theme-pref="slop"] .slop-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: slop-marquee-scroll 22s linear infinite;
+}
+
+:root[data-theme-pref="slop"] .slop-marquee:hover .slop-marquee-track {
+  animation-play-state: paused;
+}
+
+:root[data-theme-pref="slop"] .slop-marquee-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: rgba(148, 163, 184, 0.75);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+:root[data-theme-pref="slop"] .slop-marquee-logo svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+:root[data-theme-pref="slop"] .slop-marquee-logo:hover {
+  color: #f8fafc;
+}
+
+/* 13. Fake Testimonials */
+:root[data-theme-pref="slop"] .slop-testimonial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+:root[data-theme-pref="slop"] .slop-stars {
+  color: #fbbf24;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+:root[data-theme-pref="slop"] .slop-quote {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0.65rem 0 0;
+}
+
+:root[data-theme-pref="slop"] .slop-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme-pref="slop"] .slop-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #ffffff;
+  background: var(--slop-gradient);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
+}
+
+:root[data-theme-pref="slop"] .slop-author-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--slop-text);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+:root[data-theme-pref="slop"] .slop-author-role {
+  font-size: 0.76rem;
+  color: var(--slop-text-muted);
+}
+
+:root[data-theme-pref="slop"] .slop-row-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+/* 14. Extraneous Body Copy Generator */
+:root[data-theme-pref="slop"] .slop-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 0.8rem;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--slop-border);
+}
+
+:root[data-theme-pref="slop"] .slop-tab {
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.55rem;
+  border: none;
+  background: transparent;
+  color: var(--slop-text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:root[data-theme-pref="slop"] .slop-tab:hover {
+  color: #ffffff;
+  background: rgba(168, 85, 247, 0.2);
+}
+
+:root[data-theme-pref="slop"] .slop-tab.is-active {
+  color: #ffffff;
+  background: var(--slop-gradient);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+}
+
+:root[data-theme-pref="slop"] .slop-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: var(--slop-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.72;
+  margin-top: 1rem;
+}
+
+:root[data-theme-pref="slop"] .slop-prose p {
+  margin: 0;
+}
+
+/* Sparkle burst particles */
+.slop-sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 1.15rem;
+  animation: slop-sparkle-fly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Mobile touch & reduced-motion safety */
+@media (hover: none) and (pointer: coarse), (max-width: 760px) {
+  :root[data-theme-pref="slop"] .docs-header,
+  :root[data-theme-pref="slop"] #vvvv-navbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(3, 7, 18, 0.96) !important;
+  }
+  .slop-orb {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slop-orb,
+  :root[data-theme-pref="slop"] .slop-dot::before,
+  :root[data-theme-pref="slop"] .slop-dot::after,
+  :root[data-theme-pref="slop"] .slop-dot-rainbow,
+  :root[data-theme-pref="slop"] .slop-pill-shimmer::after,
+  :root[data-theme-pref="slop"] .slop-btn-rainbow,
+  :root[data-theme-pref="slop"] .landing-btn-secondary,
+  :root[data-theme-pref="slop"] .slop-card-beam,
+  :root[data-theme-pref="slop"] .landing-hero,
+  :root[data-theme-pref="slop"] .landing-card:first-child,
+  :root[data-theme-pref="slop"] .DocSearch-Modal,
+  :root[data-theme-pref="slop"] .slop-border-l-rainbow::after,
+  :root[data-theme-pref="slop"] .slop-marquee-track,
+  :root[data-theme-pref="slop"] .content article .alert > h5::before,
+  :root[data-theme-pref="slop"] .content article .alert > .alert-heading::before {
+    animation: none !important;
+  }
+  :root[data-theme-pref="slop"] .slop-underline-animated::after {
+    clip-path: inset(0 0 0 0);
+    animation: none !important;
+  }
+}
