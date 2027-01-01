@@ -102,8 +102,19 @@ body.DocSearch--active {
   color: var(--docs-fg-default);
 }
 
-.DocSearch-Modal mark {
-  color: var(--docsearch-primary-color);
+.DocSearch-Modal .DocSearch-Hit mark {
+  padding: 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  color: inherit;
+  border-radius: 2px;
+}
+
+[data-bs-theme="dark"] .DocSearch-Modal .DocSearch-Hit mark {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.DocSearch-Modal .DocSearch-Hit[aria-selected="true"] mark {
+  text-decoration: none;
 }
 
 .DocSearch-Hit[aria-selected="true"] a,
