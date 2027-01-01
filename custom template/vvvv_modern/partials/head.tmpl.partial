@@ -34,7 +34,7 @@
       <link rel="icon" href="{{_rel}}images/favicon-96x96.png" type="image/png" sizes="96x96">
       <link rel="icon" href="{{_rel}}images/favicon-48x48.png" type="image/png" sizes="48x48">
       <link rel="apple-touch-icon" href="{{_rel}}images/apple-touch-icon.png" sizes="180x180">
-      <link rel="preconnect" href="https://ZHW2WU2R4S-dsn.algolia.net" crossorigin>
+      <link rel="preconnect" href="https://DT87X97V9D-dsn.algolia.net" crossorigin>
       <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
       <link rel="preconnect" href="https://vvvv.org" crossorigin>
       <link rel="stylesheet" href="{{_rel}}public/docfx.min.css">
