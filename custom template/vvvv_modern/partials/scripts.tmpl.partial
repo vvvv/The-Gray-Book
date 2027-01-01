@@ -3,7 +3,13 @@
 <script>
   window.addEventListener('DOMContentLoaded', function () {
     if (typeof docsearch === 'function') {
-      docsearch({ appId: 'DT87X97V9D', apiKey: '5fa647c5feb73cff7d665c148be6b445', indexName: 'visualprogramming', searchParameters: { facetFilters: ['site:thegraybook'] }, container: '#docsearch', debug: false });
+      docsearch({ 
+        appId: 'DT87X97V9D', 
+        apiKey: '5fa647c5feb73cff7d665c148be6b445', 
+        indexName: 'visualprogramming', 
+        container: '#docsearch', 
+        debug: false 
+      });
     }
   });
 </script>
